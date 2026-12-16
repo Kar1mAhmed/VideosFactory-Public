@@ -1,0 +1,72 @@
+/* features/sounds: the sound library table and its dialogs */
+/* Text columns that can be long wrap to two lines instead of pushing the table past the page. */
+.table.sounds {
+  table-layout: fixed;
+}
+.table.sounds td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.table.sounds .t-main {
+  width: auto;
+  min-width: 0;
+}
+.table.sounds .sounds-col-group {
+  width: 15%;
+}
+.table.sounds .sounds-col-length {
+  width: 110px;
+}
+.table.sounds .sounds-col-source {
+  width: 19%;
+}
+.table.sounds .sounds-col-used {
+  width: 84px;
+}
+.table.sounds .sounds-col-added {
+  width: 104px;
+}
+.sounds-length {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.sounds-list {
+  transition: opacity var(--dur-base) var(--ease);
+}
+.sounds-list.is-refreshing {
+  opacity: 0.6;
+}
+.sounds-select {
+  width: auto;
+}
+.sounds-player {
+  width: 100%;
+}
+@container (max-width: 940px) {
+  .table.sounds .sounds-col-added {
+    display: none;
+  }
+}
+@container (max-width: 760px) {
+  .table.sounds tbody tr {
+    grid-template-columns: 44px 1fr 1fr;
+  }
+  .table.sounds .t-play {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .table.sounds .t-main {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+  .table.sounds .sounds-col-group,
+  .table.sounds .sounds-col-source {
+    grid-column: 2;
+  }
+  .table.sounds .sounds-col-added {
+    display: none;
+  }
+}

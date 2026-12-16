@@ -1,0 +1,5 @@
+[
+  { "file": "01-start-line.svg", "kind": "example", "caption": "Board sketch, not a finished render. Hook: three paper-doll runners at a start line under a yellow sun with a 90°F thermometer, pink label line and a three-line navy headline with one pink word. Shows the print filter (wobbly edges plus the pink plate offset down-right), the halftone hill, the pink ground plane and the grain layer on top." },
+  { "file": "02-car-overtake.svg", "kind": "example", "caption": "Board sketch, not a finished render. Escalation: a runner waving from a pink 1904 car as it passes an exhausted runner, a 'MI 9' sign with an 8 px navy outline and a pink '11 MILES BY CAR' tag. Shows how vehicles and props follow the same flat cut-out logic and how characters are told apart by torso colour, hair and bib number." },
+  { "file": "03-nap-fourth-place.svg", "kind": "example", "caption": "Board sketch, not a finished render. Payoff: a runner asleep under a blue apple tree beside a rotten apple, a pink '4th' rosette and rising Z letters. Shows the asleep pose laid on the ground plane, one small spot colour, and text kept outside the wobble filter." }
+]

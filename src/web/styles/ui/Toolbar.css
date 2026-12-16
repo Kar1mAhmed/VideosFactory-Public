@@ -1,0 +1,27 @@
+/* ui/Toolbar.tsx: search, filters and sort above a long list. */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.toolbar .search,
+.toolbar .search-input {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+.toolbar-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* A narrow column: the search takes the whole row; the filters and sort wrap below it. */
+@container (max-width: 520px) {
+  .toolbar .search,
+  .toolbar .search-input {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}

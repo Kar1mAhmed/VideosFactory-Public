@@ -1,0 +1,165 @@
+/* ui/Table.tsx: dense rows that scan quickly; each row becomes a small labelled card when the column is narrow. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+.table th {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: var(--z-sticky);
+  background: var(--surface-sheet);
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  color: var(--text-muted);
+  padding: 10px var(--space-3);
+  border-bottom: 1.5px solid var(--border-ink);
+  white-space: nowrap;
+}
+.table td {
+  padding: 10px var(--space-3);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.table tbody tr {
+  cursor: pointer;
+}
+.table tbody tr:hover {
+  background: var(--surface-sunken);
+}
+.table.static tbody tr {
+  cursor: default;
+}
+.table.static tbody tr:hover {
+  background: none;
+}
+.table .t-main {
+  white-space: normal;
+  width: 42%;
+  min-width: 220px;
+}
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.table-sort {
+  all: unset;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.table-sort:hover,
+.table-sort.on {
+  color: var(--text);
+}
+.table-sort:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--r-2xs);
+}
+.table-sort-mark {
+  font-size: var(--fs-3xs);
+}
+/* A column that can be sorted shows a faint ↕ before the first sort. */
+.table-sort:not(.on) .table-sort-mark {
+  opacity: 0.45;
+}
+.t-name {
+  display: block;
+  font-weight: 700;
+  font-size: var(--fs-md);
+  text-decoration: none;
+}
+a.t-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+span.t-name {
+  cursor: pointer;
+}
+.t-sub {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+/* Who made a row, above its time: the person's photo and name, in full weight. */
+.t-by {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--text);
+}
+.t-sub.two {
+  -webkit-line-clamp: 2;
+}
+.t-clip {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.t-slug {
+  display: block;
+  max-width: 100%;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+.t-play {
+  width: 44px;
+  padding-right: 0 !important;
+}
+.table-empty {
+  padding: 28px var(--space-3);
+  text-align: center;
+  color: var(--text-muted);
+}
+@container (max-width: 760px) {
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px var(--space-4);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .table td {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    font-size: var(--fs-sm);
+  }
+  .table .t-main {
+    grid-column: 1 / -1;
+    width: auto;
+    margin-bottom: var(--space-1);
+  }
+  .table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+  .table .num {
+    text-align: left;
+  }
+}

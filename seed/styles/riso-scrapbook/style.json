@@ -1,0 +1,65 @@
+{
+  "name": "Riso Scrapbook",
+  "summary": "A handmade risograph zine: fluorescent pink and blue inks on cream paper, wobbly edges, a misregistered pink shadow plate under every shape and printed grain over everything, moving with a stop-motion boil.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "Two-ink risograph print that boils like stop-motion.",
+      "bestFor": ["odd true stories from history", "sports and human-interest tales", "comedy with several characters", "zine and indie culture topics", "stories told as commentary"],
+      "avoidFor": ["precise technical diagrams", "corporate or finance topics", "very small text", "tight render-time budgets"],
+      "keywords": ["risograph", "print", "zine", "grain", "misregistration", "boil", "stop-motion", "fluorescent", "scrapbook"]
+    },
+    "palette": [
+      { "id": "paper", "role": "ground", "name": "Cream Paper", "hex": "#F3ECDD", "usage": "Full-frame background and the colour of unprinted areas inside shapes, such as shorts and shirts." },
+      { "id": "pink", "role": "accent", "name": "Fluorescent Pink", "hex": "#FF48B0", "usage": "First ink: the misregistered shadow plate under every shape, the emphasis word, labels, and solid pink objects. A light tint of it covers the ground plane." },
+      { "id": "blue", "role": "support", "name": "Riso Blue", "hex": "#3E7BFA", "usage": "Second ink: clothing, foliage, vehicles' details and the halftone dot pattern on hills and skies." },
+      { "id": "navy", "role": "ink", "name": "Overprint Navy", "hex": "#1C3F94", "usage": "The dense blue used as the key colour: headlines, hair, shoes, facial lines, 8 px outlines on signs and props, and the grain speckle." },
+      { "id": "yellow", "role": "highlight", "name": "Spot Yellow", "hex": "#FFE14D", "usage": "A rare third ink for one hot object per video, such as the sun or a medal." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Bagel Fat One", "weight": 400, "transform": "none" },
+        "body": { "family": "Courier Prime", "weight": 700, "transform": "uppercase" }
+      },
+      "arabic": {
+        "display": { "family": "Rakkas", "weight": 400, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 600, "transform": "none" }
+      },
+      "notes": "Latin pair is from the board: Bagel Fat One (single weight) for headlines and numbers on bibs and signs, Courier Prime 700 uppercase with 4 px letter-spacing for labels. The Arabic pair is my choice, not from the board: Rakkas for a similarly fat display face, IBM Plex Sans Arabic 600 for labels. Headlines are 100 px on a 100 px line step, stacked in three short lines, left edge at x=120, navy with one pink word. The label line above is 40 px pink in the board; keep it at 40 px or more. Text is never inside the wobble filter and never gets the pink shadow plate. It may sit under the grain layer."
+    },
+    "rendering": {
+      "technique": "print",
+      "method": "Flat cut-out shapes in two inks on cream paper. Each group of shapes passes through an SVG filter that wobbles its edges (turbulence plus displacement) and prints a pink copy offset 11 px right and 8 px down beneath it. A noise grain layer covers the whole frame.",
+      "depth": "layered",
+      "fill": "textured",
+      "corners": "soft",
+      "outline": { "mode": "none", "width": 0, "color": "ink" },
+      "shadow": { "mode": "drop", "opacity": 0.7, "offset": 14 },
+      "texture": { "mode": "grain", "amount": 0.55 },
+      "glow": false
+    },
+    "captions": { "position": "upper", "case": "sentence", "reveal": "word", "highlight": "accent-word", "background": "none" },
+    "motion": {
+      "pace": "fast",
+      "camera": "cuts",
+      "easing": "squash-stretch",
+      "squashStretch": 0.15,
+      "shotLengthSec": 3,
+      "transitions": ["paper slide-in with overshoot", "page flip", "plate shift", "torn strip wipe", "hard cut on the boil"]
+    },
+    "characters": {
+      "use": "central",
+      "build": "Outline-free paper-doll figures: a circle head, a rounded-rectangle torso, legs and arms as thick round-capped strokes (46 px and 32 px), navy shoe shapes, navy hair shape. The whole figure sits in one wobble-and-misregistration filter group.",
+      "proportions": "About four heads tall; head 128 px across, torso 128 by 190 px at scale 1, long bent limbs.",
+      "face": "Profile or three-quarter: one white eye with a navy pupil, a 7 px navy brow line, a simple navy or white mouth, a small ellipse nose and ear in skin tone, blue sweat drops."
+    },
+    "sound": {
+      "musicMood": "Scrappy, upbeat and a little chaotic, like a marching band that is slightly out of step.",
+      "instruments": ["upright piano", "tuba", "snare and bass drum", "banjo or ukulele", "kazoo", "clarinet"],
+      "sfxKit": "Paper and print-shop sounds (cuts, slides, stamps, page flips, a drum printer rhythm) plus hand-made foley for actions.",
+      "musicUnderVoiceDb": -21
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": []
+}

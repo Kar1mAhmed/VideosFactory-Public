@@ -1,0 +1,55 @@
+/* Expenses (features/expenses): the add form in one row on wide screens, and a total per currency. */
+.expense-form {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) minmax(110px, 1fr) minmax(90px, 0.7fr) minmax(140px, 1fr);
+  gap: var(--space-3) var(--space-4);
+  align-items: end;
+}
+.expense-form-note {
+  grid-column: 1 / 4;
+}
+.expense-form-submit {
+  display: flex;
+  justify-content: flex-end;
+}
+@media (max-width: 760px) {
+  .expense-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .expense-form > :first-child,
+  .expense-form-note,
+  .expense-form-submit {
+    grid-column: 1 / -1;
+  }
+}
+.expense-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+.expense-total {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) 18px;
+  border-radius: var(--r-lg);
+  background: var(--surface-sheet);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+.expense-total-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.expense-total-value {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.expense-total-note {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}

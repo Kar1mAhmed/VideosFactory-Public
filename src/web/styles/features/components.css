@@ -1,0 +1,43 @@
+/* features/components: a project's components table and a component's page (the id card, facts and
+   file browser come from sources.css) */
+.component-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.component-thumb {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+}
+.component-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0;
+}
+.component-marks:empty {
+  display: none;
+}
+.component-preview {
+  display: block;
+  padding: 10px;
+}
+.component-preview img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  border-radius: var(--r-lg);
+}
+.component-title-chip {
+  margin-left: var(--space-3);
+  vertical-align: middle;
+}
+.components-select {
+  width: auto;
+}

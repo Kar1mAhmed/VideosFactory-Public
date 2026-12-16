@@ -1,0 +1,30 @@
+/* ui/Meter.tsx: a thin bar of how much is left. The fill takes the status colours. */
+.meter {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+.meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--surface-inverse);
+  transition: width var(--dur-slow) ease;
+}
+.meter.tone-ok .meter-fill {
+  background: var(--ok);
+}
+.meter.tone-warn .meter-fill {
+  background: var(--warn);
+}
+.meter.tone-danger .meter-fill {
+  background: var(--danger-dot);
+}
+.meter.tone-info .meter-fill {
+  background: var(--info);
+}
+.meter.tone-neutral .meter-fill {
+  background: var(--text-muted);
+}

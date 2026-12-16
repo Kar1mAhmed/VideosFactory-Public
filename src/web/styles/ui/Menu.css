@@ -1,0 +1,78 @@
+/* ui/Menu.tsx. The list is drawn in a portal with fixed position (Menu.tsx places it), so no
+   ancestor's overflow cuts it off; it sits above dialogs. */
+.menu {
+  position: relative;
+  display: inline-block;
+}
+.menu-items {
+  position: fixed;
+  z-index: var(--z-menu);
+  min-width: 170px;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: var(--space-1);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-menu);
+  display: flex;
+  flex-direction: column;
+}
+/* First frame, before Menu.tsx has measured where it fits. */
+.menu-items.measuring {
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+.menu-items button {
+  text-align: left;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: var(--fs-ui);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+}
+.menu-items button:hover,
+.menu-items button:focus {
+  background: var(--surface-sunken);
+  outline: none;
+}
+.menu-items button:active {
+  background: var(--surface-hover);
+}
+/* The ring is inset so it fits the rounded item; the transparent outline shows in forced colours,
+   where box-shadows are dropped. */
+.menu-items button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+.menu-items button.danger {
+  color: var(--danger-text);
+}
+.menu-items button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Checkable items (MenuItem.checked): a small box with a tick, like a checkbox. */
+.menu-check {
+  width: 16px;
+  height: 16px;
+  margin-right: var(--space-2);
+  border-radius: var(--r-xs);
+  border: 1.5px solid var(--border-control);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+[aria-checked="true"] > .menu-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent);
+}

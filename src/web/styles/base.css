@@ -1,0 +1,396 @@
+/* Reset, type and the layout primitives every page uses. Colours come from tokens.css. */
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+/* The scrollbar keeps its room when a dialog stops the page scrolling (ui/Modal.css). */
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--surface-desk);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+img,
+svg {
+  max-width: 100%;
+}
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--highlight);
+  color: var(--text-on-highlight);
+}
+
+/* ---------- type ---------- */
+.h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.h3 {
+  font-weight: 700;
+  font-size: var(--fs-base);
+}
+.muted {
+  color: var(--text-muted);
+}
+.small {
+  font-size: var(--fs-sm);
+}
+.mono {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+}
+.prose {
+  max-width: 64ch;
+}
+.block {
+  display: block;
+}
+.text-danger {
+  color: var(--danger-text);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- layout ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  max-width: 1160px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.row.between {
+  justify-content: space-between;
+}
+.row.end {
+  justify-content: flex-end;
+}
+.row.nowrap {
+  flex-wrap: nowrap;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.stack.tight {
+  gap: var(--space-2);
+}
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+.grid.tiles {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+}
+.min-0 {
+  min-width: 0;
+}
+.self-start {
+  align-self: flex-start;
+}
+.row-link {
+  text-decoration: none;
+  color: inherit;
+}
+.row-link:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- forms ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 18px var(--space-5);
+  max-width: 760px;
+}
+.form-grid .wide {
+  grid-column: 1 / -1;
+}
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-h);
+}
+.range-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  min-width: 0;
+}
+.range-row output {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  min-width: 62px;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+/* ---------- messages ---------- */
+.error {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  font-weight: 500;
+}
+/* A sun-yellow note. It carries data-theme="light" in the code, so it stays light in dark. */
+.notice {
+  background: var(--highlight);
+  color: var(--text-on-highlight);
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+}
+.notice.ok {
+  background: var(--ok-soft);
+  color: var(--ok-text);
+}
+.notice.danger {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+/* a destructive action kept out of the way, at the end of the page */
+.quiet-zone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-top: 22px;
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+/* the next step stays in reach while a long page scrolls */
+.action-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: 10px 10px 10px var(--space-4);
+  background: var(--surface-sheet);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-bar);
+}
+@media (max-width: 860px) {
+  .action-bar {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- content blocks ---------- */
+.pre {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface-sunken);
+  border-radius: var(--r-lg);
+  padding: var(--space-5) 22px;
+  max-height: 70vh;
+  overflow: auto;
+  margin: 0;
+}
+.code-line {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  background: var(--surface-sheet);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 11px 14px;
+  overflow-x: auto;
+  white-space: pre;
+}
+.steps {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+kbd {
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 -1px 0 var(--border-strong);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Reduced motion, in one place: no file repeats it. Spinners and the route progress bar keep
+   showing that work is happening (app.css stills the bar); everything else holds still. Every hover
+   lift and press sink in the CSS is listed here: add a new one to this list. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .uploading-hint,
+  .an-sync.busy .an-dot,
+  .skeleton {
+    animation: none !important;
+  }
+  .tile:hover,
+  .style-card:hover .style-thumb,
+  .idea-card:hover .idea-card-thumb,
+  .idea-card:focus-visible .idea-card-thumb,
+  .btn:active,
+  .icon-btn:active,
+  .pressable:active,
+  .appearance-option:active,
+  .pub-tile:active,
+  .play-btn:active {
+    transform: none !important;
+  }
+}
+
+/* app/ThemeProvider.tsx sets this for two frames while the theme changes. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Windows high contrast and other forced colours drop box-shadows: every focus mark that is a
+   shadow also has a transparent outline, which forced colours paint. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px;
+  }
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Printing a script or a document: the page alone, on white, without the navigation. */
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
+  .side,
+  .topbar,
+  .bottom-nav,
+  .route-progress,
+  .action-bar,
+  .toasts,
+  .modal-back,
+  .menu-items {
+    display: none !important;
+  }
+  body {
+    background: none;
+  }
+  .main {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .card,
+  .sc-card,
+  .md-read,
+  .pre,
+  .scroll-text {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  a {
+    text-decoration: underline;
+  }
+}

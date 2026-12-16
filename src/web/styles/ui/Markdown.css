@@ -1,0 +1,161 @@
+/* ui/Markdown.tsx: formatted long text, and the sections a long document folds into. */
+.md {
+  max-width: 74ch;
+  font-size: var(--fs-base);
+  line-height: 1.65;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md > :last-child {
+  margin-bottom: 0;
+}
+.md h1 {
+  font-family: var(--display);
+  font-size: var(--fs-heading);
+  line-height: 1.2;
+  margin: 28px 0 10px;
+}
+.md h2 {
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+  margin: 30px 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.md h3 {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  margin: 22px 0 6px;
+}
+.md h4 {
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  margin: 18px 0 var(--space-1);
+  color: var(--text-muted);
+}
+.md p {
+  margin: 0 0 var(--space-3);
+}
+.md ul,
+.md ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.md li::marker {
+  color: var(--text-muted);
+}
+.md li.md-nested {
+  margin-left: calc(var(--depth) * 20px);
+  list-style-type: circle;
+}
+.md code {
+  font-family: var(--mono);
+  font-size: 0.87em;
+  background: var(--surface-sunken);
+  border-radius: var(--r-xs);
+  padding: 1px 5px;
+}
+.md pre {
+  background: var(--surface-sunken);
+  border-radius: var(--r-md);
+  padding: 14px var(--space-4);
+  overflow-x: auto;
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+  font-size: var(--fs-sm);
+}
+.md blockquote {
+  margin: 0 0 14px;
+  padding: var(--space-2) 14px;
+  border-left: 3px solid var(--border-ink);
+  background: var(--surface-sunken);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 22px 0;
+}
+.md a {
+  text-underline-offset: 3px;
+}
+.md-table {
+  overflow-x: auto;
+  margin: 0 0 14px;
+}
+.md table {
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+.md th,
+.md td {
+  text-align: left;
+  padding: 7px var(--space-3);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.md th {
+  font-weight: 600;
+  border-bottom-color: var(--border-ink);
+  white-space: nowrap;
+}
+.md-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.md-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.md-read {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px var(--space-6);
+}
+
+.doc {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.doc > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  align-items: center;
+}
+.doc > summary::-webkit-details-marker {
+  display: none;
+}
+.doc > summary:hover {
+  background: var(--surface-sunken);
+}
+.doc[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+.doc .doc-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.doc .doc-body .md-read {
+  border: 0;
+  padding: 0;
+}

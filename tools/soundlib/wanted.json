@@ -1,0 +1,3211 @@
+{
+ "source": "famous_sfx_canon.md",
+ "sfx": [
+  {
+   "ref": "A1",
+   "name": "Vine boom",
+   "aliases": [
+    "Vine boom",
+    "vine thud",
+    "boom"
+   ],
+   "use_for": "After a stupid or bold statement, on a hard cut to a zoomed face or a reveal caption",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C (low enforcement; VB says no documented claims)",
+   "prompt": "Deep cinematic sub-bass thud with short reverb tail, single hit, 1 s",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A3",
+   "name": "FAAAH / FAHHH",
+   "aliases": [
+    "FAAAH / FAHHH",
+    "fah",
+    "FAHHHHHH"
+   ],
+   "use_for": "Shocked or devastated yell when something goes wrong; fail punchline",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Short exasperated male yell 'faaah', dry, comedic, 1 s",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A4",
+   "name": "Anime Wow",
+   "aliases": [
+    "Anime Wow",
+    "anime wow"
+   ],
+   "use_for": "Over-impressed reaction to something cool or cute",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "prompt": "Breathy high-pitched excited 'wooow', anime-style female voice, 1 s",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A5",
+   "name": "\"anime ahh\"",
+   "aliases": [
+    "\"anime ahh\""
+   ],
+   "use_for": "Embarrassed or flustered moment",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V / suggestive",
+   "prompt": "short surprised anime-style gasp",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A6",
+   "name": "Among Us role reveal",
+   "aliases": [
+    "Among Us role reveal",
+    "impostor reveal",
+    "BWOMP"
+   ],
+   "use_for": "Revealing who the culprit or traitor is; text reveal",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C (game IP)",
+   "prompt": "Ominous low synth swell into deep brass stab, suspense reveal, 2 s",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A7",
+   "name": "Rizz sound effect",
+   "aliases": [
+    "Rizz sound effect",
+    "rizz",
+    "rizz drop"
+   ],
+   "use_for": "Smooth or flirty move succeeds; confident glance",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Mostly community-made (VB)",
+   "prompt": "Smooth sliding synth 'wub' with eyebrow-raise twinkle, flirty, 1 s",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A8",
+   "name": "Emotional Damage",
+   "aliases": [
+    "Emotional Damage"
+   ],
+   "use_for": "After a brutal roast or devastating news",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "prompt": "Critical hit!",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A9",
+   "name": "Metal pipe falling",
+   "aliases": [
+    "Metal pipe falling",
+    "metal pipe clang"
+   ],
+   "use_for": "Absurd impact, something falling, random interruption",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Low (VB: no documented claims)",
+   "prompt": "Hollow steel pipe dropped on concrete floor, loud clattering ring, 2 s",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A10",
+   "name": "Tuco: GET OUT",
+   "aliases": [
+    "Tuco: GET OUT",
+    "GET OUT"
+   ],
+   "use_for": "Kicking out a bad idea or person; rejecting a take",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C / RISKY-V",
+   "prompt": "Get out!",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A11",
+   "name": "MLG air horn",
+   "aliases": [
+    "MLG air horn",
+    "airhorn",
+    "MLG"
+   ],
+   "use_for": "Ironic hype; \"epic\" play; montage parody",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "SAFE (generic air horn; CC0 on Freesound per VB)",
+   "prompt": "Stadium air horn, three short blasts, loud",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A12",
+   "name": "Roblox oof",
+   "aliases": [
+    "Roblox oof",
+    "oof"
+   ],
+   "use_for": "Minor fail or death",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Short male grunt 'oof' as if hit in stomach, cartoony",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A13",
+   "name": "SpongeBob Fail",
+   "aliases": [
+    "SpongeBob Fail",
+    "spongebob fail"
+   ],
+   "use_for": "Failure moment, plan collapses",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "descending comedic steel-guitar slide, fail sting",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A14",
+   "name": "Price Is Right losing horn",
+   "aliases": [
+    "Price Is Right losing horn",
+    "fail horn"
+   ],
+   "use_for": "Losing, wrong guess",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Descending four-note muted trumpet 'wah wah wah waaah'",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A15",
+   "name": "Undertaker bell",
+   "aliases": [
+    "Undertaker bell",
+    "WWE bell"
+   ],
+   "use_for": "Ominous arrival of a threat or someone's mom",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Single heavy funeral church bell toll with long reverb in darkness",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A16",
+   "name": "\"Hello it's me, John Cena\"",
+   "aliases": [
+    "\"Hello it's me, John Cena\"",
+    "and his name is John Cena"
+   ],
+   "use_for": "Surprise entrance; unexpected person appears",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C / RISKY-V",
+   "prompt": "Loud brass fanfare surprise entrance sting",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A17",
+   "name": "Shut up!",
+   "aliases": [
+    "Shut up!"
+   ],
+   "use_for": "Cutting someone off mid-sentence",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Shut up!",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A19",
+   "name": "Lizard button",
+   "aliases": [
+    "Lizard button"
+   ],
+   "use_for": "Random absurd interjection, repeated spam joke",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Short dry lizard-like chirp 'blep'",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A20",
+   "name": "Galaxy meme",
+   "aliases": [
+    "Galaxy meme"
+   ],
+   "use_for": "Mind blown or \"galaxy brain\" moment",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Shimmering cosmic synth swell with sparkle, mind-blown, 2 s",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A21",
+   "name": "Dexter meme",
+   "aliases": [
+    "Dexter meme"
+   ],
+   "use_for": "Sinister or calculating moment",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Light creepy music-box plink motif, sinister, 3 s",
+   "duration_seconds": 3.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A23",
+   "name": "Chicken on tree screaming",
+   "aliases": [
+    "Chicken on tree screaming"
+   ],
+   "use_for": "Unhinged reaction, chaos",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Chicken squawking hysterically, loud, comedic",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A24",
+   "name": "cat laugh meme",
+   "aliases": [
+    "cat laugh meme"
+   ],
+   "use_for": "Mocking laugh after a fail",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Cat making rapid chattering sounds like laughing",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A26",
+   "name": "Shocked sound",
+   "aliases": [
+    "Shocked sound"
+   ],
+   "use_for": "Shock reaction",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Comedic sharp gasp with orchestral stab",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A27",
+   "name": "\"romanceeeee\"",
+   "aliases": [
+    "\"romanceeeee\""
+   ],
+   "use_for": "Romantic or cringe-cute moment",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Dreamy harp glissando with soft sigh",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A29",
+   "name": "Samsung bass-boosted alarm",
+   "aliases": [
+    "Samsung bass-boosted alarm"
+   ],
+   "use_for": "Waking up; panic; ironic loudness",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-TM/C",
+   "prompt": "Distorted bass-boosted marimba alarm melody, original",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A30",
+   "name": "\"Your phone is ringing\"",
+   "aliases": [
+    "\"Your phone is ringing\""
+   ],
+   "use_for": "Fake-out phone call; pranks",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "prompt": "your phone is ringing",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A31",
+   "name": "Apple Pay",
+   "aliases": [
+    "Apple Pay"
+   ],
+   "use_for": "Successful payment; \"secured the bag\"",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-TM/C",
+   "prompt": "Soft two-tone positive confirmation chime, payment success",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A32",
+   "name": "Discord notification",
+   "aliases": [
+    "Discord notification"
+   ],
+   "use_for": "Someone pings; incoming message tension",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Short bright two-note digital notification blip",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A34",
+   "name": "Fears to Fathom notification",
+   "aliases": [
+    "Fears to Fathom notification"
+   ],
+   "use_for": "Creepy incoming message",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Unsettling low digital message ping",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A35",
+   "name": "Prowler sound",
+   "aliases": [
+    "Prowler sound"
+   ],
+   "use_for": "Threat lurking",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Distant creature growl through static",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A36",
+   "name": "Metal Gear Solid alert",
+   "aliases": [
+    "Metal Gear Solid alert",
+    "!\" alert"
+   ],
+   "use_for": "Being caught or spotted",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Sharp rising alert stab with exclamation ding, stealth game style",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A37",
+   "name": "Fortnite death sound",
+   "aliases": [
+    "Fortnite death sound"
+   ],
+   "use_for": "Elimination or fail",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Short digital descending defeat tone",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A38",
+   "name": "Fortnite pump shotgun",
+   "aliases": [
+    "Fortnite pump shotgun"
+   ],
+   "use_for": "Brutal comeback",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Pump-action shotgun rack and blast, loud",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A39",
+   "name": "GTA V \"Wasted\"",
+   "aliases": [
+    "GTA V \"Wasted\""
+   ],
+   "use_for": "Failure \"death\" freeze-frame",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Slow-motion whoosh into deep drone impact, grayscale fail",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A41",
+   "name": "Mac Quack",
+   "aliases": [
+    "Mac Quack"
+   ],
+   "use_for": "Error or embarrassment",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Single comedic duck quack",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A42",
+   "name": "Windows XP error / startup / shutdown",
+   "aliases": [
+    "Windows XP error / startup / shutdown",
+    "XP error",
+    "critical stop"
+   ],
+   "use_for": "Failed plan; brain \"crashing\"; startup = beginning or awakening",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Retro computer error double-tone",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A43",
+   "name": "Taco Bell bong",
+   "aliases": [
+    "Taco Bell bong",
+    "bong",
+    "Taco Bell bell"
+   ],
+   "use_for": "Ultra-hard \"bong\" punctuation after an absurd line",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-TM",
+   "prompt": "Single heavy cast-iron bell strike, low pitch, short decay",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A44",
+   "name": "Netflix \"ta-dum\"",
+   "aliases": [
+    "Netflix \"ta-dum\"",
+    "tudum"
+   ],
+   "use_for": "Intro to \"the series\"; dramatic \"episode start\"",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-TM/C",
+   "prompt": "Two-hit deep wooden knock with swelling reverse-guitar bloom",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A45",
+   "name": "Mario coin",
+   "aliases": [
+    "Mario coin",
+    "coin"
+   ],
+   "use_for": "Small win; collecting points",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "8-bit coin pickup two-note chiptune blip",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A46",
+   "name": "Minecraft hurt",
+   "aliases": [
+    "Minecraft hurt",
+    "oof Steve"
+   ],
+   "use_for": "Minor damage",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Short male pained grunt",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A47",
+   "name": "CS bomb plant / defuse",
+   "aliases": [
+    "CS bomb plant / defuse"
+   ],
+   "use_for": "Urgent countdown",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Electronic beeping bomb timer accelerating",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A48",
+   "name": "Curb Your Enthusiasm theme",
+   "aliases": [
+    "Curb Your Enthusiasm theme",
+    "Frolic",
+    "directed by Robert B. Weide"
+   ],
+   "use_for": "After a cringe fail; freeze-frame plus credits",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C (music, Content ID-prone)",
+   "prompt": "Playful bouncy tuba and mandolin circus-like outro, 4 s, original melody",
+   "duration_seconds": 4.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A49",
+   "name": "To Be Continued",
+   "aliases": [
+    "To Be Continued",
+    "Roundabout",
+    "JoJo ending"
+   ],
+   "use_for": "Freeze-frame at the peak of a disaster, arrow overlay",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Funky acoustic guitar riff building, then record-freeze tape stop",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A52",
+   "name": "Inception BWAAAH",
+   "aliases": [
+    "Inception BWAAAH",
+    "braam"
+   ],
+   "use_for": "Huge reveal",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Massive distorted brass 'braam' cinematic hit, 3 s",
+   "duration_seconds": 3.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A53",
+   "name": "Dramatic chipmunk",
+   "aliases": [
+    "Dramatic chipmunk",
+    "dun dun dunnn"
+   ],
+   "use_for": "Fake-dramatic head turn or zoom",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Stock cue; CC0 alternatives (VB)",
+   "prompt": "Three-note dramatic orchestral 'dun dun DUNNN' sting",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A55",
+   "name": "ORA ORA / \"MUDA MUDA\"",
+   "aliases": [
+    "ORA ORA / \"MUDA MUDA\""
+   ],
+   "use_for": "Overwhelming barrage",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C/V",
+   "prompt": "Rapid flurry of punches, cartoon, 2 s",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A57",
+   "name": "Attack on Titan choir",
+   "aliases": [
+    "Attack on Titan choir"
+   ],
+   "use_for": "Epic dramatic reveal",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Epic choir and orchestra swell, dramatic",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A60",
+   "name": "Tralalero tralala / Italian brainrot",
+   "aliases": [
+    "Tralalero tralala / Italian brainrot"
+   ],
+   "use_for": "Absurdist AI-character bits",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Low (VB says CC0 alternatives exist)",
+   "prompt": "Italian-brainrot",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A61",
+   "name": "Grimace Shake turn",
+   "aliases": [
+    "Grimace Shake turn"
+   ],
+   "use_for": "Sudden dark turn",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Low (VB)",
+   "prompt": "Cheerful jingle cut by ominous low drone",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A63",
+   "name": "\"No no no no\" panic",
+   "aliases": [
+    "\"No no no no\" panic"
+   ],
+   "use_for": "Escalating disaster",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Panicked man repeating 'no no no no' rising pitch",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A66",
+   "name": "Yippee",
+   "aliases": [
+    "Yippee",
+    "tbh creature yippee"
+   ],
+   "use_for": "Small celebratory win",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Tiny squeaky creature cheering 'yippee'",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A67",
+   "name": "Hee-hee",
+   "aliases": [
+    "Hee-hee",
+    "Michael Jackson hee hee"
+   ],
+   "use_for": "Cheeky or mischievous moment",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "prompt": "High-pitched cheeky falsetto giggle",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A69",
+   "name": "\"Oh no\" (Kreepa)",
+   "aliases": [
+    "\"Oh no\" (Kreepa)",
+    "oh no oh no oh no no no"
+   ],
+   "use_for": "Watching a disaster unfold in slow motion",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Comedic dread vocal 'oh no' with descending bass",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A71",
+   "name": "\"Huh?\" cat",
+   "aliases": [
+    "\"Huh?\" cat"
+   ],
+   "use_for": "Confused reaction",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Unknown",
+   "prompt": "Confused 'huh?' with rising pitch, cartoon",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A74",
+   "name": "Mission Impossible theme",
+   "aliases": [
+    "Mission Impossible theme"
+   ],
+   "use_for": "Sneaking or heist moment",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Tense spy pizzicato strings and bongo groove, 5/4 feel, original",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A75",
+   "name": "Jeopardy think music",
+   "aliases": [
+    "Jeopardy think music"
+   ],
+   "use_for": "Waiting, thinking",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Light ticking quiz-show waiting jingle, original",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A77",
+   "name": "Wii / Mii channel music",
+   "aliases": [
+    "Wii / Mii channel music"
+   ],
+   "use_for": "Awkward waiting",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Calm bossa-style elevator waiting music",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A78",
+   "name": "X-Files theme",
+   "aliases": [
+    "X-Files theme"
+   ],
+   "use_for": "Something mysterious or suspicious",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C",
+   "prompt": "Eerie whistled synth motif with reverb",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A79",
+   "name": "Law & Order \"dun dun\"",
+   "aliases": [
+    "Law & Order \"dun dun\"",
+    "chung chung"
+   ],
+   "use_for": "Verdict or bust",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-TM/C",
+   "prompt": "Two heavy metallic gavel-like synth hits",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A80",
+   "name": "SpongeBob narrator \"a few moments later\"",
+   "aliases": [
+    "SpongeBob narrator \"a few moments later\"",
+    "2000 years later"
+   ],
+   "use_for": "Time-skip title card",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C/V",
+   "prompt": "A few moments later...",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A82",
+   "name": "Wilhelm scream",
+   "aliases": [
+    "Wilhelm scream"
+   ],
+   "use_for": "Someone falls or is thrown",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY (VB says PD; conflict)",
+   "prompt": "Male cartoonish falling scream, fading",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A83",
+   "name": "Bone crack",
+   "aliases": [
+    "Bone crack"
+   ],
+   "use_for": "Painful fail; awkward stretch",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Crunchy bone crack, close mic",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A84",
+   "name": "Smoke detector beep",
+   "aliases": [
+    "Smoke detector beep"
+   ],
+   "use_for": "Annoyance; \"low battery\" joke",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Single high-pitched smoke alarm chirp",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A86",
+   "name": "Door knocking",
+   "aliases": [
+    "Door knocking"
+   ],
+   "use_for": "Someone at the door; tension; \"knock knock\"",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Three firm knocks on wooden door",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A88",
+   "name": "Fart",
+   "aliases": [
+    "Fart",
+    "fart button",
+    "fart with reverb"
+   ],
+   "use_for": "Low-brow punchline; awkward silence",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Short comedic fart, reverb",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A89",
+   "name": "Buzzer",
+   "aliases": [
+    "Buzzer",
+    "wrong answer buzzer"
+   ],
+   "use_for": "Wrong answer or bad take",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "SAFE (CC0 per VB)",
+   "prompt": "Harsh low game-show wrong-answer buzzer, 1 s",
+   "duration_seconds": 1.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "A90",
+   "name": "Ding / correct",
+   "aliases": [
+    "Ding / correct",
+    "ding sound effect",
+    "correct answer"
+   ],
+   "use_for": "Correct answer; idea; checkmark on screen",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Bright single bell ding, quiz correct answer",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B91",
+   "name": "Ba dum tss",
+   "aliases": [
+    "Ba dum tss",
+    "rimshot"
+   ],
+   "use_for": "After a pun or bad joke",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Snare-tom-cymbal rimshot, drum kit",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B92",
+   "name": "Crickets",
+   "aliases": [
+    "Crickets"
+   ],
+   "use_for": "Silence after a joke lands badly; empty room",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Night crickets chirping, sparse, awkward silence",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B93",
+   "name": "Sad trombone / wah-wah",
+   "aliases": [
+    "Sad trombone / wah-wah",
+    "womp womp"
+   ],
+   "use_for": "Failure; disappointment",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE as a class",
+   "prompt": "Muted trombone descending wah-wah-wah-waaah",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B94",
+   "name": "Record scratch",
+   "aliases": [
+    "Record scratch",
+    "vinyl scratch"
+   ],
+   "use_for": "\"Yep, that's me. You're probably wondering how I got here\"; abrupt stop",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Vinyl record scratch stop, sharp",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B95",
+   "name": "Boing",
+   "aliases": [
+    "Boing",
+    "spring"
+   ],
+   "use_for": "Bounce; jump; something springs up",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Cartoon spring boing, rubbery",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B96",
+   "name": "Slide whistle up/down",
+   "aliases": [
+    "Slide whistle up/down"
+   ],
+   "use_for": "Up = rising or flying; down = falling or deflating ego",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Slide whistle descending, comedic fall",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B97",
+   "name": "Bonk",
+   "aliases": [
+    "Bonk",
+    "go to horny jail bonk"
+   ],
+   "use_for": "Hitting someone on the head; correcting a bad take",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Hollow wooden bonk on head, cartoon",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B98",
+   "name": "Cartoon run / scramble",
+   "aliases": [
+    "Cartoon run / scramble",
+    "bongo run"
+   ],
+   "use_for": "Character runs away fast",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE as a class",
+   "prompt": "Rapid bongo drum skitter, cartoon running away",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B99",
+   "name": "Zip-away whoosh",
+   "aliases": [
+    "Zip-away whoosh"
+   ],
+   "use_for": "Character exits instantly",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Quick cartoon zip whoosh with whistle",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B100",
+   "name": "Rubber squeak",
+   "aliases": [
+    "Rubber squeak",
+    "toy squeak"
+   ],
+   "use_for": "Cute or awkward small movement",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Rubber duck squeak",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B101",
+   "name": "Clown horn / honk",
+   "aliases": [
+    "Clown horn / honk",
+    "bike horn"
+   ],
+   "use_for": "Clownery; \"you played yourself\"",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Clown bicycle horn honk twice",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B102",
+   "name": "Tiptoe pizzicato",
+   "aliases": [
+    "Tiptoe pizzicato",
+    "sneaking"
+   ],
+   "use_for": "Sneaking, trying not to be noticed",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Pizzicato strings tiptoe sneak motif",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B103",
+   "name": "Splat",
+   "aliases": [
+    "Splat",
+    "pie"
+   ],
+   "use_for": "Messy failure",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Wet cream pie splat",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B104",
+   "name": "Banana slip",
+   "aliases": [
+    "Banana slip"
+   ],
+   "use_for": "Slipping or blundering",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Cartoon slip whistle and thud",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B105",
+   "name": "Dizzy birds",
+   "aliases": [
+    "Dizzy birds",
+    "tweeting circle"
+   ],
+   "use_for": "Dazed after a hit or info overload",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Cartoon dizzy tweeting birds and xylophone twinkle",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B106",
+   "name": "Falling whistle then boom",
+   "aliases": [
+    "Falling whistle then boom",
+    "bomb drop"
+   ],
+   "use_for": "Something about to crash; doom",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Descending falling whistle ending in distant cartoon explosion",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B107",
+   "name": "Awooga",
+   "aliases": [
+    "Awooga",
+    "eyes popping"
+   ],
+   "use_for": "Eyes pop at an attractive or surprising thing",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Old car klaxon horn 'ahooga'",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B108",
+   "name": "Kazoo",
+   "aliases": [
+    "Kazoo"
+   ],
+   "use_for": "Mocking imitation",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Silly kazoo short melody",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B109",
+   "name": "Cuckoo clock",
+   "aliases": [
+    "Cuckoo clock",
+    "crazy"
+   ],
+   "use_for": "Someone is crazy; dumb idea",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Cuckoo clock 'cuckoo' twice",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B110",
+   "name": "Ricochet",
+   "aliases": [
+    "Ricochet",
+    "pew"
+   ],
+   "use_for": "Deflected comeback",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Bullet ricochet ping, cartoon",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B111",
+   "name": "Pop / bubble pop",
+   "aliases": [
+    "Pop / bubble pop"
+   ],
+   "use_for": "Text or emoji appearing; idea popping",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Short bright mouth pop",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B112",
+   "name": "Xylophone glissando",
+   "aliases": [
+    "Xylophone glissando",
+    "magic"
+   ],
+   "use_for": "Something cute appears",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Upward xylophone gliss",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "B113",
+   "name": "Duck quack",
+   "aliases": [
+    "Duck quack"
+   ],
+   "use_for": "Silly reply",
+   "category": "Cartoon",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Single duck quack",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C114",
+   "name": "Whoosh",
+   "aliases": [
+    "Whoosh"
+   ],
+   "use_for": "Every cut, slide-in text, camera move",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Fast airy whoosh pass-by, 0.5 s",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C115",
+   "name": "Swoosh / swish",
+   "aliases": [
+    "Swoosh / swish"
+   ],
+   "use_for": "Quick text pop-ins",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Short sharp swish, thin",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C116",
+   "name": "Riser (white noise)",
+   "aliases": [
+    "Riser (white noise)",
+    "build-up"
+   ],
+   "use_for": "Tension before a reveal or drop",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "White-noise riser building 3 s to a sharp stop",
+   "duration_seconds": 3.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C117",
+   "name": "Reverse cymbal",
+   "aliases": [
+    "Reverse cymbal",
+    "swell"
+   ],
+   "use_for": "Into a reveal or chorus",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Reverse crash cymbal swell 2 s",
+   "duration_seconds": 2.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C118",
+   "name": "Downlifter / sub drop",
+   "aliases": [
+    "Downlifter / sub drop"
+   ],
+   "use_for": "After the drop or reveal; landing",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Deep sub-bass drop with tail",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C119",
+   "name": "Glitch",
+   "aliases": [
+    "Glitch",
+    "digital"
+   ],
+   "use_for": "Tech topic; error; \"brain glitched\"",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Digital glitch stutter burst, 0.5 s",
+   "duration_seconds": 0.5,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C120",
+   "name": "Tape stop",
+   "aliases": [
+    "Tape stop"
+   ],
+   "use_for": "Abrupt halt; mood kill",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Tape-stop slowdown of a music loop",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C121",
+   "name": "VHS rewind",
+   "aliases": [
+    "VHS rewind",
+    "rewind"
+   ],
+   "use_for": "Flashback; \"let's rewind\"",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "VHS tape rewind whirr with static",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C122",
+   "name": "Page flip",
+   "aliases": [
+    "Page flip"
+   ],
+   "use_for": "Next fact or chapter",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Paper page flip",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C123",
+   "name": "Camera shutter / flash",
+   "aliases": [
+    "Camera shutter / flash"
+   ],
+   "use_for": "Freeze-frame; snapshot; \"caught\"",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "DSLR shutter click with flash whine",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C124",
+   "name": "Film projector",
+   "aliases": [
+    "Film projector"
+   ],
+   "use_for": "Old-footage or history segments",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "16mm projector clatter loop",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C125",
+   "name": "Zoom punch-in thump",
+   "aliases": [
+    "Zoom punch-in thump"
+   ],
+   "use_for": "Punch-in zoom on a face",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Short low thump with air burst",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C126",
+   "name": "Sparkle / shimmer",
+   "aliases": [
+    "Sparkle / shimmer",
+    "magic"
+   ],
+   "use_for": "Glow-up; something precious; \"aura\"",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Magical sparkle chime shimmer",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "C127",
+   "name": "Digital swipe",
+   "aliases": [
+    "Digital swipe",
+    "UI swipe"
+   ],
+   "use_for": "Swipe transitions; phone screens",
+   "category": "Whoosh",
+   "cue_type": "whoosh",
+   "meme_risk": "SAFE",
+   "prompt": "Clean digital swipe",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D128",
+   "name": "Punch",
+   "aliases": [
+    "Punch"
+   ],
+   "use_for": "Hits; roasts landing",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Cinematic punch impact, meaty",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D129",
+   "name": "Slap",
+   "aliases": [
+    "Slap"
+   ],
+   "use_for": "Reality check; \"slap of truth\"",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Sharp open-hand slap, crisp",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D130",
+   "name": "Body fall / thud",
+   "aliases": [
+    "Body fall / thud"
+   ],
+   "use_for": "Fainting from shock",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Body falls on wooden floor",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D131",
+   "name": "Glass shatter",
+   "aliases": [
+    "Glass shatter"
+   ],
+   "use_for": "Broken dreams; illusion shattered",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Window glass shattering",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D132",
+   "name": "Explosion",
+   "aliases": [
+    "Explosion",
+    "mind blown"
+   ],
+   "use_for": "Mind-blown fact; chaos",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Distant cinematic explosion with debris",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D133",
+   "name": "Anvil / cartoon drop",
+   "aliases": [
+    "Anvil / cartoon drop"
+   ],
+   "use_for": "Heavy realisation drops",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Heavy anvil clang drop",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D134",
+   "name": "Door slam",
+   "aliases": [
+    "Door slam"
+   ],
+   "use_for": "Leaving in anger; end of discussion",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Heavy door slam with reverb",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D135",
+   "name": "Cinematic hit / boom",
+   "aliases": [
+    "Cinematic hit / boom",
+    "trailer hit"
+   ],
+   "use_for": "Title or key-fact punctuation",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Trailer impact hit with metallic tail",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D136",
+   "name": "Thunder crack",
+   "aliases": [
+    "Thunder crack"
+   ],
+   "use_for": "Dramatic declaration",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Close thunder crack",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D137",
+   "name": "Gong",
+   "aliases": [
+    "Gong"
+   ],
+   "use_for": "Big pronouncement; \"game over\"",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Large gong strike",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D138",
+   "name": "Sword clash",
+   "aliases": [
+    "Sword clash"
+   ],
+   "use_for": "Debates; confrontation",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Metal sword clash ring",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "D139",
+   "name": "Car crash",
+   "aliases": [
+    "Car crash"
+   ],
+   "use_for": "Total failure",
+   "category": "Impact",
+   "cue_type": "impact",
+   "meme_risk": "SAFE",
+   "prompt": "Car crash with skid",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E140",
+   "name": "Notification ding",
+   "aliases": [
+    "Notification ding",
+    "new message"
+   ],
+   "use_for": "On-screen message or DM pops",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE (avoid iOS/Android stock sounds)",
+   "prompt": "Soft two-note notification chime, original",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E142",
+   "name": "Keyboard typing",
+   "aliases": [
+    "Keyboard typing"
+   ],
+   "use_for": "Typing captions or \"googling\"",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Mechanical keyboard typing fast",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E143",
+   "name": "Mouse click",
+   "aliases": [
+    "Mouse click"
+   ],
+   "use_for": "Selecting or clicking UI",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Single mouse click",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E144",
+   "name": "Phone vibrate",
+   "aliases": [
+    "Phone vibrate"
+   ],
+   "use_for": "Incoming call tension",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Phone vibrating on table",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E145",
+   "name": "Error beep",
+   "aliases": [
+    "Error beep"
+   ],
+   "use_for": "Something wrong",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Short low two-tone error beep",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E146",
+   "name": "Success chime",
+   "aliases": [
+    "Success chime",
+    "level complete"
+   ],
+   "use_for": "Task done; correct",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Ascending three-note success jingle",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E147",
+   "name": "Level up",
+   "aliases": [
+    "Level up"
+   ],
+   "use_for": "Character growth; glow-up",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE as a class",
+   "prompt": "8-bit level-up arpeggio",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E148",
+   "name": "Typewriter ding",
+   "aliases": [
+    "Typewriter ding"
+   ],
+   "use_for": "End of a line; \"noted\"",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Typewriter carriage bell ding",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E149",
+   "name": "Text bubble pop",
+   "aliases": [
+    "Text bubble pop"
+   ],
+   "use_for": "Chat-style subtitles",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Soft bubble pop, UI",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E150",
+   "name": "Countdown beeps",
+   "aliases": [
+    "Countdown beeps"
+   ],
+   "use_for": "3-2-1",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Three short beeps then long beep",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E151",
+   "name": "Microwave ding",
+   "aliases": [
+    "Microwave ding"
+   ],
+   "use_for": "\"Done/cooked\" joke",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Microwave finished beep",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E152",
+   "name": "Retro 8-bit jump",
+   "aliases": [
+    "Retro 8-bit jump"
+   ],
+   "use_for": "Jump cut; hop",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE as a class",
+   "prompt": "8-bit jump blip",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E153",
+   "name": "Power down",
+   "aliases": [
+    "Power down"
+   ],
+   "use_for": "Brain shutting off; \"I'm done\"",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Electronic power-down whine",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "E154",
+   "name": "Lock / unlock click",
+   "aliases": [
+    "Lock / unlock click"
+   ],
+   "use_for": "\"Unlocked\" achievement or secret",
+   "category": "Interface",
+   "cue_type": "pop",
+   "meme_risk": "SAFE",
+   "prompt": "Padlock click open",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F155",
+   "name": "Suspense sting",
+   "aliases": [
+    "Suspense sting"
+   ],
+   "use_for": "Before a twist",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Short tense string stab, horror sting",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F156",
+   "name": "Dramatic piano hit",
+   "aliases": [
+    "Dramatic piano hit"
+   ],
+   "use_for": "Emotional reveal; \"and then...\"",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Low dramatic piano chord hit with reverb",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F157",
+   "name": "Ticking clock",
+   "aliases": [
+    "Ticking clock"
+   ],
+   "use_for": "Deadline; waiting; \"time running out\"",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Clock ticking, close",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F158",
+   "name": "Heartbeat",
+   "aliases": [
+    "Heartbeat"
+   ],
+   "use_for": "Nervous moment; tension",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Slow heavy heartbeat thump",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F159",
+   "name": "Low drone",
+   "aliases": [
+    "Low drone",
+    "dread"
+   ],
+   "use_for": "Creepy facts; true crime",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Dark ambient low drone",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F160",
+   "name": "Shrieking violins",
+   "aliases": [
+    "Shrieking violins",
+    "Psycho strings"
+   ],
+   "use_for": "Horror stab",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE as a class (do not copy the motif)",
+   "prompt": "Screeching high violin stabs, horror",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F161",
+   "name": "Drumroll",
+   "aliases": [
+    "Drumroll"
+   ],
+   "use_for": "Before announcing a result or ranking",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Snare drumroll ending in cymbal crash",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F162",
+   "name": "Timpani roll",
+   "aliases": [
+    "Timpani roll"
+   ],
+   "use_for": "Grand reveal",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Timpani roll crescendo",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F163",
+   "name": "Orchestral hit",
+   "aliases": [
+    "Orchestral hit",
+    "orch stab"
+   ],
+   "use_for": "Comedic grandeur",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Orchestral stab hit",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F164",
+   "name": "Choir \"aaah\" heavenly",
+   "aliases": [
+    "Choir \"aaah\" heavenly"
+   ],
+   "use_for": "Divine moment; perfect thing",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Angelic choir 'aaah' with bright shimmer",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "F165",
+   "name": "Mystery music-box",
+   "aliases": [
+    "Mystery music-box"
+   ],
+   "use_for": "Eerie facts",
+   "category": "Riser",
+   "cue_type": "riser",
+   "meme_risk": "SAFE",
+   "prompt": "Detuned music box melody, creepy",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "G166",
+   "name": "Cash register ka-ching",
+   "aliases": [
+    "Cash register ka-ching",
+    "cha-ching"
+   ],
+   "use_for": "Price reveal; profit; \"money\" punchline",
+   "category": "Money",
+   "cue_type": "money",
+   "meme_risk": "SAFE",
+   "prompt": "Old cash register ka-ching with drawer",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "G167",
+   "name": "Coins drop",
+   "aliases": [
+    "Coins drop"
+   ],
+   "use_for": "Savings; spending",
+   "category": "Money",
+   "cue_type": "money",
+   "meme_risk": "SAFE",
+   "prompt": "Handful of coins dropping on table",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "G168",
+   "name": "Money counter",
+   "aliases": [
+    "Money counter"
+   ],
+   "use_for": "Rich flex",
+   "category": "Money",
+   "cue_type": "money",
+   "meme_risk": "SAFE",
+   "prompt": "Bill-counting machine whirr",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "G169",
+   "name": "Slot jackpot",
+   "aliases": [
+    "Slot jackpot"
+   ],
+   "use_for": "Lucky win",
+   "category": "Money",
+   "cue_type": "money",
+   "meme_risk": "SAFE",
+   "prompt": "Casino slot jackpot bells and coins",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "G170",
+   "name": "Bill flick / money rain",
+   "aliases": [
+    "Bill flick / money rain"
+   ],
+   "use_for": "\"Making it rain\"",
+   "category": "Money",
+   "cue_type": "money",
+   "meme_risk": "SAFE",
+   "prompt": "Paper bills flicking",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "G171",
+   "name": "Piggy bank smash",
+   "aliases": [
+    "Piggy bank smash"
+   ],
+   "use_for": "Spending savings",
+   "category": "Money",
+   "cue_type": "money",
+   "meme_risk": "SAFE",
+   "prompt": "Ceramic piggy bank shatter with coins",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "G172",
+   "name": "Stock-exchange bell",
+   "aliases": [
+    "Stock-exchange bell"
+   ],
+   "use_for": "Finance facts",
+   "category": "Money",
+   "cue_type": "money",
+   "meme_risk": "SAFE",
+   "prompt": "Brass bell ringing continuously",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "H173",
+   "name": "Tumbleweed wind",
+   "aliases": [
+    "Tumbleweed wind"
+   ],
+   "use_for": "Nobody reacts; empty",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Desert wind with tumbleweed rolling",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "H174",
+   "name": "Crow caw",
+   "aliases": [
+    "Crow caw"
+   ],
+   "use_for": "Awkward silence (alternative to crickets)",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Single crow caw distant",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "H175",
+   "name": "Rooster",
+   "aliases": [
+    "Rooster"
+   ],
+   "use_for": "Morning; waking up",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Rooster crowing",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "H176",
+   "name": "Birds chirping",
+   "aliases": [
+    "Birds chirping"
+   ],
+   "use_for": "Peaceful morning; calm before chaos",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Morning birdsong",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "H177",
+   "name": "Rain / storm",
+   "aliases": [
+    "Rain / storm"
+   ],
+   "use_for": "Sad mood; cosy facts",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Rain on window",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "H178",
+   "name": "Ocean waves",
+   "aliases": [
+    "Ocean waves"
+   ],
+   "use_for": "Calm; travel",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Gentle waves on beach",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "H179",
+   "name": "Fire crackling",
+   "aliases": [
+    "Fire crackling"
+   ],
+   "use_for": "Cosy or story time",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Campfire crackle",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "H180",
+   "name": "Owl hoot",
+   "aliases": [
+    "Owl hoot"
+   ],
+   "use_for": "Night; spooky",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Owl hooting at night",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "H181",
+   "name": "City traffic",
+   "aliases": [
+    "City traffic"
+   ],
+   "use_for": "Urban setting",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Busy city street ambience",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "H182",
+   "name": "Café murmur",
+   "aliases": [
+    "Café murmur"
+   ],
+   "use_for": "Conversation setting",
+   "category": "Ambience",
+   "cue_type": "ambience",
+   "meme_risk": "SAFE",
+   "prompt": "Café chatter and cups",
+   "duration_seconds": null,
+   "loop": true,
+   "takes": 3
+  },
+  {
+   "ref": "I183",
+   "name": "Laugh track",
+   "aliases": [
+    "Laugh track",
+    "sitcom laugh"
+   ],
+   "use_for": "After a \"joke\"; ironic",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE as a class",
+   "prompt": "Sitcom studio audience laughter, 3 s",
+   "duration_seconds": 3.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I184",
+   "name": "Crowd \"aww\"",
+   "aliases": [
+    "Crowd \"aww\""
+   ],
+   "use_for": "Cute or sad moment",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Studio audience sympathetic 'awww'",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I185",
+   "name": "Crowd \"ooooh\"",
+   "aliases": [
+    "Crowd \"ooooh\""
+   ],
+   "use_for": "Roast lands; scandal",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Audience 'ooooh' reaction",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I186",
+   "name": "Applause / cheer",
+   "aliases": [
+    "Applause / cheer"
+   ],
+   "use_for": "Achievement",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Crowd applause and cheering",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I187",
+   "name": "Slow clap",
+   "aliases": [
+    "Slow clap"
+   ],
+   "use_for": "Sarcastic praise",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Single person slow clapping in empty room",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I188",
+   "name": "Crowd boo",
+   "aliases": [
+    "Crowd boo"
+   ],
+   "use_for": "Bad take",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Crowd booing",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I189",
+   "name": "Gasp",
+   "aliases": [
+    "Gasp"
+   ],
+   "use_for": "Shock reveal",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Sharp audience gasp",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I190",
+   "name": "Evil laugh",
+   "aliases": [
+    "Evil laugh"
+   ],
+   "use_for": "Villain plan",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Deep evil villain laugh",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I191",
+   "name": "Kids \"yay\"",
+   "aliases": [
+    "Kids \"yay\""
+   ],
+   "use_for": "Celebration",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Group of kids cheering yay",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I192",
+   "name": "Gulp",
+   "aliases": [
+    "Gulp"
+   ],
+   "use_for": "Nervous",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Comedic nervous gulp",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I193",
+   "name": "Awkward cough",
+   "aliases": [
+    "Awkward cough"
+   ],
+   "use_for": "Awkward pause",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Single awkward throat clear",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I194",
+   "name": "Wolf whistle",
+   "aliases": [
+    "Wolf whistle"
+   ],
+   "use_for": "Attraction or glow-up",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Wolf whistle",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I195",
+   "name": "Sigh",
+   "aliases": [
+    "Sigh"
+   ],
+   "use_for": "Disappointment",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Long tired sigh",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I196",
+   "name": "Scream (generic)",
+   "aliases": [
+    "Scream (generic)"
+   ],
+   "use_for": "Panic",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Comedic woman scream",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I197",
+   "name": "Baby laugh",
+   "aliases": [
+    "Baby laugh"
+   ],
+   "use_for": "Wholesome",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Baby giggling",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "I198",
+   "name": "Burp",
+   "aliases": [
+    "Burp"
+   ],
+   "use_for": "Gross punchline",
+   "category": "Human",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Loud burp",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J19",
+   "name": "Ana 3amalt eh",
+   "aliases": [
+    "Ana 3amalt eh",
+    "انا عملت ايه"
+   ],
+   "use_for": "Innocent \"what did I do?\" after causing chaos (usage inferred)",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "prompt": "أنا عملت إيه؟",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J25",
+   "name": "Yalla bina",
+   "aliases": [
+    "Yalla bina",
+    "يلا بينا"
+   ],
+   "use_for": "\"Let's go\": start of a segment or transition",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE if re-voiced (common phrase)",
+   "prompt": "يلا بينا!",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J35",
+   "name": "Zaghrouta",
+   "aliases": [
+    "Zaghrouta",
+    "زغروطة"
+   ],
+   "use_for": "Celebration; win; wedding; \"finally!\"",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE (cultural, generic)",
+   "prompt": "Several Egyptian women ululating joyfully, zaghrouta, celebratory, 3 s",
+   "duration_seconds": 3.0,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J36",
+   "name": "Madfa3 el-iftar",
+   "aliases": [
+    "Madfa3 el-iftar",
+    "مدفع الإفطار"
+   ],
+   "use_for": "\"Finally!\" moment; Ramadan iftar; big start",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Single distant ceremonial cannon boom with city echo",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J37",
+   "name": "Mesa7arati drum",
+   "aliases": [
+    "Mesa7arati drum",
+    "طبلة المسحراتي \"اصحى يا نايم\""
+   ],
+   "use_for": "Late-night or wake-up; Ramadan",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE (do not use a real performer)",
+   "prompt": "Hand-held small drum beaten rhythmically in a quiet night street",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J38",
+   "name": "Darbuka / tabla roll",
+   "aliases": [
+    "Darbuka / tabla roll",
+    "طبلة"
+   ],
+   "use_for": "Egyptian drumroll before a reveal",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Fast Egyptian darbuka drum roll ending in a 'tak' accent",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J39",
+   "name": "Mahraganat stab",
+   "aliases": [
+    "Mahraganat stab",
+    "مهرجانات"
+   ],
+   "use_for": "Hype transition; flex; street-energy edit",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-C if sampled from real tracks",
+   "prompt": "Distorted mahraganat-style synth stab with autotuned 'hey!' shout, original",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J40",
+   "name": "Gas-cylinder clang",
+   "aliases": [
+    "Gas-cylinder clang",
+    "أنبوبة البوتاجاز"
+   ],
+   "use_for": "\"Someone's coming\"; Egyptian morning street; annoyance",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Metal wrench banging rhythmically on a gas cylinder in a street",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J42",
+   "name": "Tok-tok / microbus horn",
+   "aliases": [
+    "Tok-tok / microbus horn",
+    "توك توك / ميكروباص"
+   ],
+   "use_for": "Chaos, traffic, Cairo setting",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE",
+   "prompt": "Cairo street traffic with tuk-tuk horns",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  },
+  {
+   "ref": "J43",
+   "name": "Tarab \"Allah!\"",
+   "aliases": [
+    "Tarab \"Allah!\"",
+    "الله!"
+   ],
+   "use_for": "Appreciating something beautiful",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE if re-voiced",
+   "prompt": "Small crowd exclaiming 'Allah!' in admiration, live concert",
+   "duration_seconds": null,
+   "loop": false,
+   "takes": 3
+  }
+ ],
+ "voice": [
+  {
+   "ref": "A2",
+   "name": "Bruh",
+   "aliases": [
+    "Bruh",
+    "bruh moment"
+   ],
+   "use_for": "Deadpan disbelief after a dumb action",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V (low)",
+   "line": "Bruh",
+   "note": "Record an original deadpan male \"bruh\" with TTS or your own voice"
+  },
+  {
+   "ref": "A54",
+   "name": "Nani?!",
+   "aliases": [
+    "Nani?!",
+    "nani"
+   ],
+   "use_for": "Disbelief",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "Community CC0 recordings (VB)",
+   "line": "Nani?!",
+   "note": "Original voice \"Nani?!\""
+  },
+  {
+   "ref": "A64",
+   "name": "Why you always lying",
+   "aliases": [
+    "Why you always lying"
+   ],
+   "use_for": "Calling out a lie",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "Why you always lying",
+   "note": "Original voice line"
+  },
+  {
+   "ref": "A70",
+   "name": "Owen Wilson \"wow\"",
+   "aliases": [
+    "Owen Wilson \"wow\""
+   ],
+   "use_for": "Understated impressed reaction",
+   "category": "Stinger",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "Owen Wilson \"wow\"",
+   "note": "Original voice \"wow\""
+  },
+  {
+   "ref": "J1",
+   "name": "Ba3d 14 sana khedma fi sanawy beto2olli o2af",
+   "aliases": [
+    "Ba3d 14 sana khedma fi sanawy beto2olli o2af",
+    "بعد 14 سنة خدمة في ثانوي بتقولي أقف"
+   ],
+   "use_for": "Exam season; long struggle disrespected",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "بعد 14 سنة خدمة في ثانوي بتقولي أقف",
+   "note": "Text overlay plus original voice line in the same spirit"
+  },
+  {
+   "ref": "J2",
+   "name": "Nas tayebeen awi ya khal",
+   "aliases": [
+    "Nas tayebeen awi ya khal",
+    "ناس طيبين أوي يا خال"
+   ],
+   "use_for": "Sarcasm at someone gullible",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "ناس طيبين أوي يا خال",
+   "note": "Original line or caption"
+  },
+  {
+   "ref": "J6",
+   "name": "Enti bawwazti el-gawaza ya Ensherah",
+   "aliases": [
+    "Enti bawwazti el-gawaza ya Ensherah",
+    "إنتي بوظتي الجوازة يا انشراح"
+   ],
+   "use_for": "Blaming the person who ruined things",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "إنتي بوظتي الجوازة يا انشراح",
+   "note": "Original line"
+  },
+  {
+   "ref": "J8",
+   "name": "3ala Allah 7ekaytek ya set",
+   "aliases": [
+    "3ala Allah 7ekaytek ya set",
+    "على الله حكايتك يا ست"
+   ],
+   "use_for": "Hoping someone is telling the truth; warning",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "على الله حكايتك يا ست",
+   "note": "Original line"
+  },
+  {
+   "ref": "J9",
+   "name": "Haddi denyetak ya wa7sh el-kon",
+   "aliases": [
+    "Haddi denyetak ya wa7sh el-kon",
+    "هدّي دنيتك يا وحش الكون"
+   ],
+   "use_for": "\"Calm down, beast of the universe\": hothead overreacting",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "هدّي دنيتك يا وحش الكون",
+   "note": "Original line"
+  },
+  {
+   "ref": "J10",
+   "name": "Ma3a el-salama ya Miss Egypt",
+   "aliases": [
+    "Ma3a el-salama ya Miss Egypt",
+    "مع السلامة يا مس إيجيت"
+   ],
+   "use_for": "Sarcastic goodbye",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "مع السلامة يا مس إيجيت",
+   "note": "Original line"
+  },
+  {
+   "ref": "J13",
+   "name": "El-to2mou7 7elw",
+   "aliases": [
+    "El-to2mou7 7elw",
+    "الطموح حلو"
+   ],
+   "use_for": "Sarcasm at overreaching ambition",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "الطموح حلو",
+   "note": "Original line"
+  },
+  {
+   "ref": "J17",
+   "name": "7aga sa23a besor3a lel-ostaz",
+   "aliases": [
+    "7aga sa23a besor3a lel-ostaz",
+    "حاجة ساقعة بسرعة للأستاذ"
+   ],
+   "use_for": "\"Quick, a cold drink for the gentleman\": over-hospitality, sucking up",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "حاجة ساقعة بسرعة للأستاذ",
+   "note": "Original line"
+  },
+  {
+   "ref": "J18",
+   "name": "Er7am ommy el-3ayana",
+   "aliases": [
+    "Er7am ommy el-3ayana",
+    "ارحم أمي العيانة"
+   ],
+   "use_for": "Begging for mercy (usage is my inference)",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "ارحم أمي العيانة",
+   "note": "Original line"
+  },
+  {
+   "ref": "J20",
+   "name": "Kollena 3andena w enta ma3andaksh",
+   "aliases": [
+    "Kollena 3andena w enta ma3andaksh",
+    "كلنا عندنا وانت معندكش"
+   ],
+   "use_for": "Teasing someone who lacks something everyone has",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "كلنا عندنا وانت معندكش",
+   "note": "Original line"
+  },
+  {
+   "ref": "J21",
+   "name": "Mate3ayyatsh",
+   "aliases": [
+    "Mate3ayyatsh",
+    "متعيطش"
+   ],
+   "use_for": "\"Don't cry\": mock comfort after a loss",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "متعيطش",
+   "note": "Original line"
+  },
+  {
+   "ref": "J22",
+   "name": "3ayez terou7 le-mama",
+   "aliases": [
+    "3ayez terou7 le-mama",
+    "عايز تروح لماما"
+   ],
+   "use_for": "\"Want to go to mommy?\": taunting someone scared",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "عايز تروح لماما",
+   "note": "Original line"
+  },
+  {
+   "ref": "J23",
+   "name": "Enta 3ayez tebawwaz akhla2y",
+   "aliases": [
+    "Enta 3ayez tebawwaz akhla2y",
+    "إنت عايز تبوظ اخلاقي"
+   ],
+   "use_for": "\"You want to ruin my manners?\": restraint before snapping",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "إنت عايز تبوظ اخلاقي",
+   "note": "Original line"
+  },
+  {
+   "ref": "J24",
+   "name": "Samo 3aleko",
+   "aliases": [
+    "Samo 3aleko",
+    "سامو عليكو"
+   ],
+   "use_for": "Mangled \"salamu alaykum\": comedic entrance or greeting",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "سامو عليكو",
+   "note": "Original line"
+  },
+  {
+   "ref": "J26",
+   "name": "La 7elwa, sada2tak w e2tana3t",
+   "aliases": [
+    "La 7elwa, sada2tak w e2tana3t",
+    "لا حلوه صدقتك واقتنعت"
+   ],
+   "use_for": "\"Nice, I totally believe you\": sarcasm at an obvious lie",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "لا حلوه صدقتك واقتنعت",
+   "note": "Original line"
+  },
+  {
+   "ref": "J27",
+   "name": "Betedhak 3ala eh ya Shobeir",
+   "aliases": [
+    "Betedhak 3ala eh ya Shobeir",
+    "بتضحك علي ايه يشوبير"
+   ],
+   "use_for": "\"What are you laughing at?\" (Shobeir = sports TV host, inferred)",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "بتضحك علي ايه يشوبير",
+   "note": "Original line"
+  },
+  {
+   "ref": "J29",
+   "name": "Ya ibn el-la3eeba",
+   "aliases": [
+    "Ya ibn el-la3eeba",
+    "يا ابن اللعيبه"
+   ],
+   "use_for": "\"You sly player!\": clever move or smooth trick (usage inferred)",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "يا ابن اللعيبه",
+   "note": "Original line"
+  },
+  {
+   "ref": "J30",
+   "name": "Masry 7azeen / Betetamlo fina keda leh",
+   "aliases": [
+    "Masry 7azeen / Betetamlo fina keda leh",
+    "مصري حزين / بتعملوا فينا كده ليه"
+   ],
+   "use_for": "Victim \"why are you doing this to us?\"",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V",
+   "line": "مصري حزين / بتعملوا فينا كده ليه",
+   "note": "Original line"
+  },
+  {
+   "ref": "J44",
+   "name": "Goal commentator scream",
+   "aliases": [
+    "Goal commentator scream",
+    "جوووول"
+   ],
+   "use_for": "Big win",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V if a real commentator",
+   "line": "جوووول",
+   "note": "Original voice \"جووووول\""
+  },
+  {
+   "ref": "J46",
+   "name": "Ya lahwy",
+   "aliases": [
+    "Ya lahwy",
+    "يا لهوي"
+   ],
+   "use_for": "Panic or embarrassment",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE if re-voiced",
+   "line": "يا لهوي",
+   "note": "Original TTS"
+  },
+  {
+   "ref": "J47",
+   "name": "Eh da?",
+   "aliases": [
+    "Eh da?",
+    "إيه ده؟"
+   ],
+   "use_for": "Confusion; \"what is this?\"",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE if re-voiced",
+   "line": "إيه ده؟",
+   "note": "Original TTS"
+  },
+  {
+   "ref": "J48",
+   "name": "Ya 3am",
+   "aliases": [
+    "Ya 3am",
+    "يا عم"
+   ],
+   "use_for": "Dismissive \"come on, man\"",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "SAFE if re-voiced",
+   "line": "يا عم",
+   "note": "Original TTS"
+  },
+  {
+   "ref": "J50",
+   "name": "El-Kebeer Awi lines",
+   "aliases": [
+    "El-Kebeer Awi lines",
+    "الكبير أوي"
+   ],
+   "use_for": "Ahmed Mekky Ramadan series; widely memed",
+   "category": "Egyptian",
+   "cue_type": "sting",
+   "meme_risk": "RISKY-V/C",
+   "line": "الكبير أوي",
+   "note": "Original lines"
+  }
+ ]
+}

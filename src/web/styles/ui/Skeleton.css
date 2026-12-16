@@ -1,0 +1,56 @@
+/* ui/Skeleton.tsx: grey blocks shaped like the content that is coming. */
+.skeleton {
+  display: block;
+  background: var(--skeleton);
+  border-radius: var(--r-sm);
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+@keyframes skeleton {
+  0%,
+  100% {
+    background: var(--skeleton);
+  }
+  50% {
+    background: var(--skeleton-shine);
+  }
+}
+.skeleton-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.skeleton-text .skeleton {
+  height: 12px;
+}
+.skeleton-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px var(--space-1);
+  border-bottom: 1px solid var(--border);
+}
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--skeleton-min, 200px), 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.skeleton-picture {
+  aspect-ratio: var(--aspect);
+  border-radius: var(--r-lg);
+}
+.skeleton-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

@@ -1,0 +1,60 @@
+/* Channel accounts (features/channel-accounts): the password cell (hidden, revealed, copy), values
+   with a copy button, the add/edit form in two columns, and the password log. */
+.channel-account-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.channel-account-copyable,
+.channel-account-password {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+.channel-account-value {
+  overflow-wrap: anywhere;
+}
+.channel-account-password-mask {
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.channel-account-password-value {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.channel-account-notes {
+  white-space: pre-wrap;
+}
+.channel-account-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+}
+.channel-account-form-wide {
+  grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+  .channel-account-form {
+    grid-template-columns: 1fr;
+  }
+}
+.channel-account-audit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.channel-account-audit-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.channel-account-audit-row time {
+  margin-left: auto;
+}

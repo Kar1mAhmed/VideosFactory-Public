@@ -1,0 +1,5 @@
+[
+  { "file": "01-wake-up.svg", "kind": "example", "caption": "Board sketch, not a finished render. Wake-up shot: a surprised cat built from cyan tubes with a pink belly and yellow ring eyes, a yellow neon clock, the pink floor strip and a white Arabic headline with one pink word. Shows the tube construction, the single glow group and the three-colour limit." },
+  { "file": "02-night-eyes.svg", "kind": "example", "caption": "Board sketch, not a finished render. Night shot on a darker navy: eyes become solid glowing yellow with slit pupils, a moon ring in a window, a cyan outlined stat box. Shows that only light sources are yellow and how the alert expression is made." },
+  { "file": "03-sleep.svg", "kind": "example", "caption": "Board sketch, not a finished render. Closing shot: the cat as a flat curled ellipse on a pink outlined cushion, eyes as yellow arcs, rising Z letters and a large '16' in pink. Shows the sleep pose and the hero-stat headline treatment." }
+]

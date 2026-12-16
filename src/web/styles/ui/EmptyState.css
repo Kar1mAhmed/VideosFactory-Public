@@ -1,0 +1,19 @@
+/* ui/EmptyState.tsx */
+.empty {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 44px var(--space-6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.empty.compact {
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--r-lg);
+}
+.empty-text {
+  max-width: 52ch;
+  color: var(--text-muted);
+}

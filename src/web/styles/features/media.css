@@ -1,0 +1,188 @@
+/* features/media: the videos and voiceovers lists, and the video dialog. */
+.table.media .t-main {
+  width: 44%;
+}
+.media-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-1);
+}
+.media-status {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.media-select {
+  width: auto;
+}
+.media-audio {
+  width: 100%;
+}
+.media-generate {
+  padding: var(--space-3) 14px;
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+}
+.uploading-hint {
+  color: var(--warn-text);
+  font-weight: 600;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* The video dialog (DESIGN.md "Detail modal") */
+.video-modal {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.vm-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.vm-video {
+  width: 100%;
+  max-height: 62vh;
+  border-radius: var(--r-lg);
+  background: var(--surface-media);
+  display: block;
+}
+.vm-poster {
+  width: 100%;
+  border-radius: var(--r-md);
+  margin-bottom: 10px;
+}
+.v-missing {
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  padding: var(--space-4);
+}
+.vm-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+.vm-facts dt {
+  color: var(--text-muted);
+}
+.vm-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.vm-danger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+.vm-act {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.vm-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.vm-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.vm-status p {
+  margin: 0;
+}
+.vm-warning {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 10px var(--space-3);
+  border-radius: var(--r-md);
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+.vm-desc {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+.vm-notes {
+  white-space: pre-wrap;
+}
+.vm-panel {
+  min-height: 220px;
+}
+.vm-preview,
+.vm-files {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+/* One column on a phone: the video, its facts, then status and tabs, and the file actions last. */
+@media (max-width: 860px) {
+  /* the shell breakpoint: the dialog is not in the page column, so no container query */
+  .video-modal {
+    grid-template-columns: 1fr;
+  }
+  .vm-side {
+    display: contents;
+  }
+  .vm-preview {
+    order: 0;
+  }
+  .vm-facts {
+    order: 1;
+  }
+  .vm-main {
+    order: 2;
+  }
+  .vm-files {
+    order: 3;
+  }
+  .vm-video {
+    max-height: 50vh;
+  }
+  .vm-side .v-missing {
+    aspect-ratio: auto;
+    min-height: 120px;
+  }
+}
+@container (max-width: 760px) {
+  .table.media tbody tr {
+    /* The first column is the poster frame (videos) or the play button (voiceovers), at its own size. */
+    grid-template-columns: auto 1fr 1fr;
+  }
+  .table.media .t-play {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .table.media .t-main {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+  .table.media td[data-label="Project"],
+  .table.media td[data-label="Voice"],
+  .table.media td[data-label="Length"] {
+    grid-column: 2;
+  }
+}

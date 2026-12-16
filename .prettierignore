@@ -1,0 +1,21 @@
+# Build output and generated files
+dist/
+.wrangler/
+node_modules/
+src/worker/seed/bundle.json
+src/worker/seed/assets.manifest.json
+worker-configuration.d.ts
+package-lock.json
+
+# The video work: out of scope for the dashboard's formatting
+remotion/
+projects/
+experiments/
+tools/
+services/
+seed/
+renders/
+brand/
+
+# Snapshots are written by the tests, byte for byte
+**/__snapshots__/

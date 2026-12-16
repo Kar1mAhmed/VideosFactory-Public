@@ -1,0 +1,66 @@
+/* ui/Card.tsx, ui/Tile.tsx */
+.card {
+  background: var(--surface-sunken);
+  border-radius: var(--r-lg);
+  padding: var(--space-5) 22px;
+}
+.card.outline {
+  background: var(--surface-sheet);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+.card.flush {
+  padding: 0;
+  overflow: hidden;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 190px;
+  padding: 18px var(--space-5);
+  border-radius: var(--r-xl);
+  text-decoration: none;
+  color: var(--tile-text);
+  transition: transform var(--dur-base) var(--ease);
+}
+a.tile:hover,
+button.tile:hover {
+  transform: translateY(-2px);
+}
+button.tile {
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bg-lilac {
+  background: var(--tile-lilac);
+  color: var(--tile-text);
+}
+.bg-mint {
+  background: var(--tile-mint);
+  color: var(--tile-text);
+}
+.bg-sun {
+  background: var(--tile-sun);
+  color: var(--tile-text);
+}
+.bg-coral {
+  background: var(--tile-coral);
+  color: var(--tile-text);
+}
+.bg-sky {
+  background: var(--tile-sky);
+  color: var(--tile-text);
+}
+.bg-soft {
+  background: var(--surface-sunken);
+}

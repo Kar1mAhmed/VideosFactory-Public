@@ -1,0 +1,34 @@
+/* features/skills: the skills list and a skill's page */
+.skill-row {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+.skill-row-link {
+  display: inline-block;
+}
+.skill-row-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.skill-row-desc {
+  display: block;
+  margin-top: 2px;
+}
+.skill-row-meta {
+  display: block;
+  margin-top: 6px;
+}
+.skill-row-switch {
+  flex: none;
+  min-width: 72px;
+}
+/* A switched-off skill reads quieter; its switch keeps full contrast. */
+.skill-row-off > .grow {
+  opacity: 0.6;
+}
+.skill-editor-switch {
+  min-height: var(--control-h);
+}
+.skill-editor-note {
+  max-width: 340px;
+}

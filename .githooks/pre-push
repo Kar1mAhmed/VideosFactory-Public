@@ -1,0 +1,46 @@
+#!/bin/sh
+# Refuse a push when the branch is missing work that is already on the remote.
+# Rule 1 in CLAUDE.md: pull before you push. Do not bypass with --no-verify.
+
+remote="$1"
+zero=0000000000000000000000000000000000000000
+fail=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue   # deleting a branch
+  branch=${remote_ref#refs/heads/}
+
+  # 1. The branch on the remote you push to: you must have all of it.
+  if git fetch -q "$remote" "$branch" 2>/dev/null; then
+    tip=$(git rev-parse FETCH_HEAD)
+    if ! git merge-base --is-ancestor "$tip" "$local_sha"; then
+      echo "✗ $remote/$branch has commits you do not have. Run: git pull $remote $branch" >&2
+      fail=1
+    fi
+  fi
+
+  # 2. The team's main: you must have merged the latest of it.
+  team=upstream
+  git remote get-url upstream >/dev/null 2>&1 || team=origin
+  if git fetch -q "$team" main 2>/dev/null; then
+    main_tip=$(git rev-parse FETCH_HEAD)
+    if ! git merge-base --is-ancestor "$main_tip" "$local_sha"; then
+      behind=$(git rev-list --count "$local_sha..$main_tip")
+      echo "✗ $branch is $behind commit(s) behind $team/main. Run: git merge $team/main, fix conflicts, build, then push." >&2
+      fail=1
+    fi
+  fi
+done
+
+if [ "$fail" -ne 0 ]; then
+  echo "Push refused: pull the latest work first (see CLAUDE.md, rule 1)." >&2
+  exit 1
+fi
+
+# 3. Lint, typecheck, tests and build must pass (docs/engineering/testing.md).
+if ! npm run check; then
+  echo "✗ npm run check failed. Fix what it reports, then push again." >&2
+  echo "Push refused: the check must pass before a push (see CLAUDE.md, rule 3)." >&2
+  exit 1
+fi
+exit 0

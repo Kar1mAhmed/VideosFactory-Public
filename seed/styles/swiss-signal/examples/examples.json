@@ -1,0 +1,5 @@
+[
+  { "file": "01-opening-number.svg", "kind": "example", "caption": "Board sketch, not a finished render. Opening section: a 700 px black '30' with a blue 'ms' unit, a lead-in line and a route timeline with a blue progress line and dot. Shows the hero-number rule, left alignment on the x=120 grid line and one blue element per idea." },
+  { "file": "02-cable-cross-section.svg", "kind": "example", "caption": "Board sketch, not a finished render. Explainer section: a cable cross-section built from concentric rings with a dotted wire ring, a 17 mm dimension line and a four-item mono legend. Shows how diagrams are made only from circles and rules and assembled ring by ring." },
+  { "file": "03-share-grid.svg", "kind": "example", "caption": "Board sketch, not a finished render. Payoff section: '95%' in blue above a 5 by 4 grid of cells with nineteen blue and one hairline grey. Shows the share chart construction and the section marker (number at x=136, title at x=556)." }
+]

@@ -1,0 +1,1047 @@
+/* features/publishing: where a video is posted (marks, cells, legend), the platform rows and
+   checks, the Publishing page (scope, tiles, grid, channels), the review dialog, captions, and a
+   project's Distribution tab. Tokens only; every colour has its dark value in tokens.css. */
+
+/* ---- post states: marks (PlatformStrip, PlatformLegend), words (PlatformCell), dots ---- */
+.pstrip {
+  display: inline-flex;
+  gap: 3px;
+  margin-top: var(--space-1);
+  vertical-align: middle;
+}
+.row .pstrip {
+  margin-top: 0;
+}
+.table td > .pstrip {
+  display: flex;
+  width: max-content;
+}
+.pmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 30px;
+  min-height: 18px;
+  padding: 2px 5px;
+  border-radius: var(--r-xs);
+  font-size: var(--fs-3xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pmark.s-posted {
+  background: var(--ok-text);
+  color: var(--surface-sheet);
+}
+.pmark.s-posting,
+.pmark.s-scheduled {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  box-shadow: inset 0 0 0 1.5px var(--warn-line);
+}
+.pmark.s-failed {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  box-shadow: inset 0 0 0 1.5px var(--danger-line);
+}
+.pmark.s-none {
+  background: transparent;
+  color: var(--text-muted);
+  box-shadow: inset 0 0 0 1.5px var(--border-control);
+}
+a.pmark:hover {
+  opacity: 0.82;
+}
+a.pmark:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+.plegend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+.plegend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.plegend .pmark {
+  min-width: 20px;
+}
+
+.pstate {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pstate.s-posted,
+.pstate-text.s-posted {
+  color: var(--ok-text);
+}
+.pstate.s-posting,
+.pstate.s-scheduled,
+.pstate-text.s-posting,
+.pstate-text.s-scheduled {
+  color: var(--warn-text);
+}
+.pstate.s-failed,
+.pstate-text.s-failed {
+  color: var(--danger-text);
+}
+.pstate.s-none {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.pstate-text.s-none {
+  color: var(--text-muted);
+}
+.pcell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.pcell-sub {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.pcell-sub a {
+  color: inherit;
+}
+
+.pdot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.pdot.s-posted {
+  background: var(--ok);
+}
+.pdot.s-posting,
+.pdot.s-scheduled {
+  background: var(--warn);
+}
+.pdot.s-failed {
+  background: var(--danger-dot);
+}
+.pdot.s-none {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--border-control);
+}
+
+/* ---- platform rows (ui/Disclosure, variant row, class prow) ---- */
+.pchecks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pchecks-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--control-h-sm);
+}
+.pneed {
+  color: var(--warn-text);
+}
+.plive {
+  color: var(--ok-text);
+}
+.pwarn {
+  margin: 0;
+  color: var(--warn-text);
+}
+.prows {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.prow .pmeta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prow .pstate {
+  min-width: 76px;
+  justify-content: flex-end;
+}
+.prow.v-warn .pdot {
+  background: var(--warn);
+}
+.prow.v-fail .pdot {
+  background: var(--danger-dot);
+}
+.prow.v-warn.acked .pdot {
+  background: var(--ok);
+}
+.prow.v-warn:not(.acked).open {
+  background: var(--warn-wash);
+}
+.prow.v-fail.open,
+.prow.ps-failed.open {
+  background: var(--danger-wash);
+}
+.prow .disclosure-body {
+  padding-left: 30px;
+}
+/* A phone-wide video dialog: the summary line goes under the name instead of squeezing it. */
+@container (max-width: 520px) {
+  .disclosure.row.prow > .disclosure-head {
+    flex-wrap: wrap;
+  }
+  .prow .pmeta {
+    order: 1;
+    flex-basis: 100%;
+    padding-left: 18px;
+    white-space: normal;
+  }
+  .prow .pstate {
+    min-width: 0;
+    flex: none;
+  }
+  .prow .disclosure-body {
+    padding-left: var(--space-3);
+  }
+}
+.pself-start {
+  align-self: flex-start;
+}
+.pcheck-findings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pearn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--border);
+}
+.pearn p {
+  margin: 0;
+}
+.pearn-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.pfindings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-label);
+  line-height: 1.45;
+}
+.pfindings li {
+  padding-left: 14px;
+  position: relative;
+}
+.pfindings li::before {
+  content: "*";
+  position: absolute;
+  left: 2px;
+  color: var(--border-strong);
+}
+.pfindings li.warn::before {
+  content: "!";
+  font-weight: 700;
+  color: var(--warn);
+}
+.pfindings li.fail::before {
+  content: "x";
+  font-weight: 700;
+  color: var(--danger-dot);
+}
+.pfindings li.pass {
+  color: var(--text-muted);
+}
+.pfindings li.pass::before {
+  content: "v";
+  font-weight: 700;
+  color: var(--ok);
+}
+
+/* a channel inside a platform row (ChannelPostRow) and recording a post by hand */
+.pchannels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.pchannel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h-sm);
+  font-size: var(--fs-sm);
+}
+.pchannel[aria-busy="true"] .pch-what {
+  opacity: 0.7;
+}
+.pch-name {
+  font-weight: 600;
+}
+.pch-what {
+  flex: 1;
+  min-width: 120px;
+  font-size: var(--fs-sm);
+}
+.pch-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.pch-open {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+.pub-error {
+  flex-basis: 100%;
+  color: var(--danger-text);
+  font-size: var(--fs-label);
+}
+.prec {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.prec .input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ---- the Publishing page: scope, tiles, grid, channels ---- */
+.pub-scope {
+  --track-bg: var(--surface-sheet);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) 18px;
+  padding: 14px var(--space-4);
+  background: var(--surface-sunken);
+  border-radius: var(--r-lg);
+}
+.pub-scope-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.pub-scope-label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.pub-scope-field .select {
+  width: auto;
+  min-width: 180px;
+  max-width: 280px;
+}
+.pub-scope-clear {
+  margin-left: auto;
+  align-self: center;
+}
+.pub-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.pub-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-3) 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-sheet);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+.pub-tile:hover {
+  border-color: var(--border-ink);
+}
+.pub-tile:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+.pub-tile:active {
+  transform: translateY(1px);
+}
+.pub-tile-n {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.pub-tile-label {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+.pub-tile-help {
+  font-size: var(--fs-2xs);
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+.pub-tile.hot.t-failed .pub-tile-n {
+  color: var(--danger-text);
+}
+.pub-tile.hot.t-review .pub-tile-n {
+  color: var(--warn-text);
+}
+.pub-tile.active {
+  background: var(--surface-inverse);
+  border-color: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+.pub-tile.active .pub-tile-help {
+  color: var(--text-on-inverse-muted);
+}
+.pub-tile.active .pub-tile-n,
+.pub-tile.active.hot .pub-tile-n {
+  color: var(--text-on-inverse);
+}
+
+@container (max-width: 940px) {
+  .pub-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width: 520px) {
+  .pub-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pub-tile-help {
+    display: none;
+  }
+  .pub-scope-field,
+  .pub-scope-field .select {
+    width: 100%;
+    max-width: none;
+  }
+  .pub-scope-clear {
+    margin-left: 0;
+  }
+}
+
+.connect-notices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.connect-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: 0;
+}
+
+/* the grid of videos (ReviewView, PostsView) */
+.pub-video {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.pub-video-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pub-uploading {
+  color: var(--warn-text);
+  font-weight: 600;
+}
+.pub-grid {
+  table-layout: fixed;
+}
+.pub-grid .t-main {
+  width: auto;
+  min-width: 0;
+}
+.pub-grid .pub-col-platform {
+  width: 15%;
+  white-space: normal;
+}
+.pub-grid.one .pub-col-platform {
+  width: 40%;
+}
+.pub-grid.one .pcell-sub {
+  max-width: 320px;
+}
+.pub-grid .pub-col-checks {
+  width: 26%;
+}
+.pub-grid .pub-col-made {
+  width: 16%;
+}
+.pub-grid .pub-col-act {
+  width: 140px;
+  text-align: right;
+}
+.pub-grid-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.pub-grid-foot p {
+  margin: 0;
+}
+@container (max-width: 760px) {
+  .pub-grid td,
+  .pub-grid .pub-col-platform,
+  .pub-grid .pub-col-checks,
+  .pub-grid .pub-col-made,
+  .pub-grid .pub-col-act {
+    width: auto;
+    min-width: 0;
+  }
+  .pub-grid .pub-col-act {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .pub-grid .pub-col-act::before {
+    display: none !important;
+  }
+  .pub-grid .pcell-sub {
+    max-width: 100%;
+  }
+}
+.check-summary {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+.cs-pass {
+  color: var(--ok-text);
+}
+.cs-warn {
+  color: var(--warn-text);
+}
+.cs-fail {
+  color: var(--danger-text);
+}
+
+/* the Channels view */
+.pub-channels {
+  display: grid;
+  gap: 22px;
+}
+.pub-chan-project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pub-chan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.pub-chan-head .h3 {
+  margin: 0;
+}
+.pub-chan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.pub-chan-list li + li {
+  border-top: 1px solid var(--border);
+}
+.pub-chan {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: var(--space-3) 14px;
+  border: 0;
+  background: var(--surface-sheet);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pub-chan:hover {
+  background: var(--surface-hover);
+}
+.pub-chan:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+.pub-chan .pmark {
+  min-width: 34px;
+  padding: var(--space-1) 6px;
+  font-size: var(--fs-2xs);
+}
+.pub-chan-name {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.pub-chan-name .small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pub-chan-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  white-space: nowrap;
+}
+@container (max-width: 520px) {
+  .pub-chan {
+    flex-wrap: wrap;
+  }
+  .pub-chan-stats {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: 48px;
+  }
+}
+
+/* ---- the review and send dialog (ReviewModal) ---- */
+.review-modal-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 42%) 1fr;
+  gap: var(--space-6);
+}
+.review-modal-body .stack {
+  min-width: 0;
+}
+.review-video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  border-radius: var(--r-md);
+  background: var(--surface-media);
+}
+.review-video-missing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 16;
+  max-height: 50vh;
+  padding: var(--space-4);
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+  text-align: center;
+}
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.schedule-list {
+  display: grid;
+  gap: 10px;
+}
+.schedule-row {
+  display: grid;
+  gap: 6px;
+  padding: var(--space-2) 10px;
+  border-radius: var(--r-sm);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+.schedule-row.blocked {
+  background: var(--surface-sunken);
+}
+.schedule-row.blocked .checkbox > span {
+  color: var(--text-muted);
+}
+.schedule-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.schedule-row-head .chip a {
+  color: inherit;
+}
+.schedule-row-when {
+  display: grid;
+  gap: 6px;
+  padding-left: 26px;
+}
+.schedule-row-when .input {
+  max-width: 260px;
+}
+@media (max-width: 860px) {
+  .review-modal-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* captions (CaptionsEditor) */
+.captions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.captions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.caption-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.caption-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+.caption-count {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.caption-count.over {
+  color: var(--danger-text);
+  font-weight: 700;
+}
+.caption-tab-danger {
+  color: var(--danger-text);
+}
+.tab.active .caption-tab-danger {
+  color: inherit;
+}
+.caption-error,
+.caption-warning {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+.caption-error {
+  color: var(--danger-text);
+}
+.caption-warning {
+  color: var(--warn-text);
+}
+
+/* ---- a project's Distribution tab ---- */
+.distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.distribution-lead {
+  margin: 0;
+}
+.platform-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 22px;
+  border-bottom: 1.5px solid var(--border);
+}
+.platform-section:last-of-type {
+  border-bottom: 0;
+}
+.platform-section p {
+  margin: 0;
+}
+.platform-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.platform-section-head .h3 {
+  margin: 0;
+}
+.platform-section .h3 .count {
+  margin-inline-start: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.accounts-table {
+  table-layout: fixed;
+}
+.accounts-table .account-col-status {
+  width: 36%;
+  white-space: normal;
+}
+.accounts-table .account-col-actions {
+  width: 200px;
+  text-align: right;
+}
+.account-name {
+  cursor: default;
+}
+.account-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.account-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-h-sm);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.token-state {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-sm);
+}
+.token-warn {
+  font-size: var(--fs-sm);
+  color: var(--warn-text);
+}
+.token-danger {
+  font-size: var(--fs-sm);
+  color: var(--danger-text);
+}
+@container (max-width: 760px) {
+  .accounts-table .account-col-actions {
+    text-align: left;
+  }
+  .account-actions {
+    justify-content: flex-start;
+  }
+}
+.add-channel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-sheet);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+.add-channel-own {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.add-channel-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+.add-channel .field {
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+}
+.connect-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.link-created {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--r-sm);
+  background: var(--highlight);
+  color: var(--text-on-highlight);
+}
+.link-created p {
+  margin: 0;
+}
+.link-url {
+  padding: 6px var(--space-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-sheet);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  word-break: break-all;
+}
+
+/* ---- Channel health (pages/ChannelHealthPage, components/ChannelHealthModal) ---- */
+.health-filters {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 320px;
+}
+.health-channel,
+.health-status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+.health-reasons {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+.health-incidents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.health-incidents li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.health-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.health-form .field {
+  flex: 1;
+  min-width: 180px;
+  margin: 0;
+}
+/* ---- a finding's rule and source (CheckDetails) ---- */
+.pfinding-ref {
+  white-space: nowrap;
+  font-size: var(--fs-label);
+  color: var(--text-muted);
+}
+
+/* ---- Publishing > Rules ---- */
+.rule-cell {
+  display: block;
+}
+.rule-focus {
+  padding: var(--space-2);
+  border-radius: var(--r-sm);
+  background: var(--highlight);
+  color: var(--text-on-highlight);
+}
+.rule-message {
+  margin: 4px 0 0;
+}
+.rule-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.rule-proposal p {
+  margin: 0;
+}
+.rule-quote {
+  margin: 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--border-strong);
+  font-style: italic;
+}
+.rule-changes {
+  margin: 0;
+  padding-left: var(--space-3);
+  display: grid;
+  gap: 4px;
+  font-size: var(--fs-label);
+}
+.rule-change-field {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+/* A TikTok channel's settings in the send dialog (TikTokPostOptions). */
+.tiktok-options {
+  display: grid;
+  gap: 10px;
+  padding-left: 26px;
+}
+.tiktok-creator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tiktok-field {
+  display: grid;
+  gap: 4px;
+}
+.tiktok-field .select {
+  max-width: 260px;
+}
+.tiktok-checks {
+  display: grid;
+  gap: 4px;
+}
+.review-terms {
+  margin: 0;
+  text-align: right;
+}
+.pub-error .btn {
+  vertical-align: baseline;
+}
+.pub-error-raw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+.pub-error-raw code {
+  overflow-wrap: anywhere;
+}

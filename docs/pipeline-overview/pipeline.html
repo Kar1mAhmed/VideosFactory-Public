@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Videos Factory — نظرة عامة على السيستم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --bg: #FAF7F1;
+    --panel: #FFFFFF;
+    --ink: #1B1A21;
+    --muted: #6A6774;
+    --line: #E6E0D4;
+    --s1: #2F55D4;  --s1t: #EEF2FF;
+    --s2: #D9480F;  --s2t: #FFF3EA;
+    --s3: #2B8A3E;  --s3t: #EDF8EF;
+    --s4: #6741D9;  --s4t: #F3EFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .mono { font-family: "IBM Plex Mono", Consolas, monospace; direction: ltr; unicode-bidi: isolate; }
+  .page {
+    width: 210mm; height: 297mm;
+    padding: 10mm 11mm 9mm 15mm;
+    position: relative; overflow: hidden;
+    background: var(--bg);
+    page-break-after: always; break-after: page;
+    display: flex; flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  /* ---------- header ---------- */
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 12px; }
+  .eyebrow { font-size: 9px; letter-spacing: .16em; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 25px; font-weight: 700; line-height: 1.25; margin-top: 3px; }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .stats { display: flex; gap: 6px; flex-shrink: 0; }
+  .stat { background: var(--ink); color: #fff; border-radius: 9px; padding: 6px 11px; text-align: center; min-width: 74px; }
+  .stat b { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .stat span { font-size: 8.5px; opacity: .75; }
+
+  /* ---------- stages ---------- */
+  .stage {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 12px 12px; position: relative;
+    border-inline-start: 4px solid var(--c);
+  }
+  .s1 { --c: var(--s1); --t: var(--s1t); }
+  .s2 { --c: var(--s2); --t: var(--s2t); }
+  .s3 { --c: var(--s3); --t: var(--s3t); }
+  .s4 { --c: var(--s4); --t: var(--s4t); }
+  .stage-head { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .num {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff;
+    font-weight: 700; font-size: 13px; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .stage-head h2 { font-size: 15.5px; font-weight: 700; }
+  .when { font-size: 10.5px; color: var(--muted); }
+  .who {
+    margin-inline-start: auto; font-size: 9.5px; font-weight: 600; color: var(--c);
+    background: var(--t); border-radius: 99px; padding: 3px 10px;
+  }
+  .down { height: 16px; display: grid; place-items: center; }
+  .down svg { width: 14px; height: 14px; }
+
+  .row { display: grid; gap: 9px; }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+
+  .card {
+    background: var(--t); border-radius: 10px; padding: 8px 10px 9px; position: relative;
+    display: flex; flex-direction: column; gap: 3px; min-height: 0;
+  }
+  .card h3 { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+  .card .en { font-size: 8px; color: var(--c); font-weight: 600; letter-spacing: .02em; text-align: right; }
+  .card p { font-size: 10.2px; line-height: 1.55; color: #3A3842; }
+  .badge {
+    align-self: flex-start; font-size: 8.5px; font-weight: 600; margin-top: auto;
+    background: #fff; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+    border-radius: 99px; padding: 1.5px 8px;
+  }
+  .card .gap { flex: 1; min-height: 3px; }
+  .note { font-size: 10px; color: var(--muted); margin-top: 8px; }
+  .note b { color: var(--ink); font-weight: 600; }
+
+  /* plus / arrow connectors between cards */
+  .plus .card:not(:last-child)::after,
+  .flow .card:not(:last-child)::after {
+    position: absolute; left: -9px; top: 50%; transform: translate(-50%, -50%);
+    width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 1px solid var(--line);
+    color: var(--c); font-size: 10px; font-weight: 700; line-height: 13px; text-align: center; z-index: 2;
+    font-family: "IBM Plex Mono", Consolas, monospace;
+  }
+  .plus .card:not(:last-child)::after { content: "+"; }
+  .flow .card:not(:last-child)::after { content: "←"; line-height: 12px; }
+  .flow.wrap4 .card:nth-child(4)::after { display: none; }
+
+  /* step cards */
+  .step h3 { display: flex; align-items: center; gap: 6px; }
+  .step h3 i {
+    font-style: normal; font-family: "IBM Plex Mono", Consolas, monospace; font-size: 9.5px; font-weight: 600;
+    width: 17px; height: 17px; border-radius: 5px; background: var(--c); color: #fff;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .tag {
+    align-self: flex-start; margin-top: auto; font-size: 8.5px; font-weight: 600;
+    border-radius: 5px; padding: 1.5px 7px; display: inline-flex; gap: 4px; align-items: center;
+  }
+  .tag.d1 { background: #1E3A8A; color: #fff; }
+  .tag.r2 { background: #F38020; color: #fff; }
+  .tag.lib { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .tag.tbd { background: #fff; color: #9A6700; border: 1px dashed #D4A72C; }
+  .step.done { background: var(--ink); }
+  .step.done h3, .step.done p { color: #fff; }
+  .step.done p { opacity: .82; }
+  .step.done h3 i { background: #fff; color: var(--ink); }
+
+  .trigger {
+    display: flex; align-items: center; gap: 9px; margin-bottom: 9px;
+    border: 1px dashed color-mix(in srgb, var(--c) 45%, transparent); border-radius: 9px; padding: 6px 10px;
+    font-size: 10.8px;
+  }
+  .cron {
+    font-family: "IBM Plex Mono", Consolas, monospace; font-size: 9px; font-weight: 600; letter-spacing: .06em;
+    background: var(--c); color: #fff; border-radius: 5px; padding: 2px 7px; flex-shrink: 0;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+  .chip { font-size: 9.5px; font-weight: 500; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 1.5px 8px; }
+
+  /* feedback loop on the left edge */
+  .loop {
+    position: absolute; left: 5.5mm; width: 6.5mm;
+    border: 2px dashed var(--s4); border-right: none; border-radius: 14px 0 0 14px;
+  }
+  .loop::before { /* arrowhead into stage 1 */
+    content: ""; position: absolute; right: -7px; top: -7px;
+    border: 6px solid transparent; border-left-color: var(--s4);
+  }
+  .loop span {
+    position: absolute; top: 50%; left: -2px; transform: translate(-50%, -50%) rotate(-90deg);
+    white-space: nowrap; font-size: 9.5px; font-weight: 600; color: var(--s4); background: var(--bg); padding: 0 8px;
+  }
+
+  footer.legend {
+    margin-top: auto; padding-top: 9px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    font-size: 9.8px; color: var(--muted);
+  }
+  footer.legend > div { display: flex; align-items: center; gap: 6px; }
+  footer.legend .tag { margin: 0; }
+  .dash { width: 22px; border-top: 2px dashed var(--s4); }
+
+  /* ---------- page 2 ---------- */
+  .two { padding: 13mm 14mm 11mm; }
+  .two h1 { font-size: 24px; }
+  .lead {
+    font-size: 13.5px; line-height: 1.85; margin: 10px 0 14px; padding: 12px 15px;
+    background: var(--ink); color: #fff; border-radius: 13px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px 12px; border-top: 3px solid var(--c, var(--line)); }
+  .box h2 { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+  .box h2 .num { width: 21px; height: 21px; font-size: 11.5px; }
+  .box p, .box li { font-size: 11.3px; line-height: 1.75; color: #33313B; }
+  .box ul { list-style: none; }
+  .box li { padding-inline-start: 12px; position: relative; }
+  .box li::before { content: ""; position: absolute; right: 0; top: .8em; width: 5px; height: 5px; border-radius: 50%; background: var(--c, var(--muted)); }
+  .h-sec { font-size: 10px; letter-spacing: .08em; color: var(--muted); font-weight: 600; margin: 14px 0 7px; }
+  .tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .tool { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 9px; }
+  .tool b { display: block; font-size: 11px; font-weight: 600; text-align: right; }
+  .tool span { font-size: 9.8px; line-height: 1.55; color: var(--muted); display: block; margin-top: 2px; }
+  .open { background: #FFFBEA; border: 1px dashed #D4A72C; border-top: 1px dashed #D4A72C; --c: #B7791F; }
+  .foot { margin-top: auto; font-size: 9px; color: var(--muted); display: flex; justify-content: space-between; }
+
+  /* ---------- architecture strip ---------- */
+  .arch { background: var(--ink); color: #fff; border-radius: 14px; padding: 8px 13px 10px; }
+  .arch-head { display: flex; align-items: baseline; gap: 9px; margin-bottom: 6px; }
+  .arch-head h2 { font-size: 14px; font-weight: 700; }
+  .arch-head span { font-size: 10.5px; color: #B9B5C6; }
+  .arch-row { display: grid; grid-template-columns: 1.15fr 62px 1.45fr 62px 1.4fr; align-items: stretch; }
+  .node {
+    background: #2A2933; border: 1px solid #403E4C; border-radius: 10px; padding: 6px 11px 7px;
+    display: flex; flex-direction: column; gap: 2px; justify-content: center;
+  }
+  .node .en { font-size: 8px; letter-spacing: .06em; color: #A5A1B5; font-weight: 600; text-align: right; }
+  .node h3 { font-size: 12.8px; font-weight: 700; line-height: 1.4; }
+  .node p { font-size: 10px; line-height: 1.5; color: #D3D0DC; }
+  .node.cf { border-color: #F38020; }
+  .node.brain { border-color: #FF8A4C; background: #3B2A22; }
+  .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 3px; }
+  .store { background: #1B1A21; border-radius: 7px; padding: 5px 8px 6px; }
+  .store b { font-size: 11px; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+  .store .tag { margin: 0; }
+  .store .d { font-size: 9.4px; color: #C4C0CF; display: block; margin-top: 2px; line-height: 1.45; }
+  .link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0 7px; }
+  .link .lab { font-size: 8.8px; color: #C4C0CF; text-align: center; line-height: 1.3; white-space: nowrap; }
+  .link .pill {
+    font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10px; font-weight: 600;
+    background: #fff; color: var(--ink); border-radius: 5px; padding: 1px 8px;
+  }
+  .wire { width: 100%; height: 2px; background: #8F8BA0; position: relative; }
+  .wire::before, .wire::after { content: ""; position: absolute; top: -4px; border: 5px solid transparent; }
+  .wire::before { left: -6px; border-right-color: #8F8BA0; }
+  .wire::after { right: -6px; border-left-color: #8F8BA0; }
+  footer.legend .tag + .tag { margin-inline-start: -2px; }
+
+  /* ---------- sizing pass: fill the A4 page, keep text readable on phones ---------- */
+  .ltr { direction: ltr; unicode-bidi: isolate; display: block; }
+  .page.one { padding-top: 8mm; padding-bottom: 7mm; }
+  .page.one header { margin-bottom: 9px; }
+  .down { height: auto; flex: 1 1 9px; min-height: 9px; max-height: 32px; }
+  .down svg { width: 12px; height: 12px; }
+  .stage { padding: 9px 13px 11px; }
+  .stage-head { margin-bottom: 7px; }
+  .stage-head h2 { font-size: 16px; }
+  .when { font-size: 10.8px; }
+  .card { padding: 7px 10px 8px; gap: 2px; }
+  .card h3 { font-size: 12.8px; }
+  .card p { font-size: 10.4px; line-height: 1.5; }
+  .badge, .tag { font-size: 9px; }
+  .card .gap { min-height: 3px; }
+  .step p { flex: 1; }
+  .step .tag { margin-top: 4px; }
+  .trigger { font-size: 11px; padding: 5px 10px; margin-bottom: 7px; }
+  footer.legend { padding-top: 6px; font-size: 9.6px; }
+  .trigger b.day { color: var(--c); flex-shrink: 0; }
+  .chip { font-size: 10px; }
+
+  .two h1 { font-size: 28px; }
+  .lead { font-size: 14.6px; line-height: 1.9; margin: 12px 0 16px; padding: 16px 19px; }
+  .grid2 { gap: 12px; }
+  .box { padding: 14px 16px 15px; }
+  .box h2 { font-size: 15.5px; gap: 8px; margin-bottom: 7px; }
+  .box h2 .num { width: 23px; height: 23px; font-size: 12.5px; }
+  .box p, .box li { font-size: 12.5px; line-height: 1.8; }
+  .box li { padding-inline-start: 14px; }
+  .h-sec { font-size: 12px; letter-spacing: 0; margin: 15px 0 8px; }
+  .tools { gap: 8px; }
+  .tool { padding: 11px 11px 12px; }
+  .tool b { font-size: 12.5px; }
+  .tool span { font-size: 11px; line-height: 1.65; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 — THE DIAGRAM ======================= -->
+<div class="page one">
+  <header>
+    <div>
+      <div class="eyebrow"><span class="mono">VIDEOS FACTORY</span> · نظرة عامة على السيستم</div>
+      <h1>مصنع فيديوهات موشن شغّال لوحده</h1>
+    </div>
+  </header>
+
+  <!-- ARCHITECTURE STRIP -->
+  <section class="arch">
+    <div class="arch-head"><h2>السيستم متركّب إزاي</h2><span>3 حاجات بس، وكلهم بيكلموا بعض</span></div>
+    <div class="arch-row">
+      <div class="node">
+        <div class="en mono">WEBSITE · DASHBOARD</div>
+        <h3>الويب سايت</h3>
+        <p>الواجهة بتاعتنا إحنا بس: نظبط القنوات ونراجع الفيديوهات.</p>
+      </div>
+      <div class="link"><span class="lab">بيعرض ويعدّل</span><div class="wire"></div></div>
+      <div class="node cf">
+        <div class="en mono">CLOUDFLARE</div>
+        <h3>كل حاجة متخزنة هنا</h3>
+        <div class="stores">
+          <div class="store"><b><span class="tag d1 mono">D1</span>الداتابيز</b><span class="d">الإعدادات والسكريبتات</span></div>
+          <div class="store"><b><span class="tag r2 mono">R2</span>الستورج</b><span class="d">ملفات الصوت والفيديو</span></div>
+        </div>
+      </div>
+      <div class="link"><span class="pill">MCP</span><div class="wire"></div><span class="lab">اتصال مباشر</span></div>
+      <div class="node brain">
+        <div class="en mono">CLAUDE SESSION</div>
+        <h3>Claude — العقل المدبّر</h3>
+        <p>Session عادية (مش API) شغّالة لوحدها على الكلاود. بتسأل الداتابيز وترفع وتنزّل الملفات بنفسها.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="down"><svg viewBox="0 0 14 14"><path d="M7 1v10M3 8l4 4 4-4" fill="none" stroke="#6A6774" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- STAGE 1 -->
+  <section class="stage s1" id="st1">
+    <div class="stage-head">
+      <span class="num">1</span><h2>الإعداد</h2><span class="when">مرة واحدة لكل قناة · أي قناة جديدة بتاخد التعليمات الأساسية أوتوماتيك</span>
+      <span class="who">إحنا · من الويب سايت</span>
+    </div>
+    <div class="row c4 plus">
+      <div class="card">
+        <div class="en mono">BASE INSTRUCTIONS</div>
+        <h3>التعليمات الأساسية</h3>
+        <p>إزاي بنعمل الموشن، الأدوات اللي بنستخدمها، ونصايح الأنيميشن والساوند ديزاين.</p>
+        <div class="gap"></div><span class="badge">مشتركة بين كل القنوات</span>
+      </div>
+      <div class="card">
+        <div class="en mono">PROJECT SETTINGS</div>
+        <h3>إعدادات القناة</h3>
+        <p>الاسم والتوبيك، الستايل والألوان والفونتات، طريقة الكلام واللغات، ومواعيد النشر.</p>
+        <div class="gap"></div><span class="badge">خاصة بكل قناة</span>
+      </div>
+      <div class="card">
+        <div class="en mono">CUSTOM INSTRUCTIONS</div>
+        <h3>تعليمات خاصة</h3>
+        <p>ملاحظات زيادة للقناة دي، وغلطات عايزينه ياخد باله منها.</p>
+        <div class="gap"></div><span class="badge">بنكتبها بإيدينا</span>
+      </div>
+      <div class="card">
+        <div class="en mono">SOCIAL ACCOUNTS</div>
+        <h3>حسابات السوشيال</h3>
+        <div class="chips"><span class="chip">يوتيوب</span><span class="chip">تيك توك</span><span class="chip">إنستجرام</span><span class="chip">فيسبوك</span></div>
+        <div class="gap"></div><span class="badge">بتتربط مرة واحدة</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="down"><svg viewBox="0 0 14 14"><path d="M7 1v10M3 8l4 4 4-4" fill="none" stroke="#6A6774" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- STAGE 2 -->
+  <section class="stage s2" id="st2">
+    <div class="stage-head">
+      <span class="num">2</span><h2>الإنتاج</h2><span class="when">كل يوم، من غير ما حد يدخّل</span>
+      <span class="who">Claude Session · أوتوماتيك</span>
+    </div>
+    <div class="trigger">
+      <span class="cron">CRON</span><b class="day">يوميًا</b>
+      <span>Claude Session بتفتح لوحدها على الكلاود، تقرا القنوات من الداتابيز، وتشوف <b>مين عليه فيديو النهارده</b>:</span>
+    </div>
+    <div class="row c4 flow wrap4">
+      <div class="card step">
+        <h3><i>1</i>السكريبت</h3>
+        <p>بيكتب سكريبت الفيديو على حسب توبيك القناة وأسلوبها.</p>
+        <span class="tag d1 mono">D1</span>
+      </div>
+      <div class="card step">
+        <h3><i>2</i>الفويس أوفر</h3>
+        <p>بيحوّل السكريبت لصوت بشري عن طريق ElevenLabs.</p>
+        <span class="tag r2 mono">R2</span>
+      </div>
+      <div class="card step">
+        <h3><i>3</i>توقيت الكلام</h3>
+        <p>بيسجّل كل كلمة بتتقال في أنهي ثانية بالظبط.</p>
+        <span class="tag d1 mono">D1</span>
+      </div>
+      <div class="card step">
+        <h3><i>4</i>وصف المشاهد</h3>
+        <p>بيقسّم الفيديو لمشاهد ويوصف كل مشهد هيظهر فيه إيه.</p>
+        <span class="tag d1 mono">D1</span>
+      </div>
+      <div class="card step">
+        <h3><i>5</i>بناء المشاهد</h3>
+        <p>بيحرّك كل مشهد بكود Remotion على توقيت الصوت.</p>
+        <span class="tag lib mono">Remotion</span>
+      </div>
+      <div class="card step">
+        <h3><i>6</i>المؤثرات الصوتية</h3>
+        <p>بيركّب الساوند إفكتس على الحركة.</p>
+        <span class="tag tbd">المصدر لسه بنحدده</span>
+      </div>
+      <div class="card step">
+        <h3><i>7</i>الفيديو النهائي</h3>
+        <p>بيجمّع كل حاجة، يطلّع الفيديو، ويرفعه.</p>
+        <span class="tag r2 mono">R2</span>
+      </div>
+      <div class="card step done">
+        <h3><i>✓</i>جاهز للمراجعة</h3>
+        <p>الفيديو بيظهر في الداشبورد ومتعلّم عليه إنه جاهز.</p>
+        <span class="tag d1 mono">D1</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="down"><svg viewBox="0 0 14 14"><path d="M7 1v10M3 8l4 4 4-4" fill="none" stroke="#6A6774" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- STAGE 3 -->
+  <section class="stage s3" id="st3">
+    <div class="stage-head">
+      <span class="num">3</span><h2>المراجعة والنشر</h2><span class="when">بعد الإنتاج بساعة أو اتنين</span>
+      <span class="who">إحنا + أوتوماتيك</span>
+    </div>
+    <div class="row c3 flow">
+      <div class="card">
+        <h3>مراجعة سريعة</h3>
+        <p>بنتفرج على الفيديو في الداشبورد: نوافق عليه أو نطلب تعديل.</p>
+        <div class="gap"></div><span class="badge">إحنا</span>
+      </div>
+      <div class="card">
+        <h3><span class="cron" style="margin-inline-end:5px">CRON</span>النشر</h3>
+        <p>بيلمّ كل الفيديوهات الجاهزة وينشرها على حسابات كل قناة.</p>
+        <div class="gap"></div><span class="badge">أوتوماتيك</span>
+      </div>
+      <div class="card">
+        <h3>على كل المنصات</h3>
+        <p>يوتيوب، تيك توك، إنستجرام، فيسبوك… كل حسابات القناة.</p>
+        <div class="gap"></div><span class="badge">نفس الفيديو في كل مكان</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="down"><svg viewBox="0 0 14 14"><path d="M7 1v10M3 8l4 4 4-4" fill="none" stroke="#6A6774" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- STAGE 4 -->
+  <section class="stage s4" id="st4">
+    <div class="stage-head">
+      <span class="num">4</span><h2>القياس والتحسين</h2><span class="when">شغّال على طول</span>
+      <span class="who">أوتوماتيك + إحنا</span>
+    </div>
+    <div class="row c3 flow">
+      <div class="card">
+        <h3><span class="cron" style="margin-inline-end:5px">CRON</span>الأرقام</h3>
+        <p>بيجمع لكل فيديو: المشاهدات، اللايكات، والتفاعل.</p>
+      </div>
+      <div class="card">
+        <h3>الداشبورد</h3>
+        <p>بنشوف أداء كل فيديو وكل قناة في مكان واحد.</p>
+      </div>
+      <div class="card">
+        <h3>تعديل التعليمات</h3>
+        <p>إحنا بنصحّح، والسيستم بيعدّل على نفسه عشان التفاعل يزيد.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="loop" id="loop"><span>الفيديو الجاي يطلع أحسن</span></div>
+
+  <footer class="legend">
+    <div><span class="tag d1 mono">D1</span><span class="tag r2 mono">R2</span> على كل خطوة = ناتجها بيتحفظ فين</div>
+    <div><span class="dash"></span> الأرقام والملاحظات بترجع للتعليمات</div>
+  </footer>
+</div>
+
+<!-- ======================= PAGE 2 — THE EXPLANATION ======================= -->
+<div class="page two">
+  <div class="eyebrow"><span class="mono">VIDEOS FACTORY</span> · الشرح ببساطة</div>
+  <h1>إحنا هنعمل إيه بالظبط؟</h1>
+
+  <p class="lead">
+    بنبني «مصنع» فيديوهات موشن. بنحدد لكل قناة هي بتتكلم عن إيه وشكلها عامل إزاي،
+    والسيستم كل يوم بيكتب السكريبت، يسجّل الصوت، يعمل الأنيميشن، وينشر على كل المنصات لوحده.
+    دورنا إحنا إننا نراجع ونوجّه — مش إننا ننفّذ.
+  </p>
+
+  <div class="grid2">
+    <div class="box" style="--c: var(--s1)">
+      <h2><span class="num" style="background:var(--s1)">1</span>بنجهّز القناة مرة واحدة</h2>
+      <p>عندنا ويب سايت بنعمل منه القناة. كل قناة بتاخد التعليمات العامة بتاعتنا (إزاي بنعمل فيديو كويس)، وبنزوّد عليها إعداداتها: الاسم، التوبيك، الألوان، الفونتات، طريقة الكلام واللغة. ولو فيه ملاحظات خاصة بنكتبها، وبنربط حسابات السوشيال بتاعتها.</p>
+    </div>
+    <div class="box" style="--c: var(--s2)">
+      <h2><span class="num" style="background:var(--s2)">2</span>الفيديو بيتعمل لوحده كل يوم</h2>
+      <p>كل يوم Claude Session بتفتح لوحدها على الكلاود وتشوف مين من القنوات عليها فيديو النهارده. بيكتب السكريبت، يعمل الفويس أوفر، يحسب توقيت كل كلمة، يوصف المشاهد، وبعدين يبني الأنيميشن بالكود ويركّب عليه الصوت والمؤثرات ويطلّع الفيديو.</p>
+    </div>
+    <div class="box" style="--c: var(--s3)">
+      <h2><span class="num" style="background:var(--s3)">3</span>بنراجع، وبيتنشر</h2>
+      <p>الفيديو بيظهر عندنا في الداشبورد «جاهز للمراجعة». بنبص عليه، ولو تمام بيتنشر أوتوماتيك بعد ساعة أو اتنين على كل منصات القناة في نفس الوقت.</p>
+    </div>
+    <div class="box" style="--c: var(--s4)">
+      <h2><span class="num" style="background:var(--s4)">4</span>السيستم بيتعلّم</h2>
+      <p>بعد النشر السيستم بيجمع أرقام كل فيديو: مشاهدات، لايكات، تفاعل. الأرقام دي مع ملاحظاتنا بترجع تعدّل تعليمات القناة، فالفيديوهات اللي جاية بتطلع أحسن.</p>
+    </div>
+  </div>
+
+  <div class="h-sec">مين بيعمل إيه</div>
+  <div class="grid2">
+    <div class="box" style="--c: var(--ink)">
+      <h2>إحنا</h2>
+      <ul>
+        <li>نعمل القناة ونظبط إعداداتها وشكلها.</li>
+        <li>نربط حسابات السوشيال ميديا.</li>
+        <li>نراجع الفيديوهات قبل ما تتنشر.</li>
+        <li>نكتب ملاحظاتنا وتصحيحاتنا.</li>
+      </ul>
+    </div>
+    <div class="box" style="--c: var(--s2)">
+      <h2>السيستم</h2>
+      <ul>
+        <li>يكتب السكريبت ويعمل الصوت.</li>
+        <li>يبني المشاهد ويطلّع الفيديو.</li>
+        <li>ينشر على كل المنصات في الميعاد.</li>
+        <li>يجمع الأرقام ويحسّن من نفسه.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="h-sec">الأدوات اللي شغّالين بيها</div>
+  <div class="tools">
+    <div class="tool"><b class="mono">Cloudflare</b><span>الويب سايت، والداتابيز (D1)، وتخزين الملفات (R2).</span></div>
+    <div class="tool"><b class="mono">Claude Session</b><span>العقل المدبّر. Session عادية (مش API) شغّالة لوحدها على الكلاود.</span></div>
+    <div class="tool"><b class="mono">MCP</b><span>الوصلة اللي بتخلّي Claude يتعامل مع الداتابيز والملفات مباشرة.</span></div>
+    <div class="tool"><b class="mono">ElevenLabs</b><span>بيحوّل السكريبت لصوت بشري طبيعي.</span></div>
+    <div class="tool"><b class="mono">Remotion</b><span>بيعمل فيديو الموشن من كود، من غير مونتاج يدوي.</span></div>
+  </div>
+
+  <div class="h-sec">حاجات لسه هنحددها</div>
+  <div class="box open">
+    <ul>
+      <li>المؤثرات الصوتية: نولّدها من ElevenLabs ولا نعمل مكتبة جاهزة نختار منها.</li>
+      <li>طريقة الربط والنشر على كل منصة.</li>
+      <li>هل كل فيديو لازم نوافق عليه قبل النشر، ولا يتنشر على طول ونراجع بعدين.</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span class="mono">VIDEOS FACTORY</span><span>صفحة 2 من 2 · الرسمة في الصفحة الأولى</span></div>
+</div>
+
+<script>
+  // ?p=1 or ?p=2 shows a single page (used for exporting each page as an image)
+  const q = new URLSearchParams(location.search).get('p');
+  if (q === '1') document.querySelector('.page.two').style.display = 'none';
+  if (q === '2') document.querySelector('.page.one').style.display = 'none';
+
+  function placeLoop() {
+    const page = document.querySelector('.page.one');
+    if (page.style.display === 'none') return;
+    const pr = page.getBoundingClientRect();
+    const a = document.getElementById('st1').getBoundingClientRect();
+    const b = document.getElementById('st4').getBoundingClientRect();
+    const top = a.top - pr.top + a.height / 2;
+    const bottom = b.top - pr.top + b.height / 2;
+    const loop = document.getElementById('loop');
+    loop.style.top = top + 'px';
+    loop.style.height = (bottom - top) + 'px';
+  }
+  placeLoop();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLoop);
+  window.addEventListener('load', placeLoop);
+</script>
+</body>
+</html>

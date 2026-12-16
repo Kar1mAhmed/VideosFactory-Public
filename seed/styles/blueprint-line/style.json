@@ -1,0 +1,64 @@
+{
+  "name": "Blueprint Line",
+  "summary": "Thin white line drawings on blueprint blue with a visible grid, one signal yellow, and a camera that travels across a single large drawing while the lines draw themselves just ahead of it.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "One big technical drawing, explored by a moving camera.",
+      "bestFor": ["how something travels from A to B", "infrastructure and networks", "journeys, routes and processes", "engineering and science explainers", "cutaways of land, sea and buildings"],
+      "avoidFor": ["character stories", "emotional topics", "topics with no spatial path to follow", "scenes that need colour to tell things apart"],
+      "keywords": ["blueprint", "line art", "grid", "schematic", "camera pan", "draw-on", "signal", "technical"]
+    },
+    "palette": [
+      { "id": "blueprint", "role": "ground", "name": "Blueprint", "hex": "#12355B", "usage": "Full-frame background of the whole world drawing, and the plate behind captions." },
+      { "id": "grid", "role": "surface", "name": "Grid", "hex": "#1E4A78", "usage": "The 60 px world grid lines only. Never used for objects or text." },
+      { "id": "linework", "role": "ink", "name": "Linework", "hex": "#EAF2F8", "usage": "Every drawn line, every caption and every technical label." },
+      { "id": "signal", "role": "accent", "name": "Signal Yellow", "hex": "#FFD166", "usage": "The thing that travels: light pulses on the route, the message icon, and one flash on arrival. Nothing static is yellow." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Barlow Condensed", "weight": 600, "transform": "uppercase" },
+        "body": { "family": "Space Mono", "weight": 400, "transform": "uppercase" }
+      },
+      "arabic": {
+        "display": { "family": "Changa", "weight": 600, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 400, "transform": "none" }
+      },
+      "notes": "Latin pair is from the brief: Barlow Condensed 600 uppercase for captions, Space Mono 400 for small technical labels such as depths and place names. The Arabic pair is my choice, not from the brief: Changa 600 for captions because it is compact and squared, IBM Plex Sans Arabic 400 for labels. Captions 84 to 96 px, one or two short lines, linework white only. Labels 40 px or more, attached to the world with a short tick line. No accent-coloured words: yellow is reserved for the signal. The brief allows 38 px minimum text; the global 40 px label minimum is used here."
+    },
+    "rendering": {
+      "technique": "line-art",
+      "method": "Unfilled outline drawings in one line colour and one stroke weight on a flat blue ground with a 60 px grid. Objects are simple schematics made of straight segments, arcs and rounded rectangles, placed in one large world that is bigger than the frame.",
+      "depth": "flat",
+      "fill": "none",
+      "corners": "sharp",
+      "outline": { "mode": "uniform", "width": 4, "color": "ink" },
+      "shadow": { "mode": "none", "opacity": 0, "offset": 0 },
+      "texture": { "mode": "grid", "amount": 0.5 },
+      "glow": false
+    },
+    "captions": { "position": "lower", "case": "upper", "reveal": "line", "highlight": "none", "background": "box" },
+    "motion": {
+      "pace": "steady",
+      "camera": "continuous-world",
+      "easing": "ease-out-strong",
+      "squashStretch": 0,
+      "shotLengthSec": 3,
+      "transitions": ["camera pan along the route", "stroke draw-on ahead of the camera", "caption line replace", "arrival flash"]
+    },
+    "characters": {
+      "use": "none",
+      "build": "No people or animals as characters. The travelling signal (yellow pulses and a small yellow icon) plays the lead; small outline creatures such as fish appear only as set dressing.",
+      "proportions": "Not applicable.",
+      "face": "None."
+    },
+    "sound": {
+      "musicMood": "Curious and steady, a sense of travelling through a quiet technical space.",
+      "instruments": ["arpeggiated synth", "soft sine bass", "vibraphone", "light hi-hat", "warm pad"],
+      "sfxKit": "Pencil and plotter strokes for lines drawing on, soft sonar pings and data blips for the signal, muffled ambience that changes with location.",
+      "musicUnderVoiceDb": -22
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": []
+}

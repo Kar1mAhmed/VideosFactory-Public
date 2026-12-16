@@ -1,0 +1,31 @@
+/* ui/PromptBox.tsx: label and copy button over the prompt in a mono box. */
+.prompt-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.prompt-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.prompt-panel-head .label {
+  margin: 0;
+}
+.prompt-box {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  background: var(--surface-sunken);
+  border-radius: var(--r-lg);
+  padding: var(--space-4) 18px;
+  max-height: 240px;
+  overflow: auto;
+}
+.prompt-box:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}

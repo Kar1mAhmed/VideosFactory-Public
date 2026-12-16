@@ -1,0 +1,315 @@
+/* Design tokens: every colour, radius, size, shadow, layer and duration of the dashboard.
+   Nothing outside this file writes a colour value (docs/engineering/code-style.md).
+
+   Two sets: light on :root, dark on :root[data-theme="dark"]. The theme is applied by
+   app/ThemeProvider.tsx and, before first paint, by the inline script in index.html.
+   Any element can also carry data-theme="light" or "dark" to show that theme inside the other
+   (the Appearance previews). Values derived from others (aliases, rings) are declared once, at the
+   end, on every themed element, so they follow a nested theme too.
+   Values and rules: docs/DESIGN.md "Tokens" and "Dark theme". */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ---- surfaces ---- */
+  --surface-desk: #ecebe6; /* behind the sheet */
+  --surface-sheet: #ffffff; /* the main sheet, inputs, outlined cards */
+  --surface-raised: #ffffff; /* things that float: modals, menus */
+  --surface-sunken: #f4f3ef; /* quiet cards, the tab track, code */
+  --surface-hover: rgba(17, 17, 17, 0.06); /* hover on nav rows and plain icon buttons */
+  --surface-hover-soft: rgba(17, 17, 17, 0.04); /* a quieter hover (the Settings group toggle) */
+  --surface-inverse: #111111; /* selected nav item, active tab, dark chip, toast */
+  --surface-float: #111111; /* the floating bottom nav on phones */
+  --surface-media: #000000; /* behind a video */
+  --surface-logo: #ffffff; /* behind a logo or a transparent picture, in both themes */
+  --surface-comment: #fff8e6; /* an open review comment */
+
+  /* ---- text ---- */
+  --text: #111111; /* text */
+  --text-muted: #5c5a54; /* secondary text */
+  --text-faint: #696760; /* placeholders, "not posted"; never for body text (4.5:1 on sheet and sunken) */
+  --text-on-inverse: #ffffff; /* text on --surface-inverse */
+  --text-on-inverse-muted: rgba(255, 255, 255, 0.7); /* secondary text on --surface-inverse */
+  --text-on-chart-tip-muted: rgba(255, 255, 255, 0.7); /* the date line in a chart tooltip */
+  --text-on-float: #ffffff; /* text on the phone bottom bar */
+  --text-on-float-muted: rgba(255, 255, 255, 0.72); /* a phone tab that is not the current page */
+
+  /* ---- borders ---- */
+  --border: #dddbd3; /* lists, cards, dividers */
+  --border-strong: #b9b7ae; /* dashed empty states, secondary outlines */
+  --border-control: #8f8c84; /* the resting edge of inputs and outline buttons (3:1) */
+  --border-ink: #111111; /* the sheet, focused inputs, selection */
+  --border-faint: rgba(17, 17, 17, 0.1); /* the hairline around a picture */
+  --border-faint-strong: rgba(17, 17, 17, 0.18); /* the ring around a colour swatch */
+  --border-comment: #f1dfa8; /* the edge of an open review comment */
+
+  /* ---- the main action: ink in light, inverted in dark ---- */
+  --accent: #111111; /* the primary button */
+  --accent-hover: #2b2b2b; /* the primary button, hovered */
+  --text-on-accent: #ffffff; /* text on the primary button */
+
+  /* ---- highlight: sun yellow in both themes ---- */
+  --highlight: #ffe07a; /* sun yellow: notices, the setup bar, the headline KPI, selection, the active phone tab */
+  --text-on-highlight: #111111; /* text on sun yellow */
+  --text-on-highlight-muted: rgba(17, 17, 17, 0.7); /* secondary text on sun yellow */
+
+  /* ---- tiles: flat colour blocks with no meaning ---- */
+  --tile-lilac: #d8ccff; /* a tile colour */
+  --tile-mint: #bdebd0; /* a tile colour */
+  --tile-sun: #ffe07a; /* a tile colour */
+  --tile-coral: #ffc9b8; /* a tile colour */
+  --tile-sky: #bfdfff; /* a tile colour */
+  --tile-text: #111111; /* text on tiles */
+  --tile-text-muted: rgba(17, 17, 17, 0.62); /* secondary text on tiles */
+  --tile-rule: rgba(17, 17, 17, 0.14); /* a line on a tile */
+
+  /* ---- platform brands: only for a platform logo (ui/PlatformLogo.tsx) ---- */
+  --brand-tiktok: #111111; /* the TikTok logo */
+  --brand-youtube: #ff0000; /* the YouTube logo */
+  --brand-instagram: #ff0069; /* the Instagram logo */
+  --brand-facebook: #0866ff; /* the Facebook logo */
+
+  /* ---- status ---- */
+  --ok: #1f9d62; /* dots, solid marks */
+  --ok-text: #14683f; /* posted, connected, approved: text */
+  --ok-soft: #e7f5ee; /* the ok chip and notice background */
+  --warn: #c27f00; /* in review, scheduled: dots and marks */
+  --warn-text: #8a5c00; /* in review, scheduled: text */
+  --warn-soft: #fdf3d8; /* the warn chip background */
+  --warn-line: #a87a14; /* a ring that must show on --warn-soft (3:1) */
+  --warn-wash: #fdf8ee; /* an open row that needs a look */
+  --danger: #b3261e; /* destructive buttons, errors */
+  --danger-hover: #971f18; /* the solid danger button, hovered */
+  --text-on-danger: #ffffff; /* text on --danger (the solid danger button, an error toast) */
+  --danger-dot: #c33f2e; /* the failed status dot */
+  --danger-text: #8f2417; /* danger text: the danger button, errors, failed */
+  --danger-soft: #fbe6e2; /* the danger chip and notice background */
+  --danger-line: #c8766d; /* the danger button's edge (3:1 on the sheet) */
+  --danger-wash: #fdf3f1; /* an open row that failed */
+  --info: #2f6fb5; /* neutral information: dots */
+  --info-text: #1d5b99; /* neutral information: text */
+  --info-soft: #dcecff; /* the info chip background */
+  --claude: #a9502f; /* the Claude mark: a Claude session wrote it, not a person */
+  --claude-soft: #f8e4da; /* the tile behind the Claude mark */
+  --attention: #e0603f; /* "changes asked" on a script */
+  --diff-insert: #d6f2e1; /* added words in a revised script */
+  --diff-delete: #ffe1dc; /* removed words in a revised script */
+
+  /* ---- focus ---- */
+  --focus: #4b32c3; /* the keyboard focus ring (--focus-ring, 3 px) */
+  --input-focus-glow: 0 0 0 3px rgba(17, 17, 17, 0.1); /* the soft glow of a focused input */
+
+  /* ---- elevation ---- */
+  --shadow-lift: 0 10px 24px rgba(17, 17, 17, 0.1); /* a hovered card */
+  --shadow-lift-strong: 0 10px 22px rgba(17, 17, 17, 0.12); /* a hovered style frame */
+  --shadow-menu: 0 12px 28px rgba(17, 17, 17, 0.16); /* menus, the chart tooltip */
+  --shadow-bar: 0 10px 28px rgba(17, 17, 17, 0.14); /* the sticky action bar */
+  --shadow-float: 0 8px 24px rgba(17, 17, 17, 0.22); /* the phone bottom bar */
+  --shadow-toast: 0 8px 24px rgba(0, 0, 0, 0.25); /* toasts */
+  --shadow-modal: 0 24px 60px rgba(17, 17, 17, 0.28); /* dialogs (with a ring in dark) */
+  --scrim: rgba(17, 17, 17, 0.4); /* behind a dialog */
+  --scrollbar: rgba(17, 17, 17, 0.2); /* the sidebar's thin scrollbar */
+  --mask-solid: #000000; /* fades use alpha only; the colour never shows */
+  --skeleton: #ecebe5; /* loading blocks */
+  --skeleton-shine: #f6f5f1; /* the moving shine on loading blocks */
+
+  /* ---- charts ---- */
+  --chart-1: #111111; /* the one chart series */
+  --chart-tip: #111111; /* the chart tooltip */
+  --text-on-chart-tip: #ffffff; /* text in the chart tooltip */
+
+  /* ---- icons drawn in CSS ---- */
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); /* the select's chevron (an SVG data URL) */
+
+  /* ---- shape ---- */
+  --r-2xl: 16px; /* the floating phone bar */
+  --r-xl: 14px; /* sheet, tiles */
+  --r-lg: 10px; /* cards, lists, frames */
+  --r-md: 8px; /* buttons, inputs */
+  --r-sm: 6px; /* chips, tabs */
+  --r-xs: 4px; /* small marks, kbd, the menu tick box */
+  --r-2xs: 2px; /* tiny marks: a colour bar, a diff highlight, preview blocks */
+  --r-full: 999px; /* the on/off switch, the only pill */
+
+  /* ---- spacing (4 px steps) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* ---- type ---- */
+  --display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif; /* display font: titles, tile names */
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* body font */
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace; /* code, tokens, Markdown editors */
+  /* Every font size in the CSS is one of these. */
+  --fs-3xs: 10px; /* marks inside a 18 px badge, the sort arrow */
+  --fs-2xs: 11px; /* tiny labels over a picture, tile help */
+  --fs-xs: 12px; /* chips, captions */
+  --fs-label: 12.5px; /* help and error under a field, small meta */
+  --fs-sm: 13px; /* field labels, small buttons, secondary text */
+  --fs-ui: 14px; /* tabs, menus, toasts, table text */
+  --fs-md: 14.5px; /* buttons, a row's title */
+  --fs-base: 15px; /* body text */
+  --fs-read: 16.5px; /* long reading text: a script under review */
+  --fs-lg: 17px; /* a large avatar's initials */
+  --fs-xl: 20px; /* the brand, a card's display title */
+  --fs-heading: 24px; /* the first heading of a document */
+  --fs-2xl: 26px; /* the large display size */
+  --fs-h1: clamp(26px, 3.2vw, 34px); /* page titles */
+
+  /* ---- controls ---- */
+  --control-h: 42px; /* inputs and buttons */
+  --control-h-sm: 36px; /* small inputs and buttons */
+
+  /* ---- layers ---- */
+  --z-sticky: 4; /* sticky table heads, toolbars, the action bar */
+  --z-topbar: 20; /* the phone top bar */
+  --z-float: 30; /* the phone bottom bar */
+  --z-modal: 50; /* dialogs */
+  --z-menu: 55; /* a Menu opened inside a dialog sits above it */
+  --z-toast: 60; /* toasts */
+  --z-progress: 70; /* the route progress bar */
+
+  /* ---- motion ---- (feedback to a press or hover is never longer than --dur-base) */
+  --dur-press: 60ms; /* a pressed button sinks */
+  --dur-fast: 120ms; /* hover and border fades */
+  --dur-base: 150ms; /* switches, tile lifts */
+  --dur-slow: 240ms; /* only for progress that is not feedback (the setup bar) */
+  --ease: ease; /* the easing of every transition */
+
+  /* ---- shell layout ---- (the phone values are set below, at the shell breakpoint) */
+  --topbar-h: 0px; /* what a sticky element stays below: the phone top bar */
+  --float-bottom: 28px; /* where toasts float: above the phone bottom bar */
+}
+
+/* The shell breakpoint, the one width where the layout changes for the window: 860 px.
+   Custom properties cannot be used in a media query, so every file that switches at the shell
+   writes the same numbers: (max-width: 860px) for phones and (min-width: 861px) for the sidebar.
+   Everything inside the page responds to its column with container queries instead. */
+@media (max-width: 860px) {
+  :root {
+    --topbar-h: 55px; /* the height of .topbar, measured: change both together */
+    --float-bottom: 92px;
+  }
+}
+
+/* Dark: Color Blocks at night. A near-black warm desk, a charcoal sheet with a light outline,
+   tiles as deep tints with light text, the main button inverted (light on dark), sun yellow kept
+   as the highlight. No gradients, no glass. Screen only: a page always prints in the light theme. */
+@media not print {
+  :root[data-theme="dark"],
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --surface-desk: #121110;
+    --surface-sheet: #1c1b19;
+    --surface-raised: #252421;
+    --surface-sunken: #171614; /* a well: darker than the sheet and than raised, as sunken is in light */
+    --surface-hover: rgba(237, 234, 227, 0.07);
+    --surface-hover-soft: rgba(237, 234, 227, 0.05);
+    --surface-inverse: #edeae3;
+    --surface-float: #2b2a27;
+    --surface-media: #000000;
+    --surface-logo: #ffffff;
+    --surface-comment: #2f2914;
+
+    --text: #edeae3;
+    --text-muted: #a8a49a;
+    --text-faint: #94908a;
+    --text-on-inverse: #141311;
+    --text-on-inverse-muted: rgba(20, 19, 17, 0.7);
+    --text-on-chart-tip-muted: rgba(20, 19, 17, 0.7);
+    --text-on-float: #edeae3;
+    --text-on-float-muted: rgba(237, 234, 227, 0.66);
+
+    --border: #34332f;
+    --border-strong: #4a4843;
+    --border-control: #76736b;
+    --border-ink: #d9d5cb;
+    --border-faint: rgba(237, 234, 227, 0.1);
+    --border-faint-strong: rgba(237, 234, 227, 0.18);
+    --border-comment: #5a4b1c;
+
+    --accent: #edeae3;
+    --accent-hover: #ffffff;
+    --text-on-accent: #141311;
+
+    --highlight: #ffe07a;
+    --text-on-highlight: #111111;
+    --text-on-highlight-muted: rgba(17, 17, 17, 0.7);
+
+    --tile-lilac: #3a3358;
+    --tile-mint: #21402f;
+    --tile-sun: #4a3c12;
+    --tile-coral: #552d26;
+    --tile-sky: #1d3650;
+    --tile-text: #f2efe8;
+    --tile-text-muted: rgba(242, 239, 232, 0.7);
+    --tile-rule: rgba(242, 239, 232, 0.16);
+
+    --brand-tiktok: #f2efe8;
+    --brand-youtube: #ff3b30;
+    --brand-instagram: #ff4d94;
+    --brand-facebook: #4d8eff;
+
+    --ok: #3fb67a;
+    --ok-text: #6fd19c;
+    --ok-soft: #163126;
+    --warn: #d9a03a;
+    --warn-text: #e9bb5c;
+    --warn-soft: #352a10;
+    --warn-line: #9a7a2c;
+    --warn-wash: #241f12;
+    --danger: #c2392f;
+    --danger-hover: #a92f26;
+    --text-on-danger: #ffffff;
+    --danger-dot: #e5584c;
+    --danger-text: #ff9086;
+    --danger-soft: #3b1d1a;
+    --danger-line: #b0544b;
+    --danger-wash: #261715;
+    --info: #5a9de0;
+    --info-text: #8cc3ff;
+    --info-soft: #182c42;
+    --claude: #e8896a;
+    --claude-soft: #3d241b;
+    --attention: #ef7a5c;
+    --diff-insert: #1d4030;
+    --diff-delete: #4a2420;
+
+    --focus: #a593ff;
+    --input-focus-glow: 0 0 0 3px rgba(237, 234, 227, 0.14);
+
+    --shadow-lift: 0 10px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lift-strong: 0 10px 22px rgba(0, 0, 0, 0.5);
+    --shadow-menu: 0 12px 28px rgba(0, 0, 0, 0.55);
+    --shadow-bar: 0 10px 28px rgba(0, 0, 0, 0.5);
+    --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.6);
+    --shadow-toast: 0 8px 24px rgba(0, 0, 0, 0.6);
+    --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border); /* a ring: a dark dialog on a dark scrim */
+    --scrim: rgba(0, 0, 0, 0.62);
+    --scrollbar: rgba(237, 234, 227, 0.22);
+    --skeleton: #2a2926;
+    --skeleton-shine: #33322e;
+
+    --chart-1: #edeae3;
+    --chart-tip: #edeae3;
+    --text-on-chart-tip: #141311;
+
+    --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23EDEAE3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  }
+} /* @media not print */
+
+/* Derived values: recomputed on every themed element, so a nested data-theme gets its own. */
+:root,
+[data-theme] {
+  --focus-ring: 3px solid var(--focus);
+  --chart-grid: var(--border);
+  --chart-axis: var(--border-strong);
+  --chart-track: var(--surface-sunken);
+}

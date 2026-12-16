@@ -1,0 +1,146 @@
+/* ui/Button.tsx, ui/IconButton.tsx: .btn, .icon-btn */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  padding: 0 var(--space-5);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+  font-size: var(--fs-md);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-press) var(--ease);
+}
+.btn:hover {
+  background: var(--accent-hover);
+}
+.btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn.ghost {
+  background: var(--surface-sheet);
+  color: var(--text);
+  border-color: var(--border-control);
+}
+.btn.ghost:hover {
+  border-color: var(--border-ink);
+  background: var(--surface-sheet);
+}
+.btn.ghost:active:not(:disabled) {
+  background: var(--surface-sunken);
+}
+.btn.soft {
+  background: var(--surface-sunken);
+  color: var(--text);
+  border-color: transparent;
+}
+.btn.soft:hover {
+  background: var(--border);
+}
+.btn.danger {
+  background: var(--surface-sheet);
+  color: var(--danger-text);
+  border-color: var(--danger-line);
+}
+.btn.danger:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+.btn.danger.solid {
+  background: var(--danger);
+  color: var(--text-on-danger);
+  border-color: var(--danger);
+}
+.btn.danger.solid:hover {
+  background: var(--danger-hover);
+}
+.btn.sm {
+  min-height: var(--control-h-sm);
+  padding: 0 14px;
+  font-size: var(--fs-sm);
+}
+.btn.block {
+  width: 100%;
+}
+/* Pending: the click was taken. It stays readable (not faded like disabled) and shows a spinner. */
+.btn[aria-busy="true"] {
+  cursor: progress;
+}
+.btn[aria-disabled="true"]:not([aria-busy="true"]) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn .btn-spinner {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+  border-color: currentColor;
+  border-top-color: transparent;
+  opacity: 0.85;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border-control);
+  background: var(--surface-sheet);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-press) var(--ease);
+}
+.icon-btn:hover {
+  border-color: var(--border-ink);
+}
+.icon-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  background: var(--surface-sunken);
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.icon-btn.sm {
+  width: 34px;
+  height: 34px;
+}
+.icon-btn.plain {
+  border-color: transparent;
+  background: transparent;
+}
+.icon-btn.plain:hover {
+  background: var(--surface-hover);
+}
+
+/* ui/Pressable.tsx: a whole card, thumbnail or row that is pressed. The feature class gives the look. */
+.pressable {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-press) var(--ease);
+}
+.pressable:active:not(:disabled) {
+  transform: translateY(1px);
+}

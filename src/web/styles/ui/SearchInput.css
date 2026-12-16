@@ -1,0 +1,38 @@
+/* ui/SearchInput.tsx */
+.search-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.search-input .input {
+  padding-left: 36px;
+  padding-right: 36px;
+}
+.search-input .input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+  display: flex;
+}
+.search-input-clear {
+  position: absolute;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.search-input-clear:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}

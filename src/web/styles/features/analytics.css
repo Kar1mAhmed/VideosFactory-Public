@@ -1,0 +1,357 @@
+/* features/analytics: filters, KPI cards, chart, breakdown, the videos table. Chart colours are the
+   --chart-* tokens, so the charts follow the theme. */
+.an-page {
+  gap: var(--space-5);
+}
+.an-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+.an-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.an-sync.busy .an-dot {
+  background: var(--focus);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.an-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px var(--space-3);
+  padding: 14px var(--space-4);
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+}
+.an-filter {
+  min-width: 150px;
+  flex: 0 1 180px;
+  gap: var(--space-1);
+}
+.an-filter > .label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.an-filter-search {
+  flex: 1 1 220px;
+}
+.an-clear {
+  align-self: flex-end;
+}
+/* Lines the switch up with the selects, which sit under their labels. */
+.an-mine {
+  min-height: 40px;
+}
+
+.an-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: var(--space-3);
+}
+.an-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) 18px;
+  border-radius: var(--r-lg);
+  background: var(--surface-sheet);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+.an-kpi-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.an-kpi-value {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.an-kpi-note {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.an-delta {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.an-delta.up {
+  color: var(--ok-text);
+}
+.an-delta.down {
+  color: var(--danger-text);
+}
+/* The headline KPI is sun yellow and keeps the light tokens in the dark theme (tokens.css), so its
+   text stays dark on it. */
+.an-kpi-headline {
+  background: var(--highlight);
+  box-shadow: none;
+  color: var(--text-on-highlight);
+}
+.an-kpi-headline .an-kpi-label,
+.an-kpi-headline .an-kpi-note {
+  color: var(--text-on-highlight-muted);
+}
+.an-kpi-headline .an-delta.up,
+.an-kpi-headline .an-delta.down {
+  color: var(--text-on-highlight);
+}
+
+.an-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.an-card .card-head .h3 {
+  font-family: var(--display);
+  font-size: var(--fs-lg);
+}
+.an-card .card-head .row {
+  gap: var(--space-2);
+}
+
+.an-chart {
+  position: relative;
+  height: 240px;
+  padding-bottom: 22px;
+  outline-offset: 4px;
+  border-radius: var(--r-sm);
+}
+.an-chart svg {
+  display: block;
+  width: 100%;
+  height: calc(100% - 22px);
+  overflow: visible;
+}
+.an-grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.an-axis {
+  stroke: var(--chart-axis);
+  stroke-width: 1;
+}
+.an-bar {
+  fill: var(--chart-1);
+  transition: opacity var(--dur-fast);
+}
+.an-bar.dim {
+  opacity: 0.35;
+}
+.an-yaxis {
+  position: absolute;
+  inset: 0 0 22px 0;
+  pointer-events: none;
+}
+.an-yaxis span {
+  position: absolute;
+  top: var(--y);
+  left: 0;
+  transform: translateY(-50%);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.an-xaxis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18px;
+  pointer-events: none;
+}
+.an-xaxis span {
+  position: absolute;
+  left: var(--x);
+  transform: translateX(-50%);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.an-tip {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: var(--chart-tip);
+  color: var(--text-on-chart-tip);
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  box-shadow: var(--shadow-menu);
+}
+.an-tip.to-right {
+  transform: translateX(14px);
+}
+.an-tip.to-left {
+  transform: translateX(calc(-100% - 14px));
+}
+.an-tip-day {
+  color: var(--text-on-chart-tip-muted);
+}
+.an-chart-empty {
+  padding: var(--space-10) var(--space-3);
+  text-align: center;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--r-md);
+}
+.an-spark {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--chart-1);
+}
+
+/* The breakdown (a ui Table): a bar per row for views. */
+.an-break .t-main {
+  width: auto;
+  min-width: 160px;
+}
+.an-break-name {
+  font-weight: 600;
+  unicode-bidi: plaintext;
+}
+.an-break-wrap {
+  container-type: inline-size;
+}
+.an-break .an-bar-col {
+  width: 34%;
+  min-width: 160px;
+}
+.an-barcell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.an-barcell strong {
+  min-width: 52px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.an-hbar {
+  flex: 1;
+  height: 10px;
+  border-radius: 0 var(--r-xs) var(--r-xs) 0;
+  background: var(--chart-track);
+  overflow: hidden;
+}
+.an-hbar span {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  background: var(--chart-1);
+  border-radius: 0 var(--r-xs) var(--r-xs) 0;
+  min-width: 2px;
+}
+
+.an-learn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-lg);
+  background: var(--tile-lilac);
+  color: var(--tile-text);
+}
+.an-learn p {
+  margin: 0;
+}
+
+/* The videos table (a ui Table). */
+.an-videos {
+  padding-bottom: var(--space-2);
+}
+.an-table-wrap {
+  overflow-x: auto;
+  margin: 0 -22px;
+  padding: 0 22px;
+  container-type: inline-size;
+}
+.an-table .t-main {
+  min-width: 260px;
+}
+.an-table .t-name,
+.an-meta span,
+.an-meta a {
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+.an-rank {
+  width: 28px;
+  padding-right: 0 !important;
+  font-size: var(--fs-xs);
+}
+.an-poster-col {
+  width: 46px;
+  padding-right: 0 !important;
+}
+.an-poster {
+  display: block;
+  width: 34px;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r-xs);
+  background: var(--surface-sunken);
+  object-fit: cover;
+}
+.an-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) 10px;
+  align-items: center;
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.an-meta a {
+  color: inherit;
+}
+.an-plat {
+  font-weight: 600;
+  color: var(--text);
+}
+
+@container (max-width: 760px) {
+  .an-filter {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+  .an-break .an-bar-col {
+    grid-column: 1 / -1;
+    width: auto;
+    min-width: 0;
+  }
+  .an-break tbody tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .an-rank {
+    display: none;
+  }
+  .an-table-wrap {
+    margin: 0;
+    padding: 0;
+  }
+  .an-table tbody tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .an-table .an-poster-col {
+    display: none;
+  }
+}

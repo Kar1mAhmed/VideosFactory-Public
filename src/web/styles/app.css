@@ -1,0 +1,452 @@
+/* The shell (app/Shell.tsx): sidebar, main sheet, phone top bar and bottom nav, route progress. */
+
+.shell {
+  display: flex;
+  min-height: 100%;
+}
+.side {
+  width: clamp(168px, 15vw, 208px);
+  flex: none;
+  padding: var(--space-6) 10px var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 0 var(--space-3) 22px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r-md);
+  font-weight: 600;
+  font-size: var(--fs-md);
+  text-decoration: none;
+  color: var(--text);
+  transition: background var(--dur-fast) var(--ease);
+}
+.nav-link:hover {
+  background: var(--surface-hover);
+}
+.nav-link:active {
+  background: var(--border);
+}
+.nav-link.active {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+.nav-link.dim {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+/* The count after a link's label (open tasks assigned to you). */
+.nav-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-full);
+  background: var(--danger);
+  color: var(--text-on-danger);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.nav-group {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 22px 14px 6px;
+}
+.soon {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--r-sm);
+  background: var(--highlight);
+  color: var(--text-on-highlight);
+}
+/* The brand stays on top and the account card at the bottom; the links in
+   between scroll inside the sidebar when the window is too short for them. */
+.side-links {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -6px;
+  padding: 0 6px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+  mask-image: linear-gradient(to bottom, var(--mask-solid) calc(100% - 16px), transparent);
+}
+.side-user {
+  margin-top: 6px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-2) 10px;
+  border-radius: var(--r-lg);
+  text-decoration: none;
+}
+.side-user:hover {
+  background: var(--surface-hover);
+}
+.side-user-text {
+  min-width: 0;
+  line-height: 1.3;
+}
+.side-user-name {
+  display: block;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Shorter laptop screens: tighter rows so the whole menu usually fits without scrolling. */
+@media (max-height: 880px) and (min-width: 861px) {
+  .side {
+    padding-top: 18px;
+    padding-bottom: var(--space-3);
+  }
+  .brand {
+    padding-bottom: 14px;
+  }
+  .nav-link {
+    min-height: 34px;
+    font-size: var(--fs-ui);
+  }
+  .nav-group {
+    padding-top: 14px;
+    padding-bottom: var(--space-1);
+  }
+}
+
+/* collapsible sidebar group (Settings) */
+.nav-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--r-sm);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.nav-toggle:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface-hover-soft);
+}
+.nav-toggle:disabled {
+  cursor: default;
+}
+.nav-toggle svg {
+  transition: transform var(--dur-base) var(--ease);
+}
+.nav-toggle[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+.nav-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-sub[hidden] {
+  display: none;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  margin: 10px 10px 10px 0;
+  padding: clamp(22px, 2.6vw, 36px) clamp(20px, 3vw, 40px) 56px;
+  background: var(--surface-sheet);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--r-xl);
+}
+.topbar,
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .side {
+    display: none;
+  }
+  .shell {
+    flex-direction: column;
+  }
+  .main {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding: var(--space-5) var(--space-4) calc(116px + env(safe-area-inset-bottom, 0px));
+    min-height: 100%;
+  }
+  .page {
+    gap: 22px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px var(--space-4);
+    background: var(--surface-sheet);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-topbar);
+  }
+  .topbar .brand {
+    padding: 0;
+    font-size: var(--fs-xl);
+  }
+  .topbar-account {
+    display: flex;
+    text-decoration: none;
+  }
+
+  /* The phone bar: icon over label, the current page on a sun-yellow pill. */
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px;
+    border-radius: var(--r-2xl);
+    background: var(--surface-float);
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-float);
+    box-shadow: var(--shadow-float);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .bottom-tab {
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-lg);
+    background: none;
+    font: inherit;
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    color: var(--text-on-float-muted);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--dur-fast) var(--ease);
+  }
+  .bottom-tab-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 28px;
+    border-radius: var(--r-md);
+    transition:
+      background var(--dur-base) var(--ease),
+      transform var(--dur-press) var(--ease);
+  }
+  /* Open tasks assigned to you, as a badge on the Tasks icon. */
+  .bottom-tab-icon .nav-count {
+    position: absolute;
+    top: -6px;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    font-size: var(--fs-2xs);
+    line-height: 18px;
+    box-shadow: 0 0 0 2px var(--surface-float);
+  }
+  .bottom-tab:active .bottom-tab-icon {
+    transform: scale(0.92);
+  }
+  .bottom-tab-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bottom-tab.active {
+    color: var(--text-on-float);
+    font-weight: 700;
+  }
+  .bottom-tab.active .bottom-tab-icon {
+    background: var(--highlight);
+    color: var(--text-on-highlight);
+  }
+}
+
+/* The phone menu (app/PhoneMenu.tsx): the account card, then each group as a grid of tiles. */
+.phone-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.phone-menu-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+  color: var(--text);
+  text-decoration: none;
+}
+.phone-menu-user:active {
+  background: var(--border);
+}
+.phone-menu-user.active {
+  box-shadow: inset 0 0 0 1.5px var(--border-ink);
+}
+.phone-menu-user > svg {
+  margin-left: auto;
+  flex: none;
+  color: var(--text-muted);
+}
+.phone-menu-user-text {
+  min-width: 0;
+  line-height: 1.3;
+}
+.phone-menu-user-name {
+  display: block;
+  font-weight: 700;
+  font-size: var(--fs-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.phone-menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.phone-menu-title {
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.phone-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+.phone-menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-2) 0;
+  border-radius: var(--r-lg);
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--dur-fast) var(--ease);
+}
+.phone-menu-item:hover {
+  background: var(--surface-hover);
+}
+.phone-menu-item:active {
+  background: var(--border);
+}
+.phone-menu-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--border);
+  transition: transform var(--dur-press) var(--ease);
+}
+.phone-menu-item:active .phone-menu-icon {
+  transform: scale(0.94);
+}
+.phone-menu-item.active .phone-menu-icon {
+  background: var(--highlight);
+  color: var(--text-on-highlight);
+  box-shadow: none;
+}
+
+/* A thin bar at the top while a route's code or data loads (app/RouteProgress.tsx). It shows only
+   after a short wait, so quick navigations do not flash it. */
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: var(--z-progress);
+  pointer-events: none;
+  overflow: hidden;
+}
+.route-progress span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: var(--focus);
+  border-radius: 0 var(--r-2xs) var(--r-2xs) 0;
+  animation: route-progress 1.1s ease-in-out infinite;
+}
+@keyframes route-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-progress span {
+    width: 100%;
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* The page area while its code loads for the first time, and a page that failed. */
+.route-fallback {
+  min-height: 40vh;
+}
+.route-error {
+  max-width: 520px;
+}

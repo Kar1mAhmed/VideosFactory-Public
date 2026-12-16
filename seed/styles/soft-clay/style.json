@@ -1,0 +1,65 @@
+{
+  "name": "Soft Clay",
+  "summary": "Round, inflated characters that look like clay or vinyl toys: soft gradient shading, pastel colours, contact shadows and gentle squash and stretch.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "Pastel toy characters with soft light and squashy motion.",
+      "bestFor": ["animal and pet facts", "children's and family topics", "feel-good stories", "body, sleep and food facts", "Egyptian Arabic character shorts"],
+      "avoidFor": ["technical diagrams", "hard news and finance", "dark or tense stories", "text-heavy explainers"],
+      "keywords": ["clay", "vinyl toy", "pastel", "round", "soft shadow", "cute", "squash and stretch", "3D look"]
+    },
+    "palette": [
+      { "id": "peach", "role": "ground", "name": "Peach", "hex": "#FFD9C9", "usage": "Day background, as the top of a vertical gradient that ends in a slightly pinker tone at the bottom." },
+      { "id": "periwinkle", "role": "surface", "name": "Periwinkle", "hex": "#9AA7FF", "usage": "Main character body. Shaded with a lighter tint at the top left and a darker shade at the lower right of the same hue." },
+      { "id": "coral", "role": "accent", "name": "Coral", "hex": "#FF7A59", "usage": "The emphasis word or number in a headline, noses, inner ears, small sound letters such as Z." },
+      { "id": "mint", "role": "support", "name": "Mint", "hex": "#5BC8A8", "usage": "Props and furniture: cushions, clocks, bowls. One mint object per shot." },
+      { "id": "plum", "role": "ink", "name": "Plum", "hex": "#3A2E6B", "usage": "All text, pupils, mouths and whiskers. Also the background of night scenes." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Baloo 2", "weight": 800, "transform": "none" },
+        "body": { "family": "Nunito", "weight": 700, "transform": "none" }
+      },
+      "arabic": {
+        "display": { "family": "Baloo Bhaijaan 2", "weight": 800, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 600, "transform": "none" }
+      },
+      "notes": "Arabic pair is from the board: Baloo Bhaijaan 2 800 for headlines (600 for a second line) and IBM Plex Sans Arabic 600 for small lines. The Latin pair is my choice, not from the board: Baloo 2 800 is the Latin sibling of the same family, with Nunito 700 for small lines because its rounded terminals match. Headlines 96 to 104 px, hero stat 150 px, second lines 64 to 72 px, small lines at least 46 px in a video. Text is plum on day scenes and white on night scenes, with one coral word. Text is flat: no gradient, no shadow, no outline on letters."
+    },
+    "rendering": {
+      "technique": "clay",
+      "method": "Every object is made of overlapping ellipses and rounded shapes filled with a three-stop radial gradient lit from the top left, with no outlines. A soft dark ellipse under each object grounds it.",
+      "depth": "layered",
+      "fill": "gradient",
+      "corners": "round",
+      "outline": { "mode": "none", "width": 0, "color": "ink" },
+      "shadow": { "mode": "contact", "opacity": 0.12, "offset": 0 },
+      "texture": { "mode": "none", "amount": 0 },
+      "glow": true
+    },
+    "captions": { "position": "upper", "case": "sentence", "reveal": "pop", "highlight": "accent-word", "background": "none" },
+    "motion": {
+      "pace": "steady",
+      "camera": "cuts",
+      "easing": "squash-stretch",
+      "squashStretch": 0.6,
+      "shotLengthSec": 3.5,
+      "transitions": ["bounce in", "slow push-in on the face", "squash cut", "colour wipe with a round edge"]
+    },
+    "characters": {
+      "use": "central",
+      "build": "Overlapping gradient ellipses with no outlines: body, head, paws, triangle ears with coral inner ears, a thick round-capped stroke for the tail, a white gradient belly. A 12% black contact ellipse sits under the feet.",
+      "proportions": "Two heads tall when sitting; head nearly as wide as the body (430 px against 440 px on a 1080 px frame).",
+      "face": "Large white eyes with a plum pupil and a white highlight dot, small coral triangle nose, small plum mouth, thin plum whiskers."
+    },
+    "sound": {
+      "musicMood": "Warm, bouncy and gentle, like a toy box theme.",
+      "instruments": ["marimba", "ukulele", "pizzicato strings", "glockenspiel", "soft upright bass", "hand claps"],
+      "sfxKit": "Soft, rubbery sounds: squishes, light pops, cushion thuds, small squeaks and mouth-made plops.",
+      "musicUnderVoiceDb": -20
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": []
+}

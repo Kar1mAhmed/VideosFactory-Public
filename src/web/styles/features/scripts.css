@@ -1,0 +1,334 @@
+/* features/scripts: one readable column of full scripts. A card is quiet until it is the one being
+   reviewed (focused); its left edge carries the status colour. */
+.sc-tab {
+  gap: var(--space-5);
+}
+.sc-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.sc-toolbar {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: var(--z-sticky);
+  background: var(--surface-sheet);
+  padding: var(--space-2) 0;
+}
+.sc-keys kbd {
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 -1px 0 var(--border-strong);
+}
+.sc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 820px;
+}
+.sc-list-end {
+  text-align: center;
+}
+.sc-card {
+  scroll-margin-top: calc(var(--topbar-h) + 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-5) 22px 18px;
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-sheet);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+.sc-card.focused {
+  border-color: var(--border-ink);
+  box-shadow: var(--shadow-lift);
+}
+.sc-card.st-review {
+  border-left-color: var(--warn);
+}
+.sc-card.st-changes {
+  border-left-color: var(--attention);
+}
+.sc-card.st-approved {
+  border-left-color: var(--ok);
+}
+.sc-card.st-produced {
+  border-left-color: var(--text);
+}
+.sc-card.st-rejected {
+  border-left-color: var(--border);
+  opacity: 0.7;
+}
+.sc-card.st-rejected.focused {
+  opacity: 1;
+}
+.sc-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.sc-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.sc-num {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  background: var(--surface-sunken);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.sc-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.sc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) 14px;
+  margin-top: var(--space-1);
+}
+.sc-long {
+  color: var(--warn-text);
+  font-weight: 600;
+}
+/* "Changes asked" has its own colour; the other statuses use the StatusChip tones. */
+.status.sc-changes::before {
+  background: var(--attention);
+}
+.sc-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-read);
+  line-height: 1.85;
+  padding: var(--space-1) 2px;
+}
+.sc-body ins {
+  background: var(--diff-insert);
+  text-decoration: none;
+  border-radius: var(--r-2xs);
+}
+.sc-body del {
+  background: var(--diff-delete);
+  color: var(--danger-text);
+  border-radius: var(--r-2xs);
+}
+.sc-edit {
+  min-height: 260px;
+  font-size: var(--fs-read);
+  line-height: 1.8;
+}
+.sc-notes {
+  background: var(--surface-sunken);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  line-height: 1.5;
+}
+.sc-made {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-sunken);
+}
+.sc-made-voice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1;
+}
+.sc-made audio {
+  width: 100%;
+  max-width: 420px;
+  height: 36px;
+}
+
+/* Comments */
+.sc-comments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sc-comment {
+  padding: 10px var(--space-3);
+  border-radius: var(--r-md);
+  background: var(--surface-comment);
+  box-shadow: inset 0 0 0 1px var(--border-comment);
+}
+.sc-comment.done {
+  background: var(--surface-sunken);
+  box-shadow: none;
+}
+.sc-comment-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.sc-comment-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+.sc-comment-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+}
+.sc-text {
+  margin-top: var(--space-1);
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.sc-quote,
+.sc-quote-pick {
+  margin: 6px 0 0;
+  padding: var(--space-1) 10px;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.sc-quote-pick {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 6px;
+}
+.sc-reply {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-sheet);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.sc-reply p {
+  margin-top: 2px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.sc-compose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.sc-compose-box {
+  resize: vertical;
+  min-height: var(--control-h);
+}
+.sc-compose-box.open {
+  min-height: 84px;
+}
+.sc-compose-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+/* Requests and the notes for every script */
+.sc-requests {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.sc-request {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: var(--space-3) 14px var(--space-3) var(--space-4);
+  border-radius: var(--r-lg);
+  background: var(--tile-sky);
+  color: var(--tile-text);
+}
+.sc-request-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.sc-request-sub {
+  color: var(--tile-text-muted);
+}
+.sc-general {
+  max-width: 820px;
+}
+.sc-rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 14px var(--space-4);
+  border-radius: var(--r-md);
+  background: var(--surface-sunken);
+}
+.sc-clamp {
+  max-height: 170px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(var(--mask-solid) 70%, transparent);
+  mask-image: linear-gradient(var(--mask-solid) 70%, transparent);
+}
+
+/* Ask Claude */
+.sc-count {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.sc-count > legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+.sc-count-input {
+  width: 80px;
+}
+.sc-brief {
+  min-height: 70px;
+}
+
+@container (max-width: 640px) {
+  .sc-card {
+    padding: var(--space-4) 14px 14px;
+  }
+  .sc-keys {
+    display: none;
+  }
+  .sc-body {
+    font-size: var(--fs-read);
+  }
+}

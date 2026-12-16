@@ -1,0 +1,329 @@
+/* features/styles: style cards, the style editor (three layouts by column width), palette rows,
+   example frames and the drawn preview. */
+.style-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.style-card-text {
+  display: flex;
+  flex-direction: column;
+}
+.style-card-name {
+  font-weight: 700;
+  font-size: var(--fs-md);
+  line-height: 1.25;
+}
+.style-card:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+/* The ring is drawn on the frame; the transparent outline is what forced colours show. */
+.style-card:focus-visible {
+  outline: 2px solid transparent;
+}
+.style-card:focus-visible .style-thumb {
+  box-shadow:
+    0 0 0 3px var(--surface-sheet),
+    0 0 0 6px var(--focus);
+}
+.style-thumb {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-sunken);
+  box-shadow: 0 0 0 1px var(--border-faint);
+  transition:
+    transform var(--dur-base) var(--ease),
+    box-shadow var(--dur-base) var(--ease);
+}
+/* The frame's box is 9:16 before the picture arrives, so nothing moves when it loads. */
+.style-thumb img,
+.frame-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: var(--surface-sunken);
+}
+.style-card:hover .style-thumb {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px var(--border-faint),
+    var(--shadow-lift-strong);
+}
+.style-card.selected .style-thumb {
+  box-shadow:
+    0 0 0 3px var(--surface-sheet),
+    0 0 0 5.5px var(--border-ink);
+}
+.grid.styles {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 22px var(--space-4);
+}
+.styles-idea {
+  min-height: 90px;
+}
+.styles-short-text {
+  min-height: 80px;
+}
+
+/* A style without frames: an empty 9:16 box that says so (never a drawn stand-in). */
+.style-thumb-empty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  padding: var(--space-3);
+  text-align: center;
+}
+.style-card-warn {
+  color: var(--danger-text);
+}
+
+/* The editor. Wide: menu, form and preview side by side. */
+.editor {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 264px;
+  gap: 36px;
+  align-items: start;
+}
+.editor-nav {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.editor-nav-group {
+  display: contents;
+}
+.editor-nav-title {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 26px var(--space-3) 6px;
+}
+.editor-nav-group:first-child .editor-nav-title {
+  padding-top: 0;
+}
+.side-tab {
+  text-align: left;
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  font-weight: 500;
+  font-size: var(--fs-md);
+  cursor: pointer;
+  color: var(--text);
+}
+.side-tab:hover {
+  background: var(--surface-sunken);
+}
+.side-tab.active {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+  font-weight: 600;
+}
+.editor-side {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.editor-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+/* The main column is a fieldset (so a read-only style switches every field off): no fieldset frame. */
+.editor-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+.preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.preview-frame {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-sunken);
+  box-shadow: 0 0 0 1px var(--border-faint);
+}
+.preview-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.save-box {
+  background: var(--surface-sunken);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.editor-skeleton-frame {
+  display: block;
+  aspect-ratio: 9 / 16;
+  border-radius: 0;
+}
+/* The preview never grows taller than the window, so Save stays on screen. */
+.editor-side .preview-frame {
+  width: min(100%, calc((100vh - 330px) * 9 / 16));
+  min-width: 150px;
+  align-self: center;
+}
+/* Medium: the menu becomes a row of pills above the form and the preview. */
+@container (max-width: 940px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: var(--space-6);
+  }
+  .editor-nav {
+    grid-column: 1 / -1;
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    background: var(--surface-sunken);
+    border-radius: var(--r-lg);
+  }
+  .editor-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .editor-nav-title {
+    display: none;
+  }
+  .side-tab {
+    flex: none;
+    white-space: nowrap;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: var(--fs-md);
+  }
+  .side-tab:hover {
+    background: none;
+    color: var(--text);
+  }
+  .side-tab.active {
+    color: var(--text-on-inverse);
+  }
+}
+/* Narrow: one column, the preview and save box side by side at the top. */
+@container (max-width: 640px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+  .editor-side {
+    position: static;
+    flex-direction: row;
+    align-items: stretch;
+    order: -1;
+  }
+  .editor-side .preview-col {
+    width: 172px;
+    flex: none;
+  }
+  .editor-side .preview-frame {
+    width: 100%;
+  }
+  .editor-side .save-box {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+  .editor-nav {
+    order: -2;
+  }
+}
+/* A phone: the preview gives the save box beside it a little more room. */
+@container (max-width: 480px) {
+  .editor-side {
+    gap: 10px;
+  }
+  .editor-side .preview-col {
+    width: 44%;
+  }
+}
+
+/* Palette rows. The swatch shows a colour of the style (data, set inline by the browser's picker). */
+.palette {
+  display: flex;
+  flex-direction: column;
+}
+.palette > .btn {
+  margin-top: var(--space-3);
+}
+.swatch-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 140px minmax(0, 1.6fr) 40px;
+  gap: 10px;
+  align-items: center;
+  padding: var(--space-2) 0;
+}
+.swatch-remove {
+  grid-row: 1;
+  grid-column: -2;
+}
+@container (max-width: 760px) {
+  .swatch-row {
+    grid-template-columns: 44px minmax(0, 1fr) 40px;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .swatch-row .swatch-role,
+  .swatch-row .swatch-usage {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Example frames. */
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-5);
+}
+.asset {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.asset img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: var(--surface-sunken);
+  border-radius: var(--r-md);
+  box-shadow: 0 0 0 1px var(--border-faint);
+}
+.asset-caption {
+  min-height: 90px;
+}
+.styles-technique {
+  width: auto;
+}

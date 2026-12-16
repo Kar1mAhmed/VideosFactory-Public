@@ -1,0 +1,61 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+dist/
+worker-configuration.d.ts
+src/worker/seed/bundle.json
+src/worker/seed/assets.manifest.json
+.setup-code.txt
+
+# Python tools
+tools/.venv/
+__pycache__/
+.pytest_cache/
+
+# Renderer (remotion/, projects/, experiments/)
+**/out/
+**/output/
+**/build/
+
+# render scratch
+**/stills/
+**/stills30/
+*.log
+logs-*.txt
+.hf-cache/
+.hf-config/
+**/.remotion/
+
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dark Dream footage (large, kept out of git; the source package stores what a video used)
+projects/*/clips/
+remotion/public/video/darkdream/
+projects/*/music-src/
+projects/*/music-pick/
+
+# Local video builds stay on the machine that made them. What is kept is in the
+# dashboard: a video's code in its source package, reusable pieces in the
+# component library, media in the sound and image libraries, the MP4 under Videos.
+# `npm run check` fails when a file these rules cover is tracked, when audio or
+# video is tracked outside the few allowed folders, or when a file is over 1 MB
+# (scripts/check-tracked-files.mjs).
+/remotion/src/*/
+!/remotion/src/lib/
+/remotion/src/*.words.json
+# Your own videos are registered here, not in Root.tsx (see remotion/README.md).
+/remotion/src/Root.local.tsx
+/remotion/public/*
+!/remotion/public/.gitkeep
+/projects/*/
+/renders/*
+!/renders/README.md
+/test-video.mp4

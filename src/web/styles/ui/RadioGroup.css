@@ -1,0 +1,38 @@
+/* ui/RadioGroup.tsx. The default look is the segmented track of Tabs; features pass their own
+   classes for swatches, previews and frames. */
+.radio-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: var(--space-1);
+  border-radius: var(--r-md);
+  background: var(--track-bg, var(--surface-sunken));
+}
+.radio-option {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.radio-option:hover {
+  color: var(--text);
+}
+.radio-option:active {
+  background: var(--surface-hover);
+}
+.radio-option.checked {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+.radio-option:focus-visible {
+  outline-offset: 1px;
+}
+.radio-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

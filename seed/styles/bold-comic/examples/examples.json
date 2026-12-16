@@ -1,0 +1,5 @@
+[
+  { "file": "01-wake-up.svg", "kind": "example", "caption": "Board sketch, not a finished render. Wake-up panel: a white cat with 10 px black outlines in front of a white starburst on halftone yellow, a speech bubble with Arabic text and one red word, a navy clock, the 16 px panel border. Shows the ink weight, the bubble built as one path and the layer order." },
+  { "file": "02-night-eyes.svg", "kind": "example", "caption": "Board sketch, not a finished render. Night panel: flat navy ground, the cat in a navy tint with black outlines and solid yellow eyes, white headline with one yellow word, a square-cornered white caption box with an 8 px outline. Shows the night variant and the caption box versus the speech bubble." },
+  { "file": "03-sleep.svg", "kind": "example", "caption": "Board sketch, not a finished render. Closing panel: the cat curled on a navy cushion with arc eyes and black Z letters, a 150 px headline with the number in red. Shows the outlined stroke tail (black under white) and the hero-stat treatment. The large headline sits directly on the dotted ground, which is allowed only at this size." }
+]

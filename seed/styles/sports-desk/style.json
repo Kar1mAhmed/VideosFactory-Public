@@ -1,0 +1,79 @@
+{
+  "name": "Sports Desk",
+  "summary": "Flat-vector premium explainer dressed as a live TV sports feed: warm afternoon colours, rounded jointed characters, a scorebug, lower-thirds and score chips. Fast cuts and whip-pans follow many characters through funny situations.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "A true story told as live sports commentary, in clean warm flat vector.",
+      "bestFor": ["sports stories and history", "true stories with several characters", "comedy told as commentary", "races, contests and rankings", "English narration with stats and names"],
+      "avoidFor": ["quiet or sad topics", "abstract technical diagrams", "stories with no people"],
+      "keywords": ["flat vector", "broadcast graphics", "scorebug", "lower-third", "run cycle", "whip-pan", "warm", "rounded characters"]
+    },
+    "palette": [
+      { "id": "sky", "role": "ground", "name": "Afternoon sky", "hex": "#FFE9C2", "usage": "Frame background and top of the sky gradient, which runs down to #FFD59A at the horizon." },
+      { "id": "track", "role": "surface", "name": "Track orange", "hex": "#F2B66B", "usage": "The ground plane and road; darker step #E09A4F for far ground and dust." },
+      { "id": "navy", "role": "ink", "name": "Navy", "hex": "#1D2340", "usage": "Headline text, graphic bars, shoes, face lines and every shadow (at 12% opacity). There is no black." },
+      { "id": "red", "role": "accent", "name": "Broadcast red", "hex": "#E8453C", "usage": "The accent word in each headline, the LIVE tag, stamps, speech-bubble text and one hero jersey; dark step #9E2A24." },
+      { "id": "blue", "role": "accent2", "name": "Jersey blue", "hex": "#2F5BEA", "usage": "The second line of a lower-third and one hero jersey; use sparingly so red stays the accent." },
+      { "id": "green", "role": "support", "name": "Leaf green", "hex": "#4FAF6B", "usage": "Trees, bushes, grass and one jersey; dark step #3C9159." },
+      { "id": "sun", "role": "highlight", "name": "Sun gold", "hex": "#FFC53D", "usage": "The sun, medals, coins and confetti; glow step #FFE07A." },
+      { "id": "cream", "role": "support", "name": "Cream", "hex": "#FFF6E6", "usage": "Road dashes, clouds and the translucent fill behind a stamp; chips and bibs use pure white." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Bricolage Grotesque", "weight": 800, "transform": "none" },
+        "body": { "family": "JetBrains Mono", "weight": 800, "transform": "uppercase" }
+      },
+      "arabic": {
+        "display": { "family": "Readex Pro", "weight": 700, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 600, "transform": "none" }
+      },
+      "notes": "Headlines: Bricolage Grotesque 800 at 112 px, fitted to the 840 px safe width, navy, letter-spacing -2 px, line-height 1.02, left-aligned at x 120, top about 390 to 400 px, sentence case with the one key word in red and often in capitals. All broadcast graphics use JetBrains Mono in capitals: weight 800 at 40 to 44 px for the scorebug value, strap names, chips and labels, weight 500 at 40 px for second lines. Nothing below 40 px. The Arabic families are a suggestion only: this style has only been built in English."
+    },
+    "rendering": {
+      "technique": "flat-vector",
+      "method": "Clean SVG shapes with flat fills, round caps and no outlines. Limbs are thick round-capped strokes on joints, far-side limbs are the same colour darkened to 86%. Depth comes from a few parallax scenery layers and a flat navy shadow at 12% under characters and graphics.",
+      "depth": "layered",
+      "fill": "flat",
+      "corners": "round",
+      "outline": { "mode": "none", "width": 0, "color": "ink" },
+      "shadow": { "mode": "drop", "opacity": 0.12, "offset": 14 },
+      "texture": { "mode": "none", "amount": 0 },
+      "glow": false
+    },
+    "captions": { "position": "upper", "case": "sentence", "reveal": "word", "highlight": "accent-word", "background": "none" },
+    "motion": {
+      "pace": "fast",
+      "camera": "cuts",
+      "easing": "squash-stretch",
+      "squashStretch": 0.4,
+      "shotLengthSec": 2,
+      "transitions": ["whip-pan left", "whip-pan right", "paper swish", "punch-in", "hard cut", "match cut"]
+    },
+    "characters": {
+      "use": "central",
+      "build": "Side-view jointed rigs: thigh, shin, upper arm and forearm as thick round-capped strokes on pivots, a torso that leans and squashes, a head that tilts, shoes, and swappable eyes, mouths, hair or hats and outfits. One rig with different looks makes the whole cast.",
+      "proportions": "About 620 units tall at scale 1, facing right; legs 46 wide (thigh 120, shin 128), arms 32 wide (86 and 80), hands 18-unit circles; round head with features near the front edge.",
+      "face": "Navy features on skin: 7 eye types including spiral and smug, 10 mouths, seeded 3-frame blinks, optional moustache, goggles and blue sweat drops."
+    },
+    "sound": {
+      "musicMood": "Jaunty period ragtime, comic and brisk, kept low under the commentary",
+      "instruments": ["ragtime piano"],
+      "sfxKit": "projects/03-1904-marathon/sfx/ (starting pistol, old car breakdown, camera flash, crowd cheer to boo, rubber stamp, apple bite, snore, dog chase, woozy wobble, fanfare ding, paper swish, heat wind)",
+      "musicUnderVoiceDb": -22
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": [
+    { "kind": "character", "name": "Human rig and cast", "path": "remotion/src/marathon/characters/Human.tsx", "notes": "Jointed flat-vector rig with 15 poses (8-frame run, jog, stand, crouch, wave, cheer, point, hold, shrug, flop, sit, wobble, carried, lie, yawn), seated mode, seeded blinks, 7 eyes, 10 mouths, sweat, hats and outfits, hand, chest and head item slots, about 12 named cast looks and generated extra runners." },
+    { "kind": "character", "name": "Dog", "path": "remotion/src/marathon/characters/Dog.tsx", "notes": "Flat dog about 300 units long with an 8-frame gallop loop, sit and bark modes, and moving ears and tail." },
+    { "kind": "character", "name": "1904 car", "path": "remotion/src/marathon/characters/Car.tsx", "notes": "Period car with spoked wheels that spin with distance travelled, a bouncing body and exhaust puffs; a broken value from 0 to 1 adds shake, black smoke and a wheel that rolls off." },
+    { "kind": "prop", "name": "Race props and crowd", "path": "remotion/src/marathon/characters/props.tsx", "notes": "Sky with ground and lanes, sun, clouds, road dashes, speed lines, thermometer, signpost, well, apple tree and apples, cup, bottle, egg, medal, rosette, camera with flash, pistol, stopwatch, dice, coins, scissors, bunting, crowd and single fans (cheer, boo or watch), dust, Zzz, finish tape, plus the shared shadow filter." },
+    { "kind": "camera", "name": "Stage and parallax scenery", "path": "remotion/src/marathon/Stage.tsx", "notes": "One shot as an SVG world seen through a camera with position, zoom and roll, an HTML overlay for crisp type, and scrolling roadside scenery in three parallax depths." },
+    { "kind": "effect", "name": "Shot table, transitions and scorebug", "path": "remotion/src/marathon/Marathon.tsx", "notes": "The list of shots with an enter type each, the whip-pan with blur, paper swish and punch-in transitions, and the live scorebug whose value ticks on word timings." },
+    { "kind": "type", "name": "Broadcast type kit", "path": "remotion/src/marathon/Type.tsx", "notes": "Headline whose words slam in on their own trigger frames, lower-third strap, score chip, rubber stamp, speech bubble and mono label, all fitted to the safe width." },
+    { "kind": "camera", "name": "Theme and word lookup", "path": "remotion/src/marathon/theme.ts", "notes": "Palette, font names, safe box, the wf() and wEnd() functions that return the frame of a spoken word, easing curves and the pop() overshoot helper." },
+    { "kind": "audio", "name": "Cue-sheet sound layer", "path": "remotion/src/marathon/Sound.tsx", "notes": "Plays voice, music with a word-timed duck envelope and every cue in cues.json, including trimmed starts for long effects." },
+    { "kind": "audio", "name": "Cue sheet", "path": "remotion/src/marathon/cues.json", "notes": "18 cues with start frames, peak offsets, gains and a reason each; the template for a new video in this style." }
+  ]
+}

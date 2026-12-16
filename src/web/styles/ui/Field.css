@@ -1,0 +1,91 @@
+/* ui/Field.tsx, Input.tsx, Textarea.tsx, Select.tsx */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.label {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.help {
+  font-size: var(--fs-label);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.field-error {
+  font-size: var(--fs-label);
+  color: var(--danger-text);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 9px var(--space-3);
+  border: 1.5px solid var(--border-control);
+  border-radius: var(--r-md);
+  background: var(--surface-sheet);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--text-muted);
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--border-ink);
+  box-shadow: var(--input-focus-glow);
+}
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+}
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.input.sm,
+.select.sm {
+  min-height: var(--control-h-sm);
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.textarea.code {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  min-height: 320px;
+  padding: 14px var(--space-4);
+}
+.select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: var(--icon-chevron);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-faint);
+}
+.range {
+  width: 100%;
+  accent-color: var(--accent);
+}

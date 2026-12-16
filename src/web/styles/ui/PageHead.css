@@ -1,0 +1,23 @@
+/* ui/PageHead.tsx */
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  flex-wrap: wrap;
+}
+.page-head-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.page-head-title > div {
+  min-width: 0;
+}
+.page-head .lead {
+  margin-top: 6px;
+  color: var(--text-muted);
+  max-width: 62ch;
+}

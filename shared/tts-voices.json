@@ -1,0 +1,42 @@
+{
+  "note": "Voices of the local voice models (services/tts on Modal). Used by the Worker and copied into the Modal image. Reference clips: services/tts/voices/<ref>.",
+  "defaults": { "en": "en-f", "de": "de-d" },
+  "voices": [
+    {
+      "id": "en-f",
+      "language": "en",
+      "label": "English F: warm, lively narrator",
+      "engine": "chatterbox-turbo",
+      "ref": "voice_F.wav",
+      "tags": ["[laugh]", "[chuckle]", "[sigh]", "[gasp]"],
+      "styleNotes": false
+    },
+    {
+      "id": "en-d",
+      "language": "en",
+      "label": "English D: calm, steady documentary narrator",
+      "engine": "voxcpm2",
+      "ref": "voice_D.wav",
+      "tags": [],
+      "styleNotes": true
+    },
+    {
+      "id": "de-d",
+      "language": "de",
+      "label": "German D: clear male narrator",
+      "engine": "ming",
+      "ref": "ref_de.wav",
+      "tags": [],
+      "styleNotes": false
+    },
+    {
+      "id": "de-l",
+      "language": "de",
+      "label": "German L: energetic male presenter (Ryan)",
+      "engine": "qwen3-customvoice",
+      "ref": "",
+      "tags": [],
+      "styleNotes": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" role="img" aria-label="Blueprint line art, camera at the first stop: an outline phone on the left coast with a mast, the cable leaving it downward, a ship on the wavy sea-surface line"><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1E4A78" stroke-width="1"/></pattern></defs><rect width="540" height="960" fill="#12355B"/><rect width="540" height="960" fill="url(#grid)"/>
+<g fill="none" stroke="#EAF2F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 405H390"/><path d="M165 405l-12 14M195 405l-12 14M225 405l-12 14M315 405l-12 14M345 405l-12 14M375 405l-12 14"/>
+<rect x="240" y="295" width="60" height="110" rx="8"/><rect x="247" y="307" width="46" height="78"/><path d="M262 395h16"/>
+<path d="M350 405V300M338 405l12-40 12 40M340 318h20M343 334h14"/><path d="M362 296a16 16 0 0 1 0 22M370 288a28 28 0 0 1 0 38"/>
+<path d="M0 650q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/>
+<path d="M392 644h92l-14 22h-64z"/><path d="M420 644v-20h34v20M437 624v-22M437 606l18 8"/>
+<path d="M226 650h32"/>
+</g>
+<path d="M270 405V960" fill="none" stroke="#EAF2F8" stroke-width="3"/>
+<g fill="none" stroke="#FFD166" stroke-width="2" stroke-linejoin="round"><rect x="256" y="334" width="28" height="20"/><path d="M256 334l14 11 14-11"/></g>
+<text x="218" y="657" text-anchor="end" font-family="'Space Mono', monospace" font-size="20" fill="#EAF2F8">SEA LEVEL</text>
+<rect x="90" y="476" width="360" height="110" fill="#12355B"/><text x="270" y="520" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="42" letter-spacing="1" text-anchor="middle" fill="#EAF2F8" stroke="#12355B" stroke-width="10" stroke-linejoin="round" paint-order="stroke">SEND A MESSAGE</text><text x="270" y="568" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="42" letter-spacing="1" text-anchor="middle" fill="#EAF2F8" stroke="#12355B" stroke-width="10" stroke-linejoin="round" paint-order="stroke">OVERSEAS.</text>
+</svg>

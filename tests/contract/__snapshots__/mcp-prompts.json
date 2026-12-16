@@ -1,0 +1,91 @@
+{
+  "prompts": [
+    {
+      "name": "setup_project",
+      "title": "Set up a project",
+      "description": "Claude interviews you about a channel and fills in the project: concept, audience, tone, topics, instructions and voice.",
+      "arguments": [
+        {
+          "name": "project",
+          "description": "Project id, slug or name. Leave empty to create a new one.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "script_work",
+      "title": "Do the queued script work",
+      "description": "Claude reads the project's Scripts tab: your requests, your comments and the approved scripts, and does what is waiting.",
+      "arguments": [
+        {
+          "name": "project",
+          "description": "Project id, slug or name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "write_scripts",
+      "title": "Write scripts for review",
+      "description": "Claude writes new scripts for a project. You review them on the Scripts tab before anything is recorded.",
+      "arguments": [
+        {
+          "name": "project",
+          "description": "Project id, slug or name",
+          "required": true
+        },
+        {
+          "name": "count",
+          "description": "How many scripts. Default 5.",
+          "required": false
+        },
+        {
+          "name": "brief",
+          "description": "Topics or angle, if you have any",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "apply_script_feedback",
+      "title": "Apply my script comments",
+      "description": "Claude revises the scripts you commented on and turns general notes into project rules.",
+      "arguments": [
+        {
+          "name": "project",
+          "description": "Project id, slug or name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "produce_approved_scripts",
+      "title": "Produce the approved scripts",
+      "description": "Claude makes the voiceover and the video for every approved script.",
+      "arguments": [
+        {
+          "name": "project",
+          "description": "Project id, slug or name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "make_video",
+      "title": "Make a video",
+      "description": "Claude reads the project's brief and makes one video for it.",
+      "arguments": [
+        {
+          "name": "project",
+          "description": "Project id, slug or name",
+          "required": true
+        },
+        {
+          "name": "topic",
+          "description": "What the video is about. Leave empty to have Claude propose topics.",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

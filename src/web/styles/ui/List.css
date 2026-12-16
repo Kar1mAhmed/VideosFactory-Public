@@ -1,0 +1,59 @@
+/* ui/List.tsx, ui/ListRow.tsx. No overflow: hidden on the list (a row's Menu opens in a portal
+   anyway); the first and last rows take the corners instead. A link or button row sits in a
+   [role=listitem] wrapper, so the borders are drawn on the list's direct children. */
+.list {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.list > * {
+  border-bottom: 1px solid var(--border);
+}
+.list > :last-child {
+  border-bottom: 0;
+}
+.list > :first-child,
+.list > :first-child > .list-row {
+  border-top-left-radius: calc(var(--r-lg) - 1.5px);
+  border-top-right-radius: calc(var(--r-lg) - 1.5px);
+}
+.list > :last-child,
+.list > :last-child > .list-row {
+  border-bottom-left-radius: calc(var(--r-lg) - 1.5px);
+  border-bottom-right-radius: calc(var(--r-lg) - 1.5px);
+}
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: var(--text);
+  flex-wrap: wrap;
+}
+a.list-row,
+button.list-row {
+  transition: background var(--dur-fast) var(--ease);
+}
+a.list-row:hover,
+button.list-row:hover {
+  background: var(--surface-sunken);
+}
+a.list-row:active,
+button.list-row:active {
+  background: var(--surface-hover);
+}
+button.list-row {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.list-row .grow {
+  flex: 1;
+  min-width: 180px;
+}
+.list-row-sub {
+  display: block;
+}

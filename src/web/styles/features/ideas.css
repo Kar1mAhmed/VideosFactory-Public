@@ -1,0 +1,164 @@
+/* features/ideas: the ideas board and an idea's page */
+.idea-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+/* A phone: two ideas side by side, not one picture a screen tall. */
+@container (max-width: 520px) {
+  .idea-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+  }
+}
+.idea-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-lg);
+}
+.idea-card-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-sunken);
+  box-shadow: 0 0 0 1px var(--border-faint);
+  transition: transform var(--dur-base) var(--ease);
+}
+.idea-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.idea-card:hover .idea-card-thumb,
+.idea-card:focus-visible .idea-card-thumb {
+  transform: translateY(-2px);
+}
+.idea-card:hover .idea-card-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.idea-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.idea-card-title {
+  font-weight: 700;
+  font-size: var(--fs-md);
+  overflow-wrap: anywhere;
+}
+.idea-card-chips {
+  gap: 6px;
+}
+
+.idea-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: start;
+}
+@container (max-width: 760px) {
+  .idea-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.idea-side {
+  gap: var(--space-6);
+}
+.idea-preview {
+  display: flex;
+  justify-content: center;
+  background: var(--surface-sunken);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  max-height: 460px;
+}
+.idea-preview img {
+  max-width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+}
+.idea-tags {
+  gap: 6px;
+}
+
+.idea-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.idea-thumb {
+  position: relative;
+  width: 72px;
+  height: 90px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface-sunken);
+  box-shadow: 0 0 0 1px var(--border-faint);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+.idea-thumb:hover {
+  box-shadow: 0 0 0 1.5px var(--border-control);
+}
+.idea-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.idea-thumb.active {
+  box-shadow: 0 0 0 2.5px var(--border-ink);
+}
+.idea-thumb .chip {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+}
+.idea-thumb.add {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  border: 1.5px dashed var(--border-strong);
+  box-shadow: none;
+  background: var(--surface-sheet);
+}
+.idea-thumb.add:hover {
+  border-color: var(--border-ink);
+}
+
+.idea-thread {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.idea-thread li {
+  border-left: 2px solid var(--border-strong);
+  padding-left: var(--space-3);
+}
+.idea-note-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Who wrote a note and when; a Claude note starts with the Claude mark. */
+.idea-note-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}

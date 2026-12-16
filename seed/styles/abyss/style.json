@@ -1,0 +1,77 @@
+{
+  "name": "Abyss",
+  "summary": "Cinematic deep ocean: a dark teal water column, thin glowing cyan lines, one warm amber light that carries the story, and thin wide type. One continuous camera move from start to end, no characters.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "A dark ocean stage where one amber light travels along glowing cyan lines.",
+      "bestFor": ["technology explainers", "infrastructure and networks", "science and space", "how-it-works stories with one journey", "calm premium narration"],
+      "avoidFor": ["comedy", "character stories", "bright or playful topics", "fast gag-driven cuts"],
+      "keywords": ["deep ocean", "glow", "parallax", "wireframe", "light pulses", "thin type", "dark", "cinematic"]
+    },
+    "palette": [
+      { "id": "deep", "role": "ground", "name": "Abyss black", "hex": "#01080B", "usage": "Composition background and the bottom of the full-frame water gradient; also fades over the frame as the camera goes deeper." },
+      { "id": "water", "role": "surface", "name": "Upper water", "hex": "#07303A", "usage": "Top of the water gradient and the nearest sea-floor dune fills (the code steps down through #041B22, #08303A, #051E25, #031318)." },
+      { "id": "bloom", "role": "support", "name": "Teal bloom", "hex": "#1C7C8A", "usage": "Soft radial light blooms behind the phone and near the surface; never a hard shape." },
+      { "id": "cyan", "role": "accent", "name": "Signal cyan", "hex": "#5CF2E3", "usage": "The accent word in each headline, the cable and route lines, object outlines, leader lines, units next to numbers." },
+      { "id": "amber", "role": "accent2", "name": "Message amber", "hex": "#FFB454", "usage": "Only the travelling message: the orb, light pulses, sent bubble, tap rings, the copper layer. Nothing else is warm." },
+      { "id": "core", "role": "highlight", "name": "Amber core", "hex": "#FFE3B8", "usage": "The small hot centre of every orb and pulse, and amplifier windows when a pulse passes." },
+      { "id": "text", "role": "ink", "name": "Foam white", "hex": "#EAFBF9", "usage": "Headlines, big numbers and the white label text." },
+      { "id": "muted", "role": "support", "name": "Mist", "hex": "#8DB9BF", "usage": "Secondary labels and neutral object outlines such as the satellite; gauge ticks use the darker #2A6B76." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Sora", "weight": 300, "transform": "none" },
+        "body": { "family": "JetBrains Mono", "weight": 500, "transform": "uppercase" }
+      },
+      "arabic": {
+        "display": { "family": "Readex Pro", "weight": 500, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 500, "transform": "none" }
+      },
+      "notes": "Headlines: Sora 300 at 96 px, tracking -0.02em, line-height 1.12, left-aligned at x 120, top 300, fitted to the 840 px safe width. The one accent word is Sora 600 in cyan with a 28 px cyan text glow. Big numbers: Sora 200 at 132 to 300 px with tabular digits, unit beside it in JetBrains Mono 500 cyan. Labels: JetBrains Mono 500, uppercase, tracking 0.12em; the first video used 26 to 32 px, new videos should use 40 px or more. The Arabic families are a suggestion only: this style has only been built in English."
+    },
+    "rendering": {
+      "technique": "cinematic",
+      "method": "Everything is SVG on a vertical dark gradient. Objects are dark fills with thin cyan strokes; every important line is drawn twice, a wide blurred copy underneath for glow and a crisp 2.5 to 4 px core on top. Depth comes from parallax dune layers, drifting marine snow and faint light rays.",
+      "depth": "parallax",
+      "fill": "gradient",
+      "corners": "round",
+      "outline": { "mode": "uniform", "width": 3, "color": "accent" },
+      "shadow": { "mode": "none", "opacity": 0, "offset": 0 },
+      "texture": { "mode": "none", "amount": 0 },
+      "glow": true
+    },
+    "captions": { "position": "upper", "case": "sentence", "reveal": "word", "highlight": "accent-word", "background": "none" },
+    "motion": {
+      "pace": "steady",
+      "camera": "continuous-world",
+      "easing": "ease-out-strong",
+      "squashStretch": 0,
+      "shotLengthSec": 5.5,
+      "transitions": ["tilt", "dive", "descend", "push-in", "pull-back", "zoom-out to globe", "rise", "cross-dissolve to overlay"]
+    },
+    "characters": {
+      "use": "none",
+      "build": "No people or animals. The message is a small amber orb with a glow and a fading trail; objects (phone, satellite, cable, amplifiers, globe) are outlined icons.",
+      "proportions": "Not applicable. The orb core is 11 px radius inside a 70 px radial glow.",
+      "face": "None."
+    },
+    "sound": {
+      "musicMood": "Slow, dark underwater ambient bed, felt more than heard",
+      "instruments": ["ambient pads", "low drone", "underwater ambience bed"],
+      "sfxKit": "projects/01-undersea-cable/sfx/ (abyss-ambience-bed, abyss-dive-whoosh, abyss-sonar-ping, abyss-low-boom, plus shared message-send-swoosh, light-shimmer, counter-ticks)",
+      "musicUnderVoiceDb": -23
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": [
+    { "kind": "set", "name": "Ocean column world", "path": "remotion/src/abyss50/World.tsx", "notes": "Backdrop gradient with blooms and light rays, the water column with sky, surface line, four parallax dune layers, the glowing cable with pulses and amplifiers, plus the phone, satellite, splash rings and message orb." },
+    { "kind": "effect", "name": "Marine snow particles", "path": "remotion/src/abyss50/World.tsx", "notes": "The Particles component draws 90 seeded dots in three parallax depths that drift, follow the camera and rush outward during zooms." },
+    { "kind": "prop", "name": "Diagram overlays", "path": "remotion/src/abyss50/Overlays.tsx", "notes": "Depth gauge with rolling counter, telescoping cable cutaway with leader labels, single fibre with light pulses, wireframe globe with great-circle routes, speed stat, millisecond counter and big stat." },
+    { "kind": "type", "name": "Mask text, headline, label, leader", "path": "remotion/src/abyss50/Type.tsx", "notes": "Per-word blur-to-sharp reveal inside a line mask with one accent word, fitted to the safe width; mono uppercase labels; leader lines that draw on and retract." },
+    { "kind": "camera", "name": "Word-timed camera and schedule", "path": "remotion/src/abyss50/timing.ts", "notes": "Looks up frames from the word timings, defines the three easing curves, the camera move table and mixCam, which zooms in log space about a fixed point." },
+    { "kind": "audio", "name": "Cue-sheet sound layer", "path": "remotion/src/abyss50/Sound.tsx", "notes": "Plays voice, looping ambience bed, music with a duck envelope built from word timings (150 ms attack, 400 ms release) and every cue in cues.json aligned to named visual events." },
+    { "kind": "audio", "name": "Cue sheet", "path": "remotion/src/abyss50/cues.json", "notes": "13 cues, one bed and the music levels, each tied to a named event with gain, peak offset and a reason; copy it as the template for a new video." },
+    { "kind": "type", "name": "Font gate", "path": "remotion/src/abyss50/fonts.tsx", "notes": "Loads local Sora 200/300/600 and JetBrains Mono 400/500 and holds the render until they are ready, so text is measured correctly." }
+  ]
+}

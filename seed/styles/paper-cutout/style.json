@@ -1,0 +1,79 @@
+{
+  "name": "Paper Cutout",
+  "summary": "Everything looks cut from coloured craft paper and layered: flat fills, slightly uneven scissor edges, a soft offset shadow under every piece and a stop-motion feel. Built for busy character comedy with fast cuts.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "Warm craft-paper puppets with soft shadows and stop-motion timing.",
+      "bestFor": ["character comedy", "animal and family stories", "what-if scenarios", "fun facts told through situations", "Egyptian Arabic narration"],
+      "avoidFor": ["technical diagrams", "data-heavy explainers", "serious news", "sleek technology topics"],
+      "keywords": ["paper", "cut-out", "collage", "stop-motion", "drop shadow", "torn paper", "warm", "cartoon"]
+    },
+    "palette": [
+      { "id": "cream", "role": "ground", "name": "Paper cream", "hex": "#F3E3C7", "usage": "Default frame background and wall colour; the base sheet everything else is laid on." },
+      { "id": "tan", "role": "surface", "name": "Tan", "hex": "#E9CFA3", "usage": "Second paper tone for walls, floors and large set shapes, with caramel #D9B47E as the darker step." },
+      { "id": "orange", "role": "support", "name": "Cat orange", "hex": "#E8873A", "usage": "The cat's body and head; stripes and far-side parts use #C9692A and the belly and muzzle use #F7D3A6." },
+      { "id": "red", "role": "accent", "name": "Poster red", "hex": "#D94F3D", "usage": "The accent word in each headline, wipes, crosses, alarm bursts and red props." },
+      { "id": "teal", "role": "accent2", "name": "Teal", "hex": "#2F7D7A", "usage": "Blankets, Mom's dress, fact-card backgrounds and wipe sheets; light step #5FA39C." },
+      { "id": "ink", "role": "ink", "name": "Brown ink", "hex": "#3A2A1E", "usage": "Headline text, pupils, whiskers, mouths and the thin drawn face lines. There is no pure black." },
+      { "id": "night", "role": "support", "name": "Night navy", "hex": "#1E2A44", "usage": "Multiplied over the whole scene for night; #2B3B5E is the lighter night paper and #F4F1D0 the moonlight." },
+      { "id": "paper", "role": "highlight", "name": "Paper white", "hex": "#FFF8EC", "usage": "Torn headline strips, pillows, whip-pan streaks, the poof flash and eye whites." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Lemonada", "weight": 700, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 600, "transform": "none" }
+      },
+      "arabic": {
+        "display": { "family": "Lemonada", "weight": 700, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 600, "transform": "none" }
+      },
+      "notes": "Built in Arabic only. Headlines: Lemonada 700 at 88 to 120 px (default 96), brown ink on a paper-white torn strip, one strip per line, right-aligned 120 px from the right edge, top about 294 px, line-height 1.5, one red accent word. Labels: IBM Plex Sans Arabic 600 at 46 px on the same strips. Western digits in LTR-isolated spans with tabular digits. Reveal per word, never per letter. Text is measured after fonts load and shrunk to the 840 px safe width. The Latin entries are the Latin subsets of the same two families, which the code loads for digits; a full Latin headline has not been tested."
+    },
+    "rendering": {
+      "technique": "paper-cutout",
+      "method": "Every shape is a flat-colour SVG path made by a scissor-cut generator that adds a small seeded jitter to its outline, so nothing is a perfect circle or rectangle. Each piece carries a soft offset drop shadow and pieces overlap like glued paper, with a faint multiply grain over the whole frame.",
+      "depth": "layered",
+      "fill": "flat",
+      "corners": "soft",
+      "outline": { "mode": "none", "width": 0, "color": "ink" },
+      "shadow": { "mode": "drop", "opacity": 0.22, "offset": 10 },
+      "texture": { "mode": "paper", "amount": 0.11 },
+      "glow": false
+    },
+    "captions": { "position": "upper", "case": "sentence", "reveal": "word", "highlight": "accent-word", "background": "torn-paper" },
+    "motion": {
+      "pace": "fast",
+      "camera": "cuts",
+      "easing": "squash-stretch",
+      "squashStretch": 0.3,
+      "shotLengthSec": 2,
+      "transitions": ["paper wipe", "whip-pan with streaks", "match cut", "hard cut", "black flash"]
+    },
+    "characters": {
+      "use": "central",
+      "build": "Rigs of separate paper parts that rotate on pivots: head, ears, eyelids, pupils, mouth shapes, torso, two-segment limbs and a five-segment tail. Each part is a cut shape with its own small shadow; faces are a few thin ink lines.",
+      "proportions": "Cat: big head (about 164 by 132 units) on a small body. Adults about 570 units tall with a 60-unit head radius (under 5 heads tall); the kid about 400 units with nearly the same head.",
+      "face": "Large round eyes with lids that blink per eye, cat pupils from round to slit, simple swappable mouths (8 for the cat, 9 for humans), brows for emotion."
+    },
+    "sound": {
+      "musicMood": "Playful, light and a little mischievous, low but present",
+      "instruments": ["oud", "pizzicato strings"],
+      "sfxKit": "projects/02-cat-egyptian/sfx/ (alarm, poof, meow, stomach growl, paws, womp whistle, power cut, bonk, chips bag, ear swivel, purr loop, paper swish, clock)",
+      "musicUnderVoiceDb": -21
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": [
+    { "kind": "character", "name": "Cat", "path": "remotion/src/catar/characters/Cat.tsx", "notes": "Orange tabby rig: ears rotate and swivel independently, per-eye blink, round-to-slit pupils with dilation, brows, 8 mouths, whiskers, four two-segment legs, five-segment tail; poses stand, walk, 4-pose run, jump, sit with paw swipe, curled sleep; squash and a glow-eyes layer for night." },
+    { "kind": "character", "name": "Family humans", "path": "remotion/src/catar/characters/Human.tsx", "notes": "Front-facing Mom, Dad, kid and sleeper: shoulder and elbow arms with hand slots for props and ARMS presets, shuffle walk, tiptoe, 9 mouths, brows, blink, look, shake, and handWorld() for placing lights above a night grade. No side-view walk yet." },
+    { "kind": "effect", "name": "Paper kit", "path": "remotion/src/catar/paper.tsx", "notes": "Scissor-cut shape generators (blob, poly, rect, rrect, torn strip), the Cut piece with three drop-shadow sizes, glow, soft and night-dim filters, and the full-frame grain." },
+    { "kind": "camera", "name": "Stage and camera", "path": "remotion/src/catar/stage.tsx", "notes": "Stage wrapper with camera keys (position, log-space zoom, roll), decaying shake, whip-pan streaks, the torn paper wipe, confetti burst and expanding sound rings." },
+    { "kind": "set", "name": "Paper rooms", "path": "remotion/src/catar/sets.tsx", "notes": "Bedroom, hallway, kitchen and living room built from cut shapes, with front pieces for layering characters behind furniture and the NightOver grade with an optional moonlight shaft." },
+    { "kind": "prop", "name": "Paper props", "path": "remotion/src/catar/props.tsx", "notes": "Alarm clock with face, kunafa tray, chip bag, phone with light beam, sugar cube, toy car, pigeon, laptop, basket, cushion, wall clock, moon, sun, birds, stars, Zzz, picture frames and a plant." },
+    { "kind": "type", "name": "Torn-paper Arabic headline", "path": "remotion/src/catar/Type.tsx", "notes": "RTL headline or label where each line is a torn strip that lands like placed paper and each word is revealed by a clip opening from its right edge; supports an accent word and LTR numbers." },
+    { "kind": "camera", "name": "Word-timed shot table", "path": "remotion/src/catar/base.ts", "notes": "Palette, easing, keyframe helper, the twos() and boil() stop-motion helpers, and the SH table that computes every shot boundary from word timings." },
+    { "kind": "audio", "name": "Cue-sheet sound layer", "path": "remotion/src/catar/Sound.tsx", "notes": "Plays voice, music with a word-timed duck envelope, looping beds and every cue in cues.json with a short tail fade." },
+    { "kind": "audio", "name": "Cue sheet", "path": "remotion/src/catar/cues.json", "notes": "20 cues plus a purr bed with start frames, gains and playback-rate variation; the template for a new cartoon in this style." }
+  ]
+}

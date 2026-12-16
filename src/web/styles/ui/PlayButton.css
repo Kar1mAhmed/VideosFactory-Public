@@ -1,0 +1,31 @@
+/* ui/PlayButton.tsx: the round play button of a sound, voiceover or voice sample in a row */
+.play-btn {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-control);
+  background: var(--surface-sheet);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+.play-btn:hover {
+  border-color: var(--border-ink);
+}
+.play-btn:active {
+  transform: scale(0.96);
+}
+.play-btn.on {
+  background: var(--surface-inverse);
+  border-color: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+.play-btn.on .spinner {
+  border-color: var(--text-on-inverse-muted);
+  border-top-color: var(--text-on-inverse);
+}

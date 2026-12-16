@@ -1,0 +1,59 @@
+/* ui/Toast.tsx: two live regions (status, alert) stacked at the bottom centre. */
+.toasts {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--float-bottom);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  pointer-events: none;
+}
+/* Not display: contents: some browsers drop the role of such an element. */
+.toast-region {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+}
+.toast {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+  padding: 11px 18px;
+  border-radius: var(--r-md);
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  box-shadow: var(--shadow-toast);
+  max-width: 90vw;
+}
+/* A failure can be pointed at (pauses its timer) and closed. */
+.toast.danger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-2);
+  background: var(--danger);
+  color: var(--text-on-danger);
+  pointer-events: auto;
+}
+.toast-close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.toast-close:hover {
+  background: var(--danger-hover);
+}
+.toast-close:focus-visible {
+  outline: 2px solid var(--text-on-danger);
+  outline-offset: 0;
+}

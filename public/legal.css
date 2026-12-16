@@ -1,0 +1,229 @@
+/* The legal pages (privacy.html, terms.html): the home page's look (src/web/features/auth, direction
+   A) as plain static pages, readable without the app's JavaScript. The values mirror
+   src/web/styles/tokens.css, light and dark. */
+:root {
+  color-scheme: light dark;
+  --sheet: #ffffff;
+  --sunken: #f4f3ef;
+  --ink: #111111;
+  --muted: #5c5a54;
+  --line: #dddbd3;
+  --lilac: #d8ccff;
+  --mint: #bdebd0;
+  --sun: #ffe07a;
+  --coral: #ffc9b8;
+  --display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sheet: #161615;
+    --sunken: #1f1e1c;
+    --ink: #f2efe8;
+    --muted: #b3afa6;
+    --line: #34322e;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 16.5px/1.65 var(--body);
+}
+a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+a:focus-visible {
+  outline: 3px solid #4b32c3;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 20px var(--display);
+  text-decoration: none;
+}
+.app-icon {
+  border-radius: 8px;
+}
+.signin {
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 7px 14px;
+}
+.hero {
+  border-top: 1px solid var(--line);
+  padding: 48px 0 32px;
+}
+h1 {
+  font: 800 clamp(36px, 5vw, 54px) / 1.05 var(--display);
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+}
+.meta {
+  color: var(--muted);
+  margin: 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 56px;
+  padding-bottom: 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 14.5px;
+}
+nav.toc p {
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+nav.toc ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+nav.toc li {
+  padding: 3px 0;
+}
+nav.toc a {
+  text-decoration: none;
+}
+nav.toc a:hover {
+  text-decoration: underline;
+}
+article {
+  max-width: 70ch;
+}
+.summary {
+  background: var(--sunken);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 16px;
+}
+.summary h2 {
+  margin-top: 0;
+}
+.summary ul {
+  margin-bottom: 0;
+}
+h2 {
+  font: 700 24px/1.2 var(--display);
+  letter-spacing: -0.015em;
+  margin: 44px 0 10px;
+  scroll-margin-top: 24px;
+}
+h3 {
+  font-size: 17px;
+  margin: 24px 0 6px;
+}
+ul {
+  padding-left: 22px;
+}
+li {
+  margin: 6px 0;
+}
+code {
+  font-size: 14px;
+  background: var(--sunken);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  margin: 12px 0;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-weight: 700;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+footer a {
+  text-decoration: none;
+  color: var(--muted);
+}
+footer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  nav.toc {
+    position: static;
+    background: var(--sunken);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+}
+@media (max-width: 560px) {
+  table,
+  thead,
+  tbody,
+  tr,
+  td,
+  th {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  td {
+    border: 0;
+    padding: 2px 0;
+  }
+  tr {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  td:first-child {
+    font-weight: 700;
+  }
+}

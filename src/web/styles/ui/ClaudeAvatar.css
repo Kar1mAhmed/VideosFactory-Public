@@ -1,0 +1,57 @@
+/* ui/ClaudeAvatar.tsx: the Claude mark on its own tile, the owner's photo as a corner badge. */
+.claude-avatar {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  vertical-align: middle;
+}
+.claude-avatar.sm {
+  width: 26px;
+  height: 26px;
+}
+.claude-avatar.xs {
+  width: 18px;
+  height: 18px;
+}
+.claude-avatar-tile {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  background: var(--claude-soft);
+  color: var(--claude);
+}
+.claude-avatar.sm .claude-avatar-tile,
+.claude-avatar.xs .claude-avatar-tile {
+  border-radius: var(--r-sm);
+}
+.claude-mark {
+  width: 62%;
+  height: 62%;
+  fill: currentColor;
+}
+/* The person the session works for: a small round badge on the bottom-right corner, ringed in the
+   page colour so it reads as laid on top. */
+.claude-avatar-owner {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: flex;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface-sheet);
+}
+.claude-avatar-owner .avatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 7px;
+}
+.claude-avatar.sm .claude-avatar-owner .avatar {
+  width: 14px;
+  height: 14px;
+  font-size: 6px;
+}

@@ -1,0 +1,18 @@
+/* ui/AppIcon: the product's own icon beside its name */
+.app-icon {
+  display: block;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+}
+.app-icon.sm {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+}
+.app-icon.lg {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-xl);
+}

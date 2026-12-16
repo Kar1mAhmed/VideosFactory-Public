@@ -1,0 +1,8 @@
+{
+  // UI tests (jsdom + Testing Library) and the web code they render.
+  "extends": "./tsconfig.web.json",
+  "compilerOptions": {
+    "types": ["@testing-library/jest-dom/vitest"]
+  },
+  "include": ["tests/setup/ui.ts", "tests/ui", "src/web", "shared"]
+}

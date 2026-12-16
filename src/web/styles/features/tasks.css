@@ -1,0 +1,286 @@
+/* Tasks (features/tasks): the quick-add box, sections (In progress, To do) of quiet rows (tick,
+   title and preview, status, priority, person, More menu), and the task sheet dialog. */
+
+/* ---- the page ---- */
+.task-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.task-filters .select {
+  width: auto;
+  min-width: 150px;
+}
+.task-quick {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--r-lg);
+  background: var(--surface-sheet);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+.task-quick:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+}
+.task-quick .input {
+  flex: 1;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.task-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.task-section-head {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding-inline-start: var(--space-1);
+}
+.task-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-lg);
+  background: var(--surface-sheet);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+
+/* ---- a row ---- */
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  transition: background var(--dur-fast) var(--ease);
+}
+.task-row:first-child {
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.task-row:last-child {
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+}
+.task-row:only-child {
+  border-radius: var(--r-lg);
+}
+.task-row:hover {
+  background: var(--surface-hover-soft);
+}
+.task-row + .task-row {
+  border-top: 1px solid var(--border-faint);
+}
+.task-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+.task-row-main:hover .task-row-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.task-row-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.task-row-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task-row.is-done .task-row-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.task-row-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+.task-row-priority {
+  min-width: 76px;
+}
+.task-row-person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 120px;
+}
+/* The More menu shows on hover, on focus and while open; always on touch screens. */
+.task-row-menu {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.task-row:hover .task-row-menu,
+.task-row:focus-within .task-row-menu,
+.task-row-menu:has([aria-expanded="true"]) {
+  opacity: 1;
+}
+@media (hover: none) {
+  .task-row-menu {
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) {
+  .task-filters {
+    width: 100%;
+  }
+  .task-filters > * {
+    flex: 1;
+  }
+  .task-row {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .task-row-meta {
+    width: 100%;
+    padding-inline-start: calc(var(--space-3) + 20px);
+    gap: var(--space-3);
+  }
+  .task-row-priority,
+  .task-row-person {
+    min-width: 0;
+  }
+  .task-row-menu {
+    margin-inline-start: auto;
+  }
+}
+
+/* ---- the task sheet (dialog) ---- */
+.task-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: var(--space-5);
+  align-items: start;
+}
+.task-sheet-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.input.task-title-input {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  margin-inline-start: calc(-1 * var(--space-3));
+  width: calc(100% + var(--space-3));
+  font-family: var(--display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.input.task-title-input:hover {
+  background: var(--surface-hover-soft);
+}
+.input.task-title-input:focus {
+  background: var(--surface-sheet);
+  border-color: var(--border-control);
+}
+.task-sheet-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+}
+.task-prop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.task-prop-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.task-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.task-choice-opt {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+.task-choice-opt:hover {
+  background: var(--surface-hover);
+}
+.task-choice-opt.checked {
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1.5px var(--border-ink);
+}
+.task-choice-opt:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.task-assignee {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.task-assignee .select {
+  flex: 1;
+  min-width: 0;
+}
+.task-assignee-empty {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--r-full);
+  border: 1.5px dashed var(--border-strong);
+}
+.task-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-faint);
+}
+.task-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.task-facts dt {
+  color: var(--text-muted);
+}
+.task-facts dd {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: end;
+}
+@media (max-width: 760px) {
+  .task-sheet {
+    grid-template-columns: 1fr;
+  }
+  .task-hint {
+    display: none;
+  }
+}

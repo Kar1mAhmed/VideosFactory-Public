@@ -1,0 +1,5 @@
+[
+  { "file": "01-wake-up.svg", "kind": "example", "caption": "Board sketch, not a finished render. Wake-up shot: a periwinkle cat made of gradient ellipses with a white belly, coral inner ears and a contact shadow, a mint clock, peach gradient background with the round floor and bokeh circles. Shows the top-left lighting gradient and the no-outline rule." },
+  { "file": "02-night-eyes.svg", "kind": "example", "caption": "Board sketch, not a finished render. Night shot: flat plum background, the cat tinted toward it, pale yellow glowing eyes with slit pupils, white text and a white rounded info box. Shows the night variant and the single allowed blur, on the eyes." },
+  { "file": "03-sleep.svg", "kind": "example", "caption": "Board sketch, not a finished render. Closing shot: the cat flattened into a wide ellipse on a mint cushion, eyes as plum arcs, coral Z letters, a 150 px headline with the number in coral. Shows the sleep pose, one mint prop per shot and the accent-word rule." }
+]

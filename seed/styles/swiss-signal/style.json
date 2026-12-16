@@ -1,0 +1,65 @@
+{
+  "name": "Swiss Signal",
+  "summary": "Editorial Swiss layout on off-white paper: very large tight type, one electric blue, a three-line grid and technical drawings that assemble part by part. No characters, no decoration.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "Huge tight type, one blue, a strict grid.",
+      "bestFor": ["numbers and statistics", "how a thing is built", "technology explainers", "product and report style stories", "comparisons and shares"],
+      "avoidFor": ["character comedy", "emotional personal stories", "children's topics", "busy scenes with many objects"],
+      "keywords": ["swiss", "editorial", "grid", "typography", "minimal", "technical drawing", "counter", "blue"]
+    },
+    "palette": [
+      { "id": "paper", "role": "ground", "name": "Paper", "hex": "#F1F0EA", "usage": "Full-frame background on every shot, and the knockout colour for gaps inside drawings." },
+      { "id": "ink", "role": "ink", "name": "Ink", "hex": "#0B0B0C", "usage": "Headlines, numbers, mono labels, 3 px rules and the solid parts of technical drawings." },
+      { "id": "signal", "role": "accent", "name": "Signal Blue", "hex": "#1F3BFF", "usage": "The single emphasis colour: one word or one number per shot, the progress line, the active part of a drawing." },
+      { "id": "steel", "role": "support", "name": "Steel Grey", "hex": "#B9B8B0", "usage": "Secondary material in drawings, such as a metal layer inside a cross-section. Never used for text." },
+      { "id": "hairline", "role": "surface", "name": "Hairline", "hex": "#D9D8D0", "usage": "The 2 px column lines of the grid and the empty or remaining cells of a chart." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Inter Tight", "weight": 800, "transform": "none" },
+        "body": { "family": "IBM Plex Mono", "weight": 500, "transform": "uppercase" }
+      },
+      "arabic": {
+        "display": { "family": "Readex Pro", "weight": 700, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 500, "transform": "none" }
+      },
+      "notes": "Latin pair is from the board: Inter Tight 800 for giant numbers and headlines (600 for the lead-in sentence), IBM Plex Mono 400/500 uppercase for labels, section numbers and units. The Arabic pair is my choice, not from the board: Readex Pro 700 for headlines and IBM Plex Sans Arabic 500 for labels. Hero numbers run 500 to 700 px tall with letter-spacing of about -0.05 em; headlines 104 px with -4 px tracking; lead-in lines 58 to 62 px. The board draws mono labels at 24 to 34 px; in a real video raise them to at least 40 px. Everything is left-aligned to the first grid line at x=120 (right-aligned to x=960 for Arabic). Never centre a headline, never use italics, never set text in grey."
+    },
+    "rendering": {
+      "technique": "editorial",
+      "method": "Flat geometric shapes built from circles, rectangles and straight rules on a paper ground, aligned to three vertical grid lines at x=120, 540 and 960. Drawings are diagrams, not illustrations: concentric rings, bars, cells and measured dimension lines.",
+      "depth": "flat",
+      "fill": "flat",
+      "corners": "sharp",
+      "outline": { "mode": "none", "width": 0, "color": "ink" },
+      "shadow": { "mode": "none", "opacity": 0, "offset": 0 },
+      "texture": { "mode": "grid", "amount": 0.15 },
+      "glow": false
+    },
+    "captions": { "position": "upper", "case": "sentence", "reveal": "line", "highlight": "accent-word", "background": "none" },
+    "motion": {
+      "pace": "steady",
+      "camera": "locked",
+      "easing": "ease-out-strong",
+      "squashStretch": 0,
+      "shotLengthSec": 4,
+      "transitions": ["shape morph", "mask reveal on the grid", "counter roll", "hard cut on section number"]
+    },
+    "characters": {
+      "use": "none",
+      "build": "No people or animals. The subject is shown as a diagram: a cross-section, a timeline, a grid of cells.",
+      "proportions": "Not applicable.",
+      "face": "None."
+    },
+    "sound": {
+      "musicMood": "Precise, minimal and confident; a quiet pulse that leaves room for the voice.",
+      "instruments": ["soft analog synth pulse", "muted kick", "rim click", "sub bass", "felt piano single notes"],
+      "sfxKit": "Dry, short interface sounds: ticks for counters, a soft click when a part locks in, a low thud for the hero number, a thin sweep for a morph.",
+      "musicUnderVoiceDb": -22
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": []
+}

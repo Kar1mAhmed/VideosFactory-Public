@@ -1,0 +1,24 @@
+/* features/team: the people who can sign in */
+.person-row-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.person-row-name .chip {
+  font-weight: 600;
+}
+.person-row-end {
+  gap: var(--space-2);
+}
+/* A deactivated account stays listed, quieter; its actions keep full contrast. */
+.person-row-inactive > .avatar,
+.person-row-inactive > .person-photo,
+.person-row-inactive > .grow {
+  opacity: 0.55;
+}
+/* The photo of someone you may change: click it to pick a new one. */
+.person-photo {
+  flex: none;
+  border-radius: var(--r-md);
+}

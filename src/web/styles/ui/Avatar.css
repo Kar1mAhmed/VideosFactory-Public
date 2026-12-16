@@ -1,0 +1,49 @@
+/* ui/Avatar.tsx */
+.avatar {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: var(--r-md);
+  background: var(--tile-lilac);
+  color: var(--tile-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+.avatar.sm {
+  width: 26px;
+  height: 26px;
+  font-size: var(--fs-2xs);
+  border-radius: var(--r-sm);
+}
+.avatar.lg {
+  width: 48px;
+  height: 48px;
+  font-size: var(--fs-lg);
+}
+.avatar.xs {
+  width: 20px;
+  height: 20px;
+  font-size: var(--fs-2xs);
+  border-radius: var(--r-sm);
+}
+.avatar.xl {
+  width: 72px;
+  height: 72px;
+  font-size: var(--fs-xl);
+  border-radius: var(--r-lg);
+}
+/* A photo fills the tile, cropped to a square. */
+.avatar.has-photo {
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

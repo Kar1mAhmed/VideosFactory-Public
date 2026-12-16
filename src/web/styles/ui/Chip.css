@@ -1,0 +1,87 @@
+/* ui/Chip.tsx, ui/StatusChip.tsx, counts. The id copy chip is in IdChip.css. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 3px var(--space-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-sheet);
+  color: var(--text);
+  white-space: nowrap;
+}
+.chip.ink {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+.chip.soft {
+  background: var(--surface-sunken);
+}
+.chip.line {
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+}
+.chip.ok {
+  background: var(--ok-soft);
+  color: var(--ok-text);
+}
+.chip.warn {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+.chip.danger {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+.chip.info {
+  background: var(--info-soft);
+  color: var(--info-text);
+}
+.chip.sun {
+  background: var(--highlight);
+  color: var(--text-on-highlight);
+}
+/* Compact, laid over a thumbnail. */
+.chip.xs {
+  padding: 1px 5px;
+}
+.count {
+  margin-left: 6px;
+  font-weight: 500;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A status as a coloured dot and a word. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex: none;
+}
+.status.active::before,
+.status.tone-ok::before {
+  background: var(--ok);
+}
+.status.paused::before,
+.status.tone-warn::before {
+  background: var(--warn);
+}
+.status.tone-danger::before {
+  background: var(--danger-dot);
+}
+.status.tone-info::before {
+  background: var(--info);
+}
+.status.tone-ink::before {
+  background: var(--text);
+}

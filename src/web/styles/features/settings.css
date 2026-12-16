@@ -1,0 +1,69 @@
+/* features/settings: Configuration (API keys) and Claude (connection, tokens, instructions) */
+.settings-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.settings-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.settings-section-head .small {
+  margin-top: 2px;
+}
+.key-row-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.key-row-title .chip {
+  font-weight: 600;
+}
+.key-row-actions {
+  gap: 6px;
+}
+.settings-token-form {
+  align-items: flex-end;
+  max-width: 620px;
+}
+.settings-token-form .field {
+  flex: 1 1 260px;
+}
+@container (max-width: 640px) {
+  .key-row-actions {
+    flex-wrap: wrap;
+  }
+}
+/* KeyCredit: an ElevenLabs key's credit under its row */
+.key-credit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--space-2);
+  max-width: 520px;
+}
+.key-credit-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--text);
+}
+.key-credit-line {
+  display: block;
+}
+.key-credit-warn {
+  color: var(--warn-text);
+}
+.settings-section-head .row {
+  gap: 6px;
+}

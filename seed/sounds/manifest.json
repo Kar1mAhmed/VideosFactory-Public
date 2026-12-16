@@ -1,0 +1,591 @@
+[
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/abyss-ambience-bed.mp3",
+    "name": "Deep sea ambience bed",
+    "category": "Ambience",
+    "description": "Low underwater room tone with a slow pressure rumble. Runs under a whole deep-ocean or dark, quiet scene.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "loop": true,
+    "tags": [
+      "underwater",
+      "drone",
+      "bed",
+      "dark"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/abyss-dive-whoosh.mp3",
+    "name": "Underwater dive whoosh",
+    "category": "Whoosh",
+    "description": "Muffled, watery whoosh. For a camera plunge or a transition that moves down or into the dark.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "underwater",
+      "transition",
+      "camera"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/abyss-low-boom.mp3",
+    "name": "Low sub boom",
+    "category": "Impact",
+    "description": "Deep, soft boom. For the reveal of something huge or a big number landing.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "reveal",
+      "bass",
+      "hit"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/abyss-sonar-ping.mp3",
+    "name": "Sonar ping",
+    "category": "Interface",
+    "description": "A single sonar ping with a long tail. For locating or pointing at something on a map or in the dark.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "ping",
+      "locate",
+      "underwater"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/counter-ticks.mp3",
+    "name": "Counter ticks",
+    "category": "Interface",
+    "description": "Fast, light ticks. Runs while a number counts up on screen.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "counter",
+      "numbers",
+      "tick"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/iso-airy-whoosh.mp3",
+    "name": "Airy whoosh",
+    "category": "Whoosh",
+    "description": "Light, clean whoosh. For camera moves and scene changes in bright, tidy scenes.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "transition",
+      "camera",
+      "light"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/iso-block-pop.mp3",
+    "name": "Block pop",
+    "category": "Pop",
+    "description": "Soft pop. For an object appearing or snapping into place.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "appear",
+      "pop",
+      "build"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/iso-marimba-chime.mp3",
+    "name": "Marimba chime",
+    "category": "Accent",
+    "description": "Short, bright marimba chime. For a positive reveal, an answer or a point made.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "chime",
+      "positive",
+      "reveal"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/iso-sea-ambience-bed.mp3",
+    "name": "Calm sea ambience bed",
+    "category": "Ambience",
+    "description": "Gentle surface water and air. Runs under a bright outdoor or sea-level scene.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "loop": true,
+    "tags": [
+      "sea",
+      "waves",
+      "bed",
+      "bright"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/light-shimmer.mp3",
+    "name": "Light shimmer",
+    "category": "Accent",
+    "description": "Soft sparkle. For a glow, a highlight, or light travelling along a line.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "sparkle",
+      "glow",
+      "highlight"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/01-undersea-cable/sfx/message-send-swoosh.mp3",
+    "name": "Message send swoosh",
+    "category": "Interface",
+    "description": "The swoosh of a phone message being sent. For chat bubbles and anything being sent away.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "phone",
+      "chat",
+      "send"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/alarm-clock.mp3",
+    "name": "Alarm clock ring",
+    "category": "Object",
+    "description": "A mechanical alarm clock ringing without a break. For a wake-up or a deadline.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "alarm",
+      "morning",
+      "ring"
+    ],
+    "notes": "Rings from about 0.13 s to the end."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/bonk.mp3",
+    "name": "Cartoon bonk",
+    "category": "Comedy",
+    "description": "Hollow cartoon bonk. For a head bump or a silly hit.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "hit",
+      "cartoon",
+      "funny"
+    ],
+    "notes": "Peak lands about 0.33 s after the start."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/chips-bag.mp3",
+    "name": "Chips bag crinkle",
+    "category": "Object",
+    "description": "A crisp packet being crinkled and opened. Continuous from the first frame.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "food",
+      "crinkle",
+      "snack"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/clock-time-passing.mp3",
+    "name": "Clock, time passing",
+    "category": "Object",
+    "description": "Clock ticking that speeds along. For a time skip or waiting.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "clock",
+      "time",
+      "tick"
+    ],
+    "notes": "Starts at about 0.23 s. Peak lands about 1.03 s after the start."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/ear-swivel.mp3",
+    "name": "Ear swivel",
+    "category": "Character",
+    "description": "Tiny quick swish. For a cat's ear turning, or any small fast movement.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "cat",
+      "small",
+      "swish"
+    ],
+    "notes": "Peak lands about 0.20 s after the start."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/meow.mp3",
+    "name": "Cat meow",
+    "category": "Character",
+    "description": "One clear cat meow.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "cat",
+      "animal",
+      "voice"
+    ],
+    "notes": "Peak lands about 0.57 s after the start."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/paper-swish.mp3",
+    "name": "Paper swish",
+    "category": "Whoosh",
+    "description": "Soft sheet of paper sliding. For scene changes in paper and cut-out styles.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "paper",
+      "transition",
+      "soft"
+    ],
+    "notes": "Very quiet as recorded: raise it. Builds from about 0.4 s. Peak lands about 1.40 s after the start."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/paws-scamper.mp3",
+    "name": "Paws scamper",
+    "category": "Character",
+    "description": "Small paws running quickly across a floor. Continuous.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "cat",
+      "run",
+      "footsteps"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/poof-transform.mp3",
+    "name": "Magic poof",
+    "category": "Comedy",
+    "description": "Short puff of smoke. For something appearing, vanishing or changing into something else.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "magic",
+      "appear",
+      "transform"
+    ],
+    "notes": "Loud as recorded: lower it. Peak lands about 0.13 s after the start."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/power-cut.mp3",
+    "name": "Power cut",
+    "category": "Object",
+    "description": "Electric hum that ends in a click as the power goes off.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "electric",
+      "lights",
+      "off"
+    ],
+    "notes": "The click is at about 2.73 s; the hum comes before it."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/purr-loop.mp3",
+    "name": "Cat purr",
+    "category": "Character",
+    "description": "Steady cat purr. A bed under a calm, contented moment.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "loop": true,
+    "tags": [
+      "cat",
+      "calm",
+      "bed"
+    ],
+    "notes": "Very quiet as recorded: raise it."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/stomach-growl.mp3",
+    "name": "Stomach growl",
+    "category": "Character",
+    "description": "A hungry stomach rumbling.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "hungry",
+      "body",
+      "funny"
+    ],
+    "notes": "Peak lands about 0.10 s after the start."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/02-cat-egyptian/sfx/womp-slide-whistle.mp3",
+    "name": "Womp slide whistle",
+    "category": "Comedy",
+    "description": "Falling slide whistle. For a fail, a let-down or a plan that did not work.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "fail",
+      "cartoon",
+      "funny"
+    ],
+    "notes": "Peak lands about 0.43 s after the start."
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/apple-bite-gurgle.mp3",
+    "name": "Apple bite and gurgle",
+    "category": "Character",
+    "description": "A crunchy bite of an apple followed by an uneasy stomach gurgle.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "food",
+      "eat",
+      "stomach"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/camera-flash.mp3",
+    "name": "Old camera flash",
+    "category": "Object",
+    "description": "The pop of an old flash-powder camera. For a photo moment or a freeze frame.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "photo",
+      "vintage",
+      "flash"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/crowd-cheer-to-boo.mp3",
+    "name": "Crowd cheer turning to boo",
+    "category": "Crowd",
+    "description": "A crowd cheering, then turning to booing. For a celebration that goes wrong.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "crowd",
+      "stadium",
+      "reaction"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/dog-chase.mp3",
+    "name": "Dog chase",
+    "category": "Character",
+    "description": "Dogs barking and running after someone.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "dog",
+      "animal",
+      "run"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/fanfare-ding.mp3",
+    "name": "Fanfare and ding",
+    "category": "Accent",
+    "description": "Short brass fanfare that ends on a bell. For a winner, a result or a title.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "win",
+      "result",
+      "brass"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/heat-wind-cicadas.mp3",
+    "name": "Hot wind and cicadas",
+    "category": "Ambience",
+    "description": "Dry wind and cicadas. Runs under a hot, dusty outdoor scene.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "loop": true,
+    "tags": [
+      "heat",
+      "summer",
+      "outdoor",
+      "bed"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/old-car-breakdown.mp3",
+    "name": "Old car breaking down",
+    "category": "Object",
+    "description": "An early motor car sputtering and stalling.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "car",
+      "vintage",
+      "engine",
+      "fail"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/paper-swish.mp3",
+    "name": "Paper swish, second take",
+    "category": "Whoosh",
+    "description": "Soft sheet of paper sliding. A second take of the paper scene-change sound.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "paper",
+      "transition",
+      "soft"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/rubber-stamp.mp3",
+    "name": "Rubber stamp",
+    "category": "Object",
+    "description": "A rubber stamp thumped onto paper. For a verdict, an approval or a rejection.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "stamp",
+      "paper",
+      "verdict"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/snore.mp3",
+    "name": "Snore",
+    "category": "Character",
+    "description": "One long cartoon snore.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "sleep",
+      "funny",
+      "body"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/starting-pistol.mp3",
+    "name": "Starting pistol",
+    "category": "Impact",
+    "description": "A single starting pistol shot. For the start of a race or a sudden beginning.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "race",
+      "shot",
+      "start"
+    ]
+  },
+  {
+    "kind": "sfx",
+    "file": "projects/03-1904-marathon/sfx/woozy-wobble.mp3",
+    "name": "Woozy wobble",
+    "category": "Comedy",
+    "description": "Wobbling, dizzy tone. For someone light-headed or about to fall over.",
+    "source": "ElevenLabs sound effects",
+    "license": "Generated with ElevenLabs",
+    "tags": [
+      "dizzy",
+      "cartoon",
+      "funny"
+    ]
+  },
+  {
+    "kind": "music",
+    "file": "projects/01-undersea-cable/music/deep-sea-exploration-blendertimer.mp3",
+    "name": "Deep Sea Exploration",
+    "category": "Mysterious",
+    "description": "Orchestral mystery and suspense. For dark, slow explainers about the deep sea, space or anything unknown.",
+    "tags": [
+      "orchestral",
+      "suspense",
+      "dark"
+    ],
+    "source": "Pixabay Music",
+    "sourceUrl": "https://pixabay.com/music/mystery-deep-sea-exploration-7399/",
+    "license": "Pixabay Content License",
+    "credit": "BlenderTimer",
+    "notes": "No Content ID label on its page when downloaded on 9 Dec 2026. Used at about -35 dB under the voice."
+  },
+  {
+    "kind": "music",
+    "file": "projects/01-undersea-cable/music/corporate-marimba-explainer-alex-morgan.mp3",
+    "name": "Corporate Marimba Explainer",
+    "category": "Upbeat",
+    "description": "Light marimba and plucks at a steady pace. For bright, friendly explainers.",
+    "tags": [
+      "marimba",
+      "light",
+      "explainer"
+    ],
+    "source": "Pixabay Music",
+    "sourceUrl": "https://pixabay.com/music/corporate-corporate-marimba-explainer-video-563574/",
+    "license": "Pixabay Content License",
+    "credit": "alex-morgan",
+    "notes": "Pixabay marks this track as AI-generated. No Content ID label on its page when downloaded on 9 Dec 2026."
+  },
+  {
+    "kind": "music",
+    "file": "projects/02-cat-egyptian/music/music-cat-oud.mp3",
+    "name": "Playful oud and pizzicato",
+    "category": "Playful",
+    "description": "Playful oud with pizzicato strings, made to run 50 seconds. For light, funny Egyptian Arabic videos.",
+    "tags": [
+      "oud",
+      "arabic",
+      "funny",
+      "pizzicato"
+    ],
+    "source": "ElevenLabs Music",
+    "license": "Generated with ElevenLabs",
+    "notes": "Used at about -25 dB under the voice."
+  },
+  {
+    "kind": "music",
+    "file": "projects/03-1904-marathon/music/music-ragtime.mp3",
+    "name": "Ragtime piano",
+    "category": "Vintage",
+    "description": "Bouncy ragtime piano, made to run 52 seconds. For funny stories set in the early 1900s.",
+    "tags": [
+      "piano",
+      "ragtime",
+      "history",
+      "funny"
+    ],
+    "source": "ElevenLabs Music",
+    "license": "Generated with ElevenLabs",
+    "notes": "Used at about -27 dB under the voice."
+  }
+]

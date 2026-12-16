@@ -1,0 +1,82 @@
+{
+  "name": "Dark Dream",
+  "summary": "Silent 15 to 20 second dream clips: dark fantasy horror scenes made with open AI models, a blacklight palette of ultramarine, violet, magenta and toxic green, slow connected camera moves and nostalgic, slightly eerie music. No speech, no text.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "A slow, silent dark dream: a cursed place glowing in blacklight colours, with nostalgic eerie music.",
+      "bestFor": ["silent mood reels with music only", "dark fantasy and horror atmosphere", "loopable scroll-stoppers", "nostalgic dark game aesthetics"],
+      "avoidFor": ["anything with a voiceover or a script", "facts and explainers", "comedy", "real people, brands or places", "children's content"],
+      "keywords": ["dark fantasy", "horror", "blacklight", "dreamcore", "nostalgic", "fog", "moon", "ruins", "AI footage", "no speech"]
+    },
+    "palette": [
+      { "id": "void", "role": "ground", "name": "Night void", "hex": "#020210", "usage": "Composition background, the black under every shot, and the colour of the vignette edges." },
+      { "id": "ultramarine", "role": "surface", "name": "Deep ultramarine", "hex": "#1B1F6B", "usage": "The main body of every scene: shadows, water, fog in shade, the night sky." },
+      { "id": "violet", "role": "support", "name": "Fog violet", "hex": "#5A2FA8", "usage": "Lit fog, moonlit stone and the soft-light tint at the top of the frame." },
+      { "id": "magenta", "role": "accent", "name": "Neon magenta", "hex": "#FF4FD8", "usage": "One glowing focal light per shot: a window, a door, a rune, a few motes. Never a whole area." },
+      { "id": "toxic", "role": "accent2", "name": "Toxic green", "hex": "#6DFF9E", "usage": "Rare second glow: eye sockets, will-o'-the-wisps, glowing worms. Fewer and smaller than the magenta." },
+      { "id": "moon", "role": "highlight", "name": "Pale moon", "hex": "#DCE4FF", "usage": "The moon, moonbeams and the hottest point of the bloom; the brightest thing in the frame." },
+      { "id": "ice", "role": "highlight", "name": "Cold blue glow", "hex": "#7FD8FF", "usage": "Glowing cave dots and part of the drifting motes." },
+      { "id": "mist", "role": "ink", "name": "Mist white", "hex": "#C9C3E8", "usage": "Not used for text (this style has none); the colour of thin mist over water and ground." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Cinzel", "weight": 400, "transform": "uppercase" },
+        "body": { "family": "Cormorant Garamond", "weight": 500, "transform": "none" }
+      },
+      "arabic": {
+        "display": { "family": "Aref Ruqaa", "weight": 400, "transform": "none" },
+        "body": { "family": "Amiri", "weight": 400, "transform": "none" }
+      },
+      "notes": "This style has no text on screen: no captions, no titles, no watermark. The fonts are listed only because every style must name some; use them only if a person explicitly asks for a title card."
+    },
+    "rendering": {
+      "technique": "cinematic",
+      "method": "Every shot is generated footage: a still from Z-Image Turbo (always generate_stills with model zimage, the look the owner approved) animated by Wan 2.2 TI2V-5B calm takes on Modal (the Generated footage skill), then finished in Remotion with saturation 1.38, a screened bloom copy, glowing motes, grain, a violet soft-light tint, a vignette and a slight flicker.",
+      "depth": "layered",
+      "fill": "textured",
+      "corners": "soft",
+      "outline": { "mode": "none", "width": 0, "color": "ink" },
+      "shadow": { "mode": "none", "opacity": 0, "offset": 0 },
+      "texture": { "mode": "grain", "amount": 0.11 },
+      "glow": true
+    },
+    "captions": { "position": "center", "case": "sentence", "reveal": "line", "highlight": "none", "background": "none" },
+    "motion": {
+      "pace": "calm",
+      "camera": "steady slider: very slight, slow drift; subject nearly still, only ambient motion",
+      "easing": "ease-out-strong",
+      "squashStretch": 0,
+      "shotLengthSec": 3.5,
+      "transitions": ["continuous take (no cut)", "0.25 s dissolve"]
+    },
+    "characters": {
+      "use": "occasional",
+      "build": "Generated figures only: hooded silhouettes, a dead knight, a robed watcher. Seen from behind, in silhouette, or with the face hidden or a skull.",
+      "proportions": "Realistic, tall and gaunt. Never cute, chibi or toy-like.",
+      "face": "Never a human face toward the camera. Glowing eye sockets or a hidden face only."
+    },
+    "sound": {
+      "musicMood": "Nostalgic, melancholic and slightly eerie; music only, no voice",
+      "instruments": ["sad cinematic strings and pads", "organ and retro synth", "slow melancholic piano", "soft dark ambient"],
+      "sfxKit": "none: music only",
+      "musicUnderVoiceDb": null
+    },
+    "photo": {
+      "use": "never",
+      "treatment": "Not used: every frame is generated, and real photographs do not belong in a dream.",
+      "light": "Not used.",
+      "frame": "Not used.",
+      "logos": "Never.",
+      "textures": [],
+      "credit": "No credits on screen. Music is from the Pixabay library tracks, which need no credit."
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": [
+    { "kind": "set", "name": "Footage service (team Modal pool)", "path": "services/footage/app.py", "notes": "Z-Image Turbo stills and Wan 2.2 TI2V-5B connected takes, run by the dashboard on the team's Modal accounts. Use it through the MCP tools generate_stills, generate_takes and get_footage, never directly." },
+    { "kind": "effect", "name": "Dark Dream finish", "path": "remotion/src/darkdream/DarkDream.tsx", "notes": "Places the clips (continuous takes and dissolves), zoom that follows the clip's own time, bloom, motes, grain, tint, vignette, flicker. Own entry: src/darkdream/index.tsx, composition DARKDREAM, shot list from --props edit.json." },
+    { "kind": "audio", "name": "Music hit finder and mixer", "path": "tools/darkdream/music.py", "notes": "pick: finds where each track hits and starts 1 s before it; mux: one video per track at -14 LUFS with fades." },
+    { "kind": "camera", "name": "Example plan and edit", "path": "projects/09-dark-dream/plan.json", "notes": "The approved first video: prompts, seeds, picks; edit.json beside it is the shot list for Remotion." }
+  ]
+}

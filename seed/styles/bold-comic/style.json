@@ -1,0 +1,65 @@
+{
+  "name": "Bold Comic",
+  "summary": "Egyptian comic-magazine look: heavy black outlines, halftone dots on bright yellow, speech bubbles, starbursts and words that explode on screen. Loud and funny.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "Thick ink, halftone dots, speech bubbles and fast panel cuts.",
+      "bestFor": ["comedy and what-if stories", "Egyptian Arabic shorts with everyday local details", "surprising facts with a punchline", "character-led stories", "lists with fast beats"],
+      "avoidFor": ["calm or sad stories", "precise data charts", "premium product explainers", "long quiet narration"],
+      "keywords": ["comic", "halftone", "speech bubble", "outline", "panel", "pop art", "Egyptian", "onomatopoeia"]
+    },
+    "palette": [
+      { "id": "yellow", "role": "ground", "name": "Comic Yellow", "hex": "#FFD23F", "usage": "Day background under a halftone dot pattern in a deeper yellow-orange. Also the highlight word on dark panels and glowing eyes." },
+      { "id": "red", "role": "accent", "name": "Punch Red", "hex": "#E63946", "usage": "The one emphasis word or number in a bubble, noses, inner ears, impact words." },
+      { "id": "navy", "role": "support", "name": "Panel Navy", "hex": "#1D3557", "usage": "Night panel background and solid props such as clocks and cushions." },
+      { "id": "white", "role": "surface", "name": "Paper White", "hex": "#FFFFFF", "usage": "Speech bubbles, caption boxes, starbursts and the default character fill." },
+      { "id": "black", "role": "ink", "name": "Ink Black", "hex": "#111111", "usage": "All outlines, the panel border and text inside bubbles." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Bangers", "weight": 400, "transform": "uppercase" },
+        "body": { "family": "Comic Neue", "weight": 700, "transform": "none" }
+      },
+      "arabic": {
+        "display": { "family": "Lalezar", "weight": 400, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 600, "transform": "none" }
+      },
+      "notes": "Arabic pair is from the board: Lalezar (single weight, 400) for bubble text, headlines and impact words, IBM Plex Sans Arabic 600 for small caption-box lines. The Latin pair is my choice, not from the board: Bangers for the same poster-comic weight, Comic Neue 700 for small lines. Bubble text 92 to 104 px, hero stat 150 px, second lines 64 to 72 px, small lines at least 46 px in a video. Text inside a bubble or box is black with one red word. Text placed directly on a navy panel is white with one yellow word. Impact words may be rotated up to 12 degrees and get an 8 px black outline; ordinary text is never outlined or rotated."
+    },
+    "rendering": {
+      "technique": "comic",
+      "method": "Flat fills with a uniform 10 px black outline on every shape, round line joins, on a ground covered with a halftone dot pattern. Each shot sits inside a 16 px black panel border.",
+      "depth": "flat",
+      "fill": "flat",
+      "corners": "sharp",
+      "outline": { "mode": "uniform", "width": 10, "color": "ink" },
+      "shadow": { "mode": "none", "opacity": 0, "offset": 0 },
+      "texture": { "mode": "halftone", "amount": 0.55 },
+      "glow": false
+    },
+    "captions": { "position": "upper", "case": "sentence", "reveal": "pop", "highlight": "accent-word", "background": "box" },
+    "motion": {
+      "pace": "fast",
+      "camera": "cuts",
+      "easing": "squash-stretch",
+      "squashStretch": 0.3,
+      "shotLengthSec": 2,
+      "transitions": ["panel cut", "panel slide", "impact word burst", "starburst wipe", "smash zoom"]
+    },
+    "characters": {
+      "use": "central",
+      "build": "Flat white (or one flat colour) ellipses and triangles, each with a 10 px black outline and round joins, stacked so outlines overlap. Tails and limbs are a thick black stroke with a narrower coloured stroke on top.",
+      "proportions": "Two heads tall when sitting, big head, short limbs; head 430 px wide on a 1080 px frame.",
+      "face": "White eyes with an 8 px outline, black pupil with a white highlight dot, red triangle nose, black mouth, thin black whiskers."
+    },
+    "sound": {
+      "musicMood": "Cheeky, upbeat Egyptian street energy with comic timing.",
+      "instruments": ["tabla and riq", "accordion", "brass stabs", "electric bass", "hand claps", "mizmar accents"],
+      "sfxKit": "Classic comic hits: pops, punches, boings, whip cracks, record scratches, crowd gasps, plus everyday Egyptian sounds such as a crisp bag or a street horn.",
+      "musicUnderVoiceDb": -20
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": []
+}

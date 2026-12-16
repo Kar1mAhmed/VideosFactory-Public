@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" role="img" aria-label="Blueprint line art, camera at the bottom of the descent: the cable drops past depth ticks to the sea floor and turns right, yellow signal dashes run along it, two outline fish and a ridge fill the frame"><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1E4A78" stroke-width="1"/></pattern></defs><rect width="540" height="960" fill="#12355B"/><rect width="540" height="960" fill="url(#grid)"/>
+<g fill="none" stroke="#EAF2F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 718H14L40 684l18 14 24-34 34 54H540"/>
+<path d="M150 718l-12 14M200 718l-12 14M250 718l-12 14M300 718l-12 14M350 718l-12 14M400 718l-12 14M450 718l-12 14M500 718l-12 14"/>
+<path d="M226 176h32M226 443h32M226 710h32"/>
+<path d="M380 300q26-22 52 0q-26 22-52 0zM432 300l18-14v28z"/><circle cx="394" cy="297" r="2"/>
+<path d="M150 380q-22-18-44 0q22 18 44 0zM106 380l-16-12v24z"/><circle cx="138" cy="378" r="2"/>
+</g>
+<path d="M270 0V710H540" fill="none" stroke="#EAF2F8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M270 470V710H540" fill="none" stroke="#FFD166" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 30"/>
+<text x="218" y="183" text-anchor="end" font-family="'Space Mono', monospace" font-size="20" fill="#EAF2F8">-1,000 M</text><text x="218" y="450" text-anchor="end" font-family="'Space Mono', monospace" font-size="20" fill="#EAF2F8">-2,000 M</text><text x="218" y="700" text-anchor="end" font-family="'Space Mono', monospace" font-size="20" fill="#EAF2F8">-3,000 M</text>
+<rect x="90" y="516" width="360" height="110" fill="#12355B"/><text x="270" y="560" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="42" letter-spacing="1" text-anchor="middle" fill="#EAF2F8" stroke="#12355B" stroke-width="10" stroke-linejoin="round" paint-order="stroke">DIVES TO THE</text><text x="270" y="608" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="42" letter-spacing="1" text-anchor="middle" fill="#EAF2F8" stroke="#12355B" stroke-width="10" stroke-linejoin="round" paint-order="stroke">OCEAN FLOOR,</text>
+</svg>

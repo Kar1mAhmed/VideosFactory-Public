@@ -1,0 +1,100 @@
+/* ui/Modal.tsx */
+.modal-back {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: var(--z-modal);
+}
+.modal {
+  width: min(540px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--surface-raised);
+  color: var(--text);
+  border-radius: var(--r-xl);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow-modal);
+}
+.modal.sm {
+  width: min(420px, 100%);
+}
+.modal.lg {
+  width: min(820px, 100%);
+}
+.modal.xl {
+  width: min(1080px, 100%);
+}
+.modal:focus {
+  outline: none;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* A progress line or a destructive button in the footer sits at the start, the other buttons at the end. */
+.modal-foot-start {
+  margin-right: auto;
+}
+/* While a dialog is open the page behind keeps still (Modal.tsx sets the class; base.css keeps the
+   scrollbar gutter, so nothing shifts). */
+html.modal-open {
+  overflow: hidden;
+}
+
+/* placement="sheet" (the phone menu): on a phone it rises from the bottom edge, full width, with
+   rounded top corners and room for the home indicator. On a wide screen it is a normal dialog. */
+@media (max-width: 860px) {
+  .sheet-back {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal.sheet {
+    width: 100%;
+    max-height: calc(100dvh - 48px);
+    border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+    padding: var(--space-2) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+    gap: var(--space-4);
+    overscroll-behavior: contain;
+    animation: sheet-in var(--dur-slow) var(--ease);
+  }
+  .modal.sheet::before {
+    content: "";
+    align-self: center;
+    flex: none;
+    width: 36px;
+    height: 4px;
+    margin-bottom: var(--space-1);
+    border-radius: var(--r-2xs);
+    background: var(--border-strong);
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal.sheet {
+    animation: none;
+  }
+}

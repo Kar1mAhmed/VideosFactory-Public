@@ -1,0 +1,65 @@
+/* The dashboard's styles, in cascade order: tokens, base, the ui/ kit, the shell, then features.
+   Design rules: docs/DESIGN.md. */
+@import "./tokens.css";
+@import "./base.css";
+
+@import "./ui/Avatar.css";
+@import "./ui/Button.css";
+@import "./ui/Card.css";
+@import "./ui/AppIcon.css";
+@import "./ui/ClaudeAvatar.css";
+@import "./ui/Checkbox.css";
+@import "./ui/ColorInput.css";
+@import "./ui/Disclosure.css";
+@import "./ui/Chip.css";
+@import "./ui/EmptyState.css";
+@import "./ui/Field.css";
+@import "./ui/FormError.css";
+@import "./ui/IdChip.css";
+@import "./ui/List.css";
+@import "./ui/Markdown.css";
+@import "./ui/Menu.css";
+@import "./ui/Meter.css";
+@import "./ui/Modal.css";
+@import "./ui/PromptBox.css";
+@import "./ui/PageHead.css";
+@import "./ui/PlatformLogo.css";
+@import "./ui/PlayButton.css";
+@import "./ui/RadioGroup.css";
+@import "./ui/ScrollText.css";
+@import "./ui/SearchInput.css";
+@import "./ui/ShowMore.css";
+@import "./ui/Skeleton.css";
+@import "./ui/Spinner.css";
+@import "./ui/Switch.css";
+@import "./ui/Table.css";
+@import "./ui/Tabs.css";
+@import "./ui/TagsInput.css";
+@import "./ui/TextButton.css";
+@import "./ui/Thumb.css";
+@import "./ui/Toast.css";
+@import "./ui/Toolbar.css";
+
+@import "./app.css";
+
+@import "./features/account.css";
+@import "./features/analytics.css";
+@import "./features/auth.css";
+@import "./features/community.css";
+@import "./features/components.css";
+@import "./features/channel-accounts.css";
+@import "./features/expenses.css";
+@import "./features/guide.css";
+@import "./features/tasks.css";
+@import "./features/ideas.css";
+@import "./features/media.css";
+@import "./features/projects.css";
+@import "./features/publishing.css";
+@import "./features/scripts.css";
+@import "./features/settings.css";
+@import "./features/skills.css";
+@import "./features/sounds.css";
+@import "./features/sources.css";
+@import "./features/styles.css";
+@import "./features/team.css";
+@import "./features/voice.css";

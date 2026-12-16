@@ -1,0 +1,17 @@
+/* ui/PlatformLogo: a platform's own logo, filled with its brand colour token. */
+.platform-logo {
+  flex: none;
+  fill: currentColor;
+}
+.platform-logo.brand-tiktok {
+  color: var(--brand-tiktok);
+}
+.platform-logo.brand-youtube {
+  color: var(--brand-youtube);
+}
+.platform-logo.brand-instagram {
+  color: var(--brand-instagram);
+}
+.platform-logo.brand-facebook {
+  color: var(--brand-facebook);
+}

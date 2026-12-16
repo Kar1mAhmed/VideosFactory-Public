@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "videos-factory",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // To deploy your own copy: `npx wrangler login`, create the D1 database and the R2 bucket
+  // (README, "Deploy your own"), then put your database id and account id below.
+  "observability": { "enabled": true },
+  // Crons (src/worker/index.ts): every 5 minutes post due publications; every 6 hours
+  // (at :30) read view/like/watch-time stats of posted videos; daily at 04:15 UTC the storage
+  // cleanup (deletes the R2 file of videos posted on every platform; a dry run unless an admin
+  // switched it to delete in Settings, Configuration).
+  "triggers": { "crons": ["*/5 * * * *", "30 */6 * * *", "15 4 * * *"] },
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/mcp", "/connect/*", "/assets/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "videos-factory-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "ASSETS_BUCKET", "bucket_name": "videos-factory-assets" }
+  ],
+  // Direct uploads of large videos to R2 (src/worker/platform/storage.ts). Plus two secrets from an
+  // R2 API token scoped to this bucket (Object Read & Write), set with `wrangler secret put`:
+  // R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY. Without them uploads go through the Worker (95 MB cap).
+  "vars": {
+    "R2_ACCOUNT_ID": "<your-cloudflare-account-id>",
+    "R2_BUCKET_NAME": "videos-factory-assets",
+    "PUBLIC_ORIGIN": "https://<your-dashboard-host>"
+  }
+  // Secret (set with `wrangler secret put SETUP_CODE`): the one-time code that
+  // lets the first visitor create the admin account.
+  // Secrets GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET: the Google OAuth client used to
+  // connect YouTube accounts with a refresh token (src/worker/integrations/google.ts).
+  // Optional secrets for "Connect with Facebook / Instagram / TikTok" (docs/connect-platforms.md):
+  // META_APP_ID, META_APP_SECRET (Facebook Pages and their Instagram accounts), META_CONFIG_ID
+  // (only for Facebook Login for Business), INSTAGRAM_APP_ID, INSTAGRAM_APP_SECRET,
+  // TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET. Without them the buttons stay hidden.
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Isometric Cutaway",
+  "summary": "A model world cut open like a diorama: extruded sand and water blocks in warm colours on deep navy, assembled piece by piece while the camera travels from block to block. No characters; objects and a light pulse tell the story.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "A cut-open model world that builds itself block by block on navy.",
+      "bestFor": ["how-it-works explainers", "infrastructure, geography and systems", "cross-sections and exploded views", "routes and networks", "Arabic or English narration with counters"],
+      "avoidFor": ["character comedy", "emotional personal stories", "topics with no physical structure to show"],
+      "keywords": ["isometric", "cutaway", "blocks", "diorama", "exploded view", "assembly", "navy", "coral"]
+    },
+    "palette": [
+      { "id": "navy", "role": "ground", "name": "Deep navy", "hex": "#17152F", "usage": "The flat full-frame background; also the thin line colour drawn on coral and cream objects." },
+      { "id": "water", "role": "surface", "name": "Water top", "hex": "#3FB8B5", "usage": "Top face of water blocks; the side faces are #1F7F8E (left) and #17566A (right)." },
+      { "id": "sand", "role": "surface", "name": "Sand top", "hex": "#F2D3A9", "usage": "Top face of land and sea-floor blocks; side faces #D9A877 (left) and #B9875A (right)." },
+      { "id": "coral", "role": "accent", "name": "Coral", "hex": "#FF6B5A", "usage": "The accent word in each headline, the cable, the envelope and the main subject of the scene; block tones #FF8E80 top and #D24E3D right." },
+      { "id": "mint", "role": "accent2", "name": "Mint", "hex": "#8AE6C8", "usage": "Light pulses, labels, counters, the depth gauge and amplifier flashes." },
+      { "id": "cream", "role": "ink", "name": "Cream", "hex": "#FFF3DD", "usage": "Headline text, wave marks on water, small cream blocks and amplifier dots." },
+      { "id": "steel", "role": "support", "name": "Steel violet", "hex": "#3A366B", "usage": "Man-made objects such as the landing station and phone body; top face #5F5B9C, dark face #221F45." },
+      { "id": "glass", "role": "highlight", "name": "Glass", "hex": "#C4F3E3", "usage": "The lightest face of glass or lit objects, such as the fibre core and a station lamp when a pulse lands." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Bricolage Grotesque", "weight": 800, "transform": "none" },
+        "body": { "family": "DM Mono", "weight": 500, "transform": "uppercase" }
+      },
+      "arabic": {
+        "display": { "family": "Readex Pro", "weight": 700, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 600, "transform": "none" }
+      },
+      "notes": "Headlines in cream with one coral word, in the upper safe area (top about 296 px). Latin: Bricolage Grotesque 800 at 96 to 112 px, tracking -0.02em, line-height 1.06, left-aligned at x 120; labels DM Mono 500 in mint, uppercase, tracking 0.04em. Arabic: Readex Pro 700 at 108 to 112 px, line-height 1.42, right-aligned 120 px from the right edge; a second line can be Readex Pro 500 at 70 px; labels, counters and stats in IBM Plex Sans Arabic 600 mint. Western digits in LTR-isolated spans with tabular digits. Labels in the two videos were 26 to 34 px and read small on a phone: use 40 px or more."
+    },
+    "rendering": {
+      "technique": "isometric",
+      "method": "Every solid is an extruded box projected with a true 30 degree isometric formula and drawn as three flat polygons: top face lightest, left face mid, right face darkest. No outlines, gradients or shadows; depth comes only from the three tones and correct painter order.",
+      "depth": "isometric",
+      "fill": "flat",
+      "corners": "sharp",
+      "outline": { "mode": "none", "width": 0, "color": "ink" },
+      "shadow": { "mode": "none", "opacity": 0, "offset": 0 },
+      "texture": { "mode": "none", "amount": 0 },
+      "glow": false
+    },
+    "captions": { "position": "upper", "case": "sentence", "reveal": "word", "highlight": "accent-word", "background": "none" },
+    "motion": {
+      "pace": "steady",
+      "camera": "continuous-world",
+      "easing": "ease-out-strong",
+      "squashStretch": 0,
+      "shotLengthSec": 6,
+      "transitions": ["camera move between stations", "lift", "dive", "push-in", "pull-back", "wide", "return home", "staggered block assembly"]
+    },
+    "characters": {
+      "use": "none",
+      "build": "No people or animals. A coral envelope that turns into a mint light pulse is the protagonist; phones, a landing station, a ship and a satellite are small block-built props.",
+      "proportions": "Not applicable. Props are small next to the 420-unit base block so the world reads as a model.",
+      "face": "None."
+    },
+    "sound": {
+      "musicMood": "Light, friendly explainer bed with soft mallets, kept very low",
+      "instruments": ["marimba", "soft mallets", "light sea ambience bed"],
+      "sfxKit": "projects/01-undersea-cable/sfx/ (iso-block-pop, iso-airy-whoosh, iso-marimba-chime, iso-sea-ambience-bed, plus shared message-send-swoosh, light-shimmer, counter-ticks)",
+      "musicUnderVoiceDb": -23
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": [
+    { "kind": "camera", "name": "Projection, schedule and camera stations", "path": "remotion/src/isoar50/base.ts", "notes": "Palette and three-tone block tones, the iso() projection, a schedule table where every row is computed from word timings, named camera stations and a log-space zoom mix between them." },
+    { "kind": "set", "name": "Isometric world (word-timed version)", "path": "remotion/src/isoar50/World.tsx", "notes": "Poly and Block primitives, staggered assembly with merged skins that remove seams, coast with phone and station, water with wave marks, ship, far coast, network nodes and routes, cable with amplifiers and pulses, telescoping cable layers, depth gauge, sky with satellite and envelope, and the bookend send." },
+    { "kind": "set", "name": "Isometric world (30 s original)", "path": "remotion/src/iso30/World.tsx", "notes": "The first version of the same world with fixed timings; useful as a simpler reference for blocks, depth order, the exploded cable and the network view." },
+    { "kind": "camera", "name": "Camera wrapper", "path": "remotion/src/isoar50/IsoAr50.tsx", "notes": "Applies one translate and scale transform to the whole model from cameraAt(frame) and lists the world layers in painter order." },
+    { "kind": "type", "name": "Arabic RTL type layer", "path": "remotion/src/isoar50/Type.tsx", "notes": "Right-aligned headlines revealed per word by a clip that opens from the right, LTR-isolated numbers, labels, a millisecond counter with fixed-width digits and leader lines, all fitted to the safe width." },
+    { "kind": "type", "name": "Latin type layer", "path": "remotion/src/iso30/Type.tsx", "notes": "Masked per-word rising headline (LTR), mono uppercase labels, eased depth and millisecond counters with fixed-width digits, leader-line labels and fitText sizing." },
+    { "kind": "audio", "name": "Cue-sheet sound layer", "path": "remotion/src/isoar50/Sound.tsx", "notes": "Plays voice, looping sea bed, music with a duck envelope from word timings (150 ms attack, 400 ms release) and the cues in cues.json." },
+    { "kind": "audio", "name": "Cue sheet", "path": "remotion/src/isoar50/cues.json", "notes": "23 cues with start frame, duration, gain and playback-rate variation for pops and whooshes; the template for a new video in this style." },
+    { "kind": "type", "name": "Arabic font gate", "path": "remotion/src/isoar50/fonts.tsx", "notes": "Loads Readex Pro and IBM Plex Sans Arabic with Arabic and Latin subsets under one family name so digits match, and holds the render until ready." }
+  ]
+}

@@ -1,0 +1,199 @@
+/* features/account: Your account, Appearance */
+.account-form {
+  max-width: 460px;
+}
+.appearance {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 640px;
+}
+.appearance-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.appearance-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-sheet);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.appearance-option:hover {
+  border-color: var(--border-control);
+}
+.appearance-option[aria-checked="true"] {
+  border-color: var(--border-ink);
+  box-shadow: inset 0 0 0 1px var(--border-ink);
+}
+.appearance-option:active {
+  transform: translateY(1px);
+}
+.appearance-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-weight: 600;
+  font-size: var(--fs-ui);
+}
+.appearance-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-control);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.appearance-option[aria-checked="true"] .appearance-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent);
+}
+/* The previews draw each theme with its own fixed colours, so they look right whichever theme is on. */
+.theme-preview {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  position: relative;
+}
+.theme-preview.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.theme-preview-half {
+  position: relative;
+  overflow: hidden;
+}
+.tp-desk {
+  position: absolute;
+  inset: 0;
+  padding: var(--space-2);
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  gap: 6px;
+}
+.tp-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+.tp-side i {
+  display: block;
+  height: 5px;
+  border-radius: var(--r-2xs);
+}
+.tp-sheet {
+  border-radius: var(--r-xs);
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tp-sheet b {
+  display: block;
+  height: 7px;
+  width: 55%;
+  border-radius: var(--r-2xs);
+}
+.tp-sheet i {
+  display: block;
+  height: 4px;
+  border-radius: var(--r-2xs);
+}
+.tp-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+  margin-top: 2px;
+}
+.tp-tiles span {
+  display: block;
+  height: 18px;
+  border-radius: var(--r-2xs);
+}
+.tp-button {
+  display: block;
+  height: 8px;
+  width: 34%;
+  border-radius: var(--r-2xs);
+  margin-top: auto;
+}
+/* A phone: the three choices stay side by side, smaller, so the page does not turn into three screens. */
+@container (max-width: 520px) {
+  .appearance-options {
+    gap: var(--space-2);
+  }
+  .appearance-option {
+    padding: 6px;
+    gap: 6px;
+  }
+  .appearance-label {
+    font-size: var(--fs-sm);
+  }
+  .theme-preview {
+    aspect-ratio: 4 / 3;
+  }
+}
+/* Scene colours come from the preview's own data-theme. */
+.tp-desk {
+  background: var(--surface-desk);
+}
+.tp-side i {
+  background: var(--text-faint);
+}
+.tp-side i:first-child {
+  background: var(--surface-inverse);
+}
+.tp-sheet {
+  background: var(--surface-sheet);
+  box-shadow: inset 0 0 0 1.5px var(--border-ink);
+}
+.tp-sheet b {
+  background: var(--text);
+}
+.tp-sheet i {
+  background: var(--border);
+}
+.tp-tile-lilac {
+  background: var(--tile-lilac);
+}
+.tp-tile-mint {
+  background: var(--tile-mint);
+}
+.tp-tile-sun {
+  background: var(--tile-sun);
+}
+.tp-button {
+  background: var(--accent);
+}
+.theme-preview {
+  box-shadow: 0 0 0 1px var(--border-faint);
+}
+/* Account → Photo: the photo beside its heading and buttons. */
+.account-photo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+.account-photo-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.account-photo-actions {
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}

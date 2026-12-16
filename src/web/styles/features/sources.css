@@ -1,0 +1,147 @@
+/* features/sources (and components): the id card, the facts, Ask Claude, the file browser */
+.ask-claude {
+  border-top: 1px solid var(--tile-rule);
+  padding-top: var(--space-3);
+  margin-top: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ask-claude p {
+  margin: 0;
+}
+
+.source-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+.source-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.source-id {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--tile-lilac);
+  color: var(--tile-text);
+}
+.source-id p {
+  margin: 0;
+}
+.source-id .muted {
+  color: var(--tile-text-muted);
+}
+.source-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  align-content: start;
+}
+.source-facts dt {
+  color: var(--text-muted);
+}
+.source-facts dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.source-version {
+  max-width: 420px;
+}
+.file-browser {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.file-list {
+  background: var(--surface-sunken);
+  border-radius: var(--r-lg);
+  padding: 10px;
+  max-height: 72vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.file-dir {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  padding: 2px var(--space-2) var(--space-1);
+  overflow-wrap: anywhere;
+}
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  padding: 6px var(--space-2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  cursor: pointer;
+  color: var(--text);
+}
+.file-row span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-row span:last-child {
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.file-row:hover {
+  background: var(--surface-sheet);
+}
+.file-row.active {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+.file-row.active .muted {
+  color: var(--text-on-inverse-muted);
+}
+.file-view {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.file-path {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.file-view .source-file-text {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.file-audio {
+  width: 100%;
+}
+.file-image {
+  max-width: 100%;
+  border-radius: var(--r-md);
+}
+@container (max-width: 760px) {
+  .source-top,
+  .file-browser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .file-list {
+    max-height: 260px;
+  }
+}

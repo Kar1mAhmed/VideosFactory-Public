@@ -1,0 +1,47 @@
+/* features/voice: a project's Voice tab, the voice picker and the Generate voiceover dialog */
+.voice-tab {
+  gap: var(--space-4);
+}
+.voice-current {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.voice-current-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  flex: 1;
+}
+.voice-current-main p {
+  margin: 0;
+}
+.voice-keys-link {
+  justify-content: flex-end;
+}
+.voice-select {
+  width: auto;
+}
+.voice-list {
+  max-height: 46vh;
+  overflow: auto;
+  transition: opacity var(--dur-base) var(--ease);
+}
+.voice-list.is-refreshing {
+  opacity: 0.6;
+}
+.voice-list .list-row {
+  align-items: center;
+  gap: var(--space-3);
+}
+.voice-no-sample {
+  width: 34px;
+  flex: none;
+}
+.voice-count {
+  margin-right: auto;
+  align-self: center;
+}

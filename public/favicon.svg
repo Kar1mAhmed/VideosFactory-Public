@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Videos Factory app icon. Full-bleed square: stores round the corners themselves. -->
+  <rect width="1024" height="1024" fill="#FFE07A"/>
+  <!-- Three vertical video cards fanned out: the factory's output -->
+  <g stroke="#111111" stroke-width="28" stroke-linejoin="round">
+    <rect x="282" y="196" width="400" height="600" rx="56" fill="#D8CCFF" transform="rotate(-14 482 496)"/>
+    <rect x="342" y="196" width="400" height="600" rx="56" fill="#BDEBD0" transform="rotate(7 542 496)"/>
+    <rect x="312" y="226" width="400" height="600" rx="56" fill="#FFFFFF"/>
+  </g>
+  <!-- Play button on the front card -->
+  <path d="M452 418 v216 a22 22 0 0 0 33.6 18.7 l172 -108 a22 22 0 0 0 0 -37.4 l-172 -108 A22 22 0 0 0 452 418 z" fill="#111111"/>
+  <!-- Progress bar along the bottom of the front card -->
+  <rect x="362" y="740" width="300" height="22" rx="11" fill="#DDDBD3"/>
+  <rect x="362" y="740" width="170" height="22" rx="11" fill="#FFC9B8" stroke="#111111" stroke-width="6"/>
+</svg>

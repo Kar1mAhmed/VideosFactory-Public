@@ -1,0 +1,60 @@
+/* ui/IdChip.tsx: an id a person says out loud (project ID, source id). A quiet mono chip; as a
+   button it copies the id and shows a small copy mark that turns into "Copied". A plain
+   <code class="id-chip"> gets the same look without the copy. */
+.id-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  max-width: 100%;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+button.id-chip {
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+button.id-chip:hover {
+  border-color: var(--border-control);
+  background: var(--surface-sheet);
+}
+button.id-chip:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+.id-chip-label {
+  font-family: var(--body);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.id-chip-value {
+  font: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: all;
+}
+.id-chip-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--body);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+button.id-chip:hover .id-chip-copy {
+  color: var(--text);
+}
+.id-chip-copy.done {
+  color: var(--ok-text);
+}

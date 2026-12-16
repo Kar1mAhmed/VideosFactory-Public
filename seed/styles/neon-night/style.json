@@ -1,0 +1,65 @@
+{
+  "name": "Neon Night",
+  "summary": "Characters and objects drawn as glowing neon tubes on a deep navy night, like street signs after dark. Lines draw on first, then light up.",
+  "tokens": {
+    "schema": 1,
+    "identity": {
+      "tagline": "Neon tube characters on a navy night.",
+      "bestFor": ["night and city topics", "animal and character facts", "senses, light and sleep", "Egyptian Arabic comedy shorts", "music and nightlife"],
+      "avoidFor": ["dense diagrams with small labels", "daylight or nature scenes", "serious news", "scenes with many overlapping objects"],
+      "keywords": ["neon", "glow", "line", "night", "sign", "cyan", "pink", "flicker"]
+    },
+    "palette": [
+      { "id": "night", "role": "ground", "name": "Night Navy", "hex": "#0B0E2A", "usage": "Full-frame background. Darker and lighter navy steps of this colour are allowed for walls, windows and floor lines only." },
+      { "id": "pink", "role": "accent", "name": "Neon Pink", "hex": "#FF3EA5", "usage": "The emphasis word in a headline, the key number, noses, bellies, the floor edge strip." },
+      { "id": "cyan", "role": "support", "name": "Neon Cyan", "hex": "#3DF5FF", "usage": "Main character outline tubes, whiskers, info box borders and secondary text lines." },
+      { "id": "yellow", "role": "highlight", "name": "Neon Yellow", "hex": "#FFE45E", "usage": "Eyes, the moon, lamps and anything that is itself a light source. Also the second emphasis word when pink is taken." },
+      { "id": "white", "role": "ink", "name": "White", "hex": "#FFFFFF", "usage": "Headline and caption text. Text is solid white fill, not an outline." }
+    ],
+    "typography": {
+      "latin": {
+        "display": { "family": "Oxanium", "weight": 800, "transform": "none" },
+        "body": { "family": "IBM Plex Sans", "weight": 600, "transform": "none" }
+      },
+      "arabic": {
+        "display": { "family": "Changa", "weight": 800, "transform": "none" },
+        "body": { "family": "IBM Plex Sans Arabic", "weight": 600, "transform": "none" }
+      },
+      "notes": "Arabic pair is from the board: Changa 800 for headlines (600 for a second line) and IBM Plex Sans Arabic 600 for small lines. The Latin pair is my choice, not from the board: Oxanium 800 matches Changa's squared, sign-like shapes, with IBM Plex Sans 600 for small lines. Headlines 96 to 104 px, hero stat up to 150 px, secondary lines 64 to 72 px. The board sets the smallest line at 38 px; use 46 px or more in a video. Text is filled white with one accent word in pink or yellow. Do not apply the glow filter to body text and do not draw text as hollow outlines: it becomes unreadable on a phone."
+    },
+    "rendering": {
+      "technique": "neon",
+      "method": "Everything is an unfilled stroke with round caps and joins, 9 px wide, drawn from ellipses, triangles and single curves. Each tube group gets one blur-and-merge glow filter; the navy ground shows through every shape.",
+      "depth": "layered",
+      "fill": "none",
+      "corners": "round",
+      "outline": { "mode": "uniform", "width": 9, "color": "support" },
+      "shadow": { "mode": "none", "opacity": 0, "offset": 0 },
+      "texture": { "mode": "none", "amount": 0 },
+      "glow": true
+    },
+    "captions": { "position": "upper", "case": "sentence", "reveal": "word", "highlight": "accent-word", "background": "none" },
+    "motion": {
+      "pace": "fast",
+      "camera": "cuts",
+      "easing": "ease-out-strong",
+      "squashStretch": 0.1,
+      "shotLengthSec": 3,
+      "transitions": ["draw on then light up", "power-cut to dark", "flicker cut", "sign swap"]
+    },
+    "characters": {
+      "use": "central",
+      "build": "A character is a set of separate glowing tubes: ellipse body, ellipse head, triangle ears, ellipse paws, one curved tail path. Cyan for the outline, pink for belly and nose, yellow for eyes.",
+      "proportions": "About two heads tall when sitting; head 430 px wide, body 440 px wide at 1080 px frame width.",
+      "face": "Yellow ring eyes with a solid yellow pupil dot, pink triangle nose, pink mouth line, three cyan whiskers per side at 4 px."
+    },
+    "sound": {
+      "musicMood": "Late-night synth groove, playful and a little mischievous.",
+      "instruments": ["analog synth bass", "electric piano", "drum machine", "soft pad", "plucked synth lead"],
+      "sfxKit": "Electric sign sounds: tube buzz, starter flicker, soft zap on light-up, low hum beds, a power-down thump.",
+      "musicUnderVoiceDb": -21
+    },
+    "format": { "aspect": "9:16", "fps": 30 }
+  },
+  "components": []
+}

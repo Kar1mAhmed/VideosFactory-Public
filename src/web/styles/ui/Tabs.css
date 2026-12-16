@@ -1,0 +1,102 @@
+/* ui/Tabs.tsx. Segmented: a track with the active tab in ink. Underline: a line under the active tab. */
+.tabs {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-self: flex-start;
+  gap: 2px;
+  padding: var(--space-1);
+  max-width: 100%;
+  border-radius: var(--r-md);
+  background: var(--track-bg, var(--surface-sunken));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+/* A track that scrolls fades at the edge with more tabs past it (Tabs.tsx sets data-more). */
+.tabs[data-more="end"],
+.tabs-underline[data-more="end"] {
+  mask-image: linear-gradient(to right, var(--mask-solid) calc(100% - 40px), transparent);
+}
+.tabs[data-more="start"],
+.tabs-underline[data-more="start"] {
+  mask-image: linear-gradient(to left, var(--mask-solid) calc(100% - 40px), transparent);
+}
+.tabs[data-more="both"],
+.tabs-underline[data-more="both"] {
+  mask-image: linear-gradient(to right, transparent, var(--mask-solid) 40px, var(--mask-solid) calc(100% - 40px), transparent);
+}
+.tab {
+  flex: none;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab:active {
+  background: var(--surface-hover);
+}
+.tab.active {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+.tab.mini {
+  min-height: 30px;
+  padding: 0 var(--space-3);
+  font-size: var(--fs-sm);
+}
+.tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Outside the tab, over the track: on the ink of the active tab the ring would not show. */
+.tab:focus-visible {
+  outline-offset: 1px;
+}
+
+.tabs-underline {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1.5px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-underline {
+  flex: none;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: -1.5px;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  color: var(--text-muted);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.tab-underline:hover {
+  color: var(--text);
+}
+.tab-underline.active {
+  color: var(--text);
+  border-bottom-color: var(--border-ink);
+}
+.tab-underline:focus-visible {
+  outline-offset: -3px;
+}

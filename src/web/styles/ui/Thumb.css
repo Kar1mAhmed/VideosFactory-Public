@@ -1,0 +1,16 @@
+/* ui/Thumb.tsx: a poster frame in a list row. */
+.thumb {
+  display: block;
+  flex: none;
+  width: 34px;
+  /* The global img max-width would let a crowded table squeeze the frame below its size. */
+  max-width: none;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r-xs);
+  background: var(--surface-sunken);
+  object-fit: cover;
+}
+.thumb.lg {
+  width: 60px;
+  border-radius: var(--r-sm);
+}

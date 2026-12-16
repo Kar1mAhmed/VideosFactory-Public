@@ -1,0 +1,362 @@
+/* features/projects: the projects list, the project page frame (facts, setup bar, tabs), settings,
+   history and branding. */
+
+/* ---------- the list ---------- */
+.projects-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.projects-dot {
+  width: 10px;
+  height: 34px;
+  border-radius: var(--r-2xs);
+  flex: none;
+}
+.projects-style {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+/* The style frame's box is reserved (9:16) before the picture loads, so rows never change height. */
+.projects-thumb {
+  width: 22px;
+  aspect-ratio: 9 / 16;
+  flex: none;
+  border-radius: var(--r-2xs);
+  background: var(--surface-sunken);
+}
+.projects-thumb .style-thumb {
+  border-radius: var(--r-2xs);
+}
+.projects-table .t-main {
+  width: 38%;
+}
+
+/* Skeleton rows with the real row's height and columns. */
+.projects-skeleton {
+  display: flex;
+  flex-direction: column;
+  border-top: 1.5px solid var(--border-ink);
+}
+.projects-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 82px;
+  padding: 10px var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+.projects-skeleton-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.projects-skeleton-style {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+@container (max-width: 760px) {
+  .projects-skeleton-wide {
+    display: none !important;
+  }
+}
+
+/* ---------- the project page ---------- */
+.projects-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.projects-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-muted);
+}
+.projects-facts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.projects-facts-desc {
+  color: var(--text);
+}
+.projects-status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 0;
+  width: 230px;
+  white-space: normal;
+}
+.projects-tabs {
+  min-width: 0;
+}
+.projects-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.projects-lead {
+  margin-top: var(--space-1);
+}
+.projects-short-text {
+  min-height: 80px;
+}
+.projects-mid-text {
+  min-height: 90px;
+}
+.projects-long-text {
+  min-height: 120px;
+}
+.projects-style-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  flex-wrap: wrap;
+}
+.projects-style-card > :first-child {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* The setup bar: sun yellow in both themes (tokens.css keeps it light), with a thin meter. */
+.setup-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  background: var(--highlight);
+  color: var(--text-on-highlight);
+  border-radius: var(--r-lg);
+  padding: 14px 18px;
+}
+.setup-note-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.setup-note-muted {
+  opacity: 0.75;
+}
+.setup-note-bar {
+  display: block;
+  width: min(100%, 320px);
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--tile-rule);
+  overflow: hidden;
+}
+.setup-note-bar > span {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--text-on-highlight);
+  transition: width var(--dur-slow) var(--ease);
+}
+
+/* ---------- settings ---------- */
+.projects-settings {
+  gap: var(--space-8);
+}
+.projects-colors {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-h);
+}
+.color-pick {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  border: 0;
+  cursor: pointer;
+}
+.color-pick[aria-checked="true"] {
+  box-shadow:
+    0 0 0 2.5px var(--surface-sheet),
+    0 0 0 4.5px var(--border-ink);
+}
+.projects-history-verb {
+  font-weight: 400;
+}
+
+/* ---------- branding ---------- */
+.projects-branding {
+  gap: 28px;
+}
+.projects-branding-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.projects-branding-intro .prose {
+  max-width: 640px;
+}
+.projects-bio-warn {
+  margin-top: -8px;
+}
+.projects-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.projects-fieldset > legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+.projects-fieldset > .btn {
+  align-self: flex-start;
+}
+.projects-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.projects-handle {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 66px;
+  align-items: center;
+  gap: 10px;
+}
+.projects-brand-color {
+  display: grid;
+  grid-template-columns: 44px 120px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.projects-brand-font {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+@container (max-width: 520px) {
+  .projects-handle {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+  }
+  .projects-brand-color {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+  }
+  .projects-brand-color > :nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .projects-brand-font {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .projects-brand-font > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* The profile preview: pictures are not themed; a missing avatar shows the project's tile colour. */
+.brand-preview {
+  background: var(--surface-sunken);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.brand-preview-banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 4.5;
+  object-fit: cover;
+}
+.brand-preview-body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 18px 22px;
+}
+.brand-preview-avatar {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.brand-preview-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.brand-preview-name {
+  font-size: var(--fs-xl);
+}
+.brand-preview-bio {
+  white-space: pre-line;
+}
+
+.brand-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+.brand-file {
+  margin: 0;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: var(--surface-sunken);
+  border-radius: var(--r-lg);
+}
+.brand-file-pic {
+  display: block;
+  background: var(--surface-logo);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.brand-file-pic img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+.brand-file-pic img.brand-file-avatar {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.brand-file-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.brand-upload > .input {
+  flex: 1;
+  min-width: 180px;
+  width: auto;
+}
+.brand-upload-kind {
+  width: 180px;
+}
+.projects-sort {
+  width: auto;
+}

@@ -1,0 +1,19 @@
+/* ui/ShowMore.tsx, ui/Pagination.tsx */
+.show-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0 6px;
+  flex-wrap: wrap;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--space-3) 0 6px;
+}
+.pagination-page {
+  min-width: 36px;
+}
